@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   CITIES, computeAll, checkCrisis, contentPack, rulePack, ELEMENT_KEY, preloadTzShard,
   type BirthForm, type ComputeResult,
@@ -18,7 +18,9 @@ import {
 import { RadarChart, LuckCurveChart, useElementSize } from './Charts';
 import { AiPolishPanel, FeedbackPanel, PrivacyModal } from './Panels';
 import TimelineView from './TimelineView';
-import SynastryView, { type CurrentPersonProp } from './SynastryView';
+// 双人合盘体积较大（含独立 Worker），仅在用户切换到该 Tab 时按需加载，缩短首屏下载
+const SynastryView = lazy(() => import('./SynastryView'));
+import type { CurrentPersonProp } from './SynastryView';
 import VerdictSlipCard from './VerdictSlipCard';
 import { generateVerdictSlip, type SlipScope } from '../../../packages/core-report/src/index';
 
@@ -1092,8 +1094,22 @@ export default function App() {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [shareData, setShareData] = useState<unknown>(null);
   const [dictReady, setDictReady] = useState(false);
+  const [computeReady, setComputeReady] = useState(false);
+  // 首屏先绘制页面骨架，再在下一帧执行 ~1s 的同步排盘计算，避免阻塞首次绘制
+  const [result, setResult] = useState<ComputeResult>(() => ({
+    civil: { year: 2000, month: 1, day: 1, hour: 0, minute: 0, second: 0 },
+    effectiveCivil: { year: 2000, month: 1, day: 1, hour: 0, minute: 0, second: 0 },
+    signals: [], currentYear: new Date().getFullYear(), ruleFired: [], ruleSuppressed: [], southernHemisphere: false,
+  }));
 
-  const result = useMemo(() => computeAll(form, { confirmedTraditional }), [form, tick, confirmedTraditional]);
+  useEffect(() => {
+    setComputeReady(false);
+    const frame = requestAnimationFrame(() => {
+      setResult(computeAll(form, { confirmedTraditional }));
+      setComputeReady(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [form, tick, confirmedTraditional]);
 
   // 启动：读取本机命例 + 解析 URL Hash 中的脱敏分享
   useEffect(() => {
@@ -1566,13 +1582,19 @@ export default function App() {
             ))}
           </nav>
 
-          {!result.error && (
+          {!computeReady ? (
+            <section className="panel"><p className="hint">正在初始化本地排盘引擎…（全部计算在本机完成，不上传数据）</p></section>
+          ) : !result.error && (
             <>
               {tab === 'overview' && <Overview result={result} onPick={setActiveRef} onOpenTimeline={() => setTab('timeline')} locale={form.locale} />}
               {tab === 'bazi' && <BaziView result={result} />}
               {tab === 'zwds' && <ZwdsView result={result} />}
               {tab === 'timeline' && <TimelineView result={result} />}
-              {tab === 'synastry' && <SynastryView currentPerson={currentPersonForSynastry} />}
+              {tab === 'synastry' && (
+                <Suspense fallback={<p className="hint">正在按需加载双人合盘模块…</p>}>
+                  <SynastryView currentPerson={currentPersonForSynastry} />
+                </Suspense>
+              )}
               {tab === 'report' && <ReportView result={result} onPick={setActiveRef} locale={form.locale} />}
               {tab === 'naming' && (
                 <NamingView

@@ -10,9 +10,9 @@
   "lang": "zh-Hans",
   "icons": [
     {
-      "src": "./logo.jpg",
+      "src": "./icon.svg",
       "sizes": "any",
-      "type": "image/jpeg",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

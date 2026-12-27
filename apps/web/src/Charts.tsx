@@ -94,7 +94,7 @@ export function RadarChart({
   );
 }
 
-/** 大运走势曲线（启发式参考，ECharts 按需加载） */
+/** 大运走势曲线（纯 SVG，首屏零 ECharts 依赖，避免首屏下载 1 MB 图表库） */
 export function LuckCurveChart({
   labels,
   values,
@@ -104,40 +104,32 @@ export function LuckCurveChart({
   values: number[];
   height?: number;
 }) {
-  const option = {
-    animation: false,
-    grid: { left: 40, right: 18, top: 30, bottom: 34 },
-    tooltip: { trigger: 'axis' },
-    xAxis: {
-      type: 'category',
-      data: labels,
-      axisLabel: { color: '#6b5b4b', fontSize: 11 },
-      axisLine: { lineStyle: { color: 'rgba(120,90,60,0.3)' } },
-    },
-    yAxis: {
-      type: 'value',
-      min: 0,
-      max: 100,
-      interval: 25,
-      alignTicks: false,
-      splitLine: { lineStyle: { color: 'rgba(120,90,60,0.12)' } },
-      axisLabel: { color: '#6b5b4b', fontSize: 11 },
-    },
-    series: [{
-      type: 'line',
-      smooth: true,
-      symbolSize: 6,
-      data: values,
-      lineStyle: { color: '#b45309', width: 2.5 },
-      itemStyle: { color: '#b45309' },
-      areaStyle: { color: 'rgba(180, 83, 9, 0.12)' },
-      name: '启发式节奏指数',
-    }],
-  };
-  const { containerRef, error } = useEchart(option, [JSON.stringify(values), JSON.stringify(labels)]);
+  const n = values.length;
+  if (n === 0) return <div className="chart-box" style={{ height }} />;
+  const w = 640, h = height, padL = 36, padR = 16, padT = 18, padB = 36;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const x = (i: number) => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const y = (v: number) => padT + plotH * (1 - Math.max(0, Math.min(100, v)) / 100);
+  const pts = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const area = `${padL},${padT + plotH} ${pts} ${x(n - 1).toFixed(1)},${padT + plotH}`;
   return (
     <div className="chart-box" style={{ height }}>
-      {error ? <p className="hint">图表不可用：{error}</p> : <div ref={containerRef} className="chart-canvas" />}
+      <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="100%" role="img" aria-label="大运节奏指数曲线">
+        {[0, 25, 50, 75, 100].map(t => (
+          <g key={t}>
+            <line x1={padL} y1={y(t)} x2={w - padR} y2={y(t)} stroke="rgba(120,90,60,0.14)" strokeWidth="1" />
+            <text x={padL - 6} y={y(t) + 4} textAnchor="end" fontSize="10" fill="#6b5b4b">{t}</text>
+          </g>
+        ))}
+        <polygon points={area} fill="rgba(180,83,9,0.12)" />
+        <polyline points={pts} fill="none" stroke="#b45309" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        {values.map((v, i) => (
+          <g key={i}>
+            <circle cx={x(i)} cy={y(v)} r="3.2" fill="#b45309"><title>{`${labels[i]}：${v}`}</title></circle>
+            <text x={x(i)} y={h - 12} textAnchor="middle" fontSize="9" fill="#6b5b4b">{labels[i]}</text>
+          </g>
+        ))}
+      </svg>
     </div>
   );
 }
