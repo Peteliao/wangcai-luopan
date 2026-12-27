@@ -98,6 +98,8 @@ const DEFAULT_FORM: BirthForm = {
   generationChar: '',
   avoidChars: '',
   namingMode: 'PERSONAL',
+  namingElementMode: undefined,
+  namingAvoidUnfavorable: false,
   brandPrefix: '朔',
 };
 
@@ -746,10 +748,12 @@ function ReportView({ result, onPick, locale }: { result: ComputeResult; onPick:
 
 function NamingView({
   result, surname, gender, usefulElements, unfavorableElements, avoidChars, generationChar,
-  confirmedTraditional, onConfirmTraditional,
+  confirmedTraditional, onConfirmTraditional, elementMode, avoidUnfavorable,
 }: {
   result: ComputeResult;
   surname: string;
+  elementMode?: 'RADICAL' | 'MEANING' | 'SOUND' | 'STRICT_ALL';
+  avoidUnfavorable?: boolean;
   gender: 'MALE' | 'FEMALE';
   usefulElements: Array<'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'>;
   unfavorableElements: Array<'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'>;
@@ -783,6 +787,8 @@ function NamingView({
         gender,
         usefulElements,
         unfavorableElements,
+        avoidUnfavorable,
+        elementMode,
         fixedChars: generationChar ? [generationChar] : undefined,
         bannedChars: [...avoidChars.trim()],
         count: 12,
@@ -804,7 +810,7 @@ function NamingView({
       try { client?.cancel(); } catch { /* ignore */ }
       worker?.terminate();
     };
-  }, [surname, gender, usefulElements.join(','), unfavorableElements.join(','), avoidChars, generationChar]);
+  }, [surname, gender, usefulElements.join(','), unfavorableElements.join(','), avoidChars, generationChar, elementMode, avoidUnfavorable]);
 
   if (!naming) return <p className="hint">请在左侧填写姓名。</p>;
   const w = naming.wuge;
@@ -1111,6 +1117,8 @@ export default function App() {
         generationChar: form.generationChar,
         avoidChars: form.avoidChars,
         namingMode: form.namingMode,
+        namingElementMode: form.namingElementMode,
+        namingAvoidUnfavorable: form.namingAvoidUnfavorable,
         brandPrefix: form.brandPrefix,
       },
       boundaryWarnings: (result.trueSolar?.boundaryWarnings ?? []).map(w => ({
@@ -1373,6 +1381,16 @@ export default function App() {
                 {Object.entries(NAMING_MODE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </Field>
+            <Field label="取名 · 五行取用口径">
+              <select value={form.namingElementMode ?? ''} onChange={e => update('namingElementMode', (e.target.value || undefined) as BirthForm['namingElementMode'])}>
+                <option value="">综合（偏旁优先，兼容旧口径）</option>
+                <option value="RADICAL">仅看偏旁五行</option>
+                <option value="MEANING">仅看字义五行</option>
+                <option value="SOUND">仅看音律五行</option>
+                <option value="STRICT_ALL">三者皆合（严格）</option>
+              </select>
+            </Field>
+            <label className="check-line"><input type="checkbox" checked={!!form.namingAvoidUnfavorable} onChange={e => update('namingAvoidUnfavorable', e.target.checked)} />硬过滤八字忌神用字</label>
             {form.namingMode !== 'PERSONAL' && (
               <Field label="公司名 / 笔名前缀"><input value={form.brandPrefix} maxLength={4} onChange={e => update('brandPrefix', e.target.value)} /></Field>
             )}
@@ -1490,6 +1508,8 @@ export default function App() {
                   gender={form.gender}
                   usefulElements={(result.bazi?.usefulElements ?? []).map(e => ELEMENT_FROM_CN[e]).filter((e): e is 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER' => !!e)}
                   unfavorableElements={(result.bazi?.unfavorableElements ?? []).map(e => ELEMENT_FROM_CN[e]).filter((e): e is 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER' => !!e)}
+                  elementMode={form.namingElementMode}
+                  avoidUnfavorable={form.namingAvoidUnfavorable}
                   avoidChars={form.avoidChars}
                   generationChar={form.generationChar}
                   confirmedTraditional={confirmedTraditional}

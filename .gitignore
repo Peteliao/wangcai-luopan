@@ -8,3 +8,5 @@ dist/
 *.log
 *.local
 .workbuddy/
+.vitest-tmp/
+.vitest-tmp/

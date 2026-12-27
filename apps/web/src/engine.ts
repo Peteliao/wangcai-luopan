@@ -150,6 +150,10 @@ export interface BirthForm {
   avoidChars: string;
   /** 取名模式：个人 / 公司名 / 笔名 */
   namingMode: 'PERSONAL' | 'COMPANY' | 'PEN_NAME';
+  /** 五行取用口径 */
+  namingElementMode?: 'RADICAL' | 'MEANING' | 'SOUND' | 'STRICT_ALL';
+  /** 是否硬过滤忌神字 */
+  namingAvoidUnfavorable?: boolean;
   /** 公司名/笔名前缀 */
   brandPrefix: string;
 }
@@ -368,6 +372,8 @@ export function computeAll(
           unfavorableElements: (bazi.unfavorableElements ?? [])
             .map(e => ELEMENT_FROM_CN[e])
             .filter((e): e is Element => !!e),
+          avoidUnfavorable: form.namingAvoidUnfavorable ?? false,
+          elementMode: form.namingElementMode,
           fixedChars: generationChar ? [generationChar] : undefined,
           bannedChars: avoidChars.length ? avoidChars : undefined,
           count: 12,
