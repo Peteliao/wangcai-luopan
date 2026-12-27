@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-seed-zh-hans",
+  "version": "0.1.0",
+  "checksumSha256": "ca2662badfbd3b81cc77a6971efa1a259784ccd57d0abb70699a607d3868bed7",
+  "rules": [
+    {
+      "id": "bazi.pattern.seal_heavy_output_weak",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平",
+        "滴天髓"
+      ],
+      "priority": 720,
+      "conflictsWith": [],
+      "confidence": "DEBATED",
+      "source": "《滴天髓》",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.resource_strong"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.output_weak"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.seal_heavy_output_weak"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "NEUTRAL",
+        "weight": 68,
+        "label": "八字·印重食伤弱（枭神夺食需留意）"
+      }
+    },
+    {
+      "id": "bazi.pattern.shang_guan_pei_yin",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平",
+        "三命通会"
+      ],
+      "priority": 840,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.output_present"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.resource_present"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.day_master_strong"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.shang_guan_pei_yin"
+        ],
+        "domain": "CAREER",
+        "polarity": "OPPORTUNITY",
+        "weight": 62,
+        "label": "八字·伤官配印格局"
+      }
+    },
+    {
+      "id": "bazi.pattern.wealth_harm_seal",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 700,
+      "conflictsWith": [],
+      "confidence": "DEBATED",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.wealth_strong"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.resource_strong"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.wealth_harm_seal"
+        ],
+        "domain": "CAREER",
+        "polarity": "RISK",
+        "weight": 52,
+        "label": "八字·财星坏印倾向"
+      }
+    },
+    {
+      "id": "bazi.pattern.peer_heavy_wealth_present",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 660,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.peer_strong"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.wealth_present"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.peer_heavy_wealth_present"
+        ],
+        "domain": "WEALTH",
+        "polarity": "RISK",
+        "weight": 56,
+        "label": "八字·比劫争财格局"
+      }
+    },
+    {
+      "id": "bazi.pattern.wealth_only_flow",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 680,
+      "conflictsWith": [
+        "bazi.pattern.wealth_no_output"
+      ],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.wealth_strong"
+          },
+          {
+            "op": "not",
+            "condition": {
+              "op": "hasTag",
+              "tag": "bazi.resource_present"
+            }
+          },
+          {
+            "op": "not",
+            "condition": {
+              "op": "hasTag",
+              "tag": "bazi.output_present"
+            }
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.wealth_only_flow"
+        ],
+        "domain": "WEALTH",
+        "polarity": "OPPORTUNITY",
+        "weight": 64,
+        "label": "八字·财旺无泄（财多身弱）"
+      }
+    },
+    {
+      "id": "bazi.pattern.officer_heavy",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 600,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "hasTag",
+        "tag": "bazi.officer_heavy"
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.officer_heavy"
+        ],
+        "domain": "WELLNESS_HABIT",
+        "polarity": "RISK",
+        "weight": 50,
+        "label": "八字·官杀混杂偏重"
+      }
+    },
+    {
+      "id": "bazi.pattern.officer_output_conflict",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 820,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.officer_present"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.output_present"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.day_master_weak"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.officer_output_conflict"
+        ],
+        "domain": "CAREER",
+        "polarity": "RISK",
+        "weight": 60,
+        "label": "八字·伤官见官倾向"
+      }
+    },
+    {
+      "id": "bazi.pattern.weak_day_master",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 640,
+      "conflictsWith": [
+        "bazi.pattern.strong_day_master"
+      ],
+      "confidence": "DEBATED",
+      "source": "子平",
+      "when": {
+        "op": "hasTag",
+        "tag": "bazi.day_master_weak"
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.weak_day_master"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "NEUTRAL",
+        "weight": 58,
+        "label": "八字·日主偏弱（启发式参考）"
+      }
+    },
+    {
+      "id": "bazi.pattern.strong_day_master",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 630,
+      "conflictsWith": [],
+      "confidence": "DEBATED",
+      "source": "子平",
+      "when": {
+        "op": "hasTag",
+        "tag": "bazi.day_master_strong"
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.strong_day_master"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "NEUTRAL",
+        "weight": 52,
+        "label": "八字·日主偏强（启发式参考）"
+      }
+    },
+    {
+      "id": "bazi.pattern.output_only",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 610,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.output_present"
+          },
+          {
+            "op": "not",
+            "condition": {
+              "op": "hasTag",
+              "tag": "bazi.resource_present"
+            }
+          },
+          {
+            "op": "not",
+            "condition": {
+              "op": "hasTag",
+              "tag": "bazi.officer_present"
+            }
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.output_only"
+        ],
+        "domain": "LEARNING",
+        "polarity": "OPPORTUNITY",
+        "weight": 56,
+        "label": "八字·食伤独旺无制"
+      }
+    },
+    {
+      "id": "bazi.pattern.wealth_no_output",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 650,
+      "conflictsWith": [],
+      "confidence": "DEBATED",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.wealth_present"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.output_weak"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.wealth_no_output"
+        ],
+        "domain": "WEALTH",
+        "polarity": "RISK",
+        "weight": 48,
+        "label": "八字·财旺而无泄（周转需人工规划）"
+      }
+    },
+    {
+      "id": "bazi.pattern.resource_officer_tension",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 670,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "bazi.resource_strong"
+          },
+          {
+            "op": "hasTag",
+            "tag": "bazi.officer_heavy"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.resource_officer_tension"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "RISK",
+        "weight": 52,
+        "label": "八字·印重官重（依赖与约束同在）"
+      }
+    },
+    {
+      "id": "bazi.pattern.luck_start_early",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "三命通会"
+      ],
+      "priority": 520,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "三命通会",
+      "when": {
+        "op": "hasTag",
+        "tag": "bazi.luck_start_early"
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.luck_start_early"
+        ],
+        "domain": "TIMING_DECADE",
+        "polarity": "NEUTRAL",
+        "weight": 44,
+        "label": "八字·起运偏早（大限节奏前置）",
+        "horizon": "DECADE"
+      }
+    },
+    {
+      "id": "bazi.pattern.luck_start_late",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "三命通会"
+      ],
+      "priority": 520,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "三命通会",
+      "when": {
+        "op": "hasTag",
+        "tag": "bazi.luck_start_late"
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.luck_start_late"
+        ],
+        "domain": "TIMING_DECADE",
+        "polarity": "NEUTRAL",
+        "weight": 44,
+        "label": "八字·起运偏晚（大限节奏后置）",
+        "horizon": "DECADE"
+      }
+    },
+    {
+      "id": "bazi.pattern.flow_year_conflict",
+      "schemaVersion": 1,
+      "system": "BAZI",
+      "schools": [
+        "子平"
+      ],
+      "priority": 780,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "子平",
+      "when": {
+        "op": "hasTag",
+        "tag": "bazi.flow_year_conflict"
+      },
+      "emit": {
+        "tags": [
+          "bazi.pattern.flow_year_conflict"
+        ],
+        "domain": "TIMING_YEAR",
+        "polarity": "RISK",
+        "weight": 50,
+        "label": "八字·流年冲动日支",
+        "horizon": "ANNUAL"
+      }
+    },
+    {
+      "id": "zwds.pattern.ming_leadership",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 700,
+      "conflictsWith": [
+        "zwds.pattern.ming_insight"
+      ],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.ming_leadership"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.ming_leadership"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "OPPORTUNITY",
+        "weight": 56,
+        "label": "紫微·命宫主星偏领导型"
+      }
+    },
+    {
+      "id": "zwds.pattern.ming_insight",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 690,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.ming_insight"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.ming_insight"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "NEUTRAL",
+        "weight": 52,
+        "label": "紫微·命宫主星偏内省型"
+      }
+    },
+    {
+      "id": "zwds.pattern.spouse_ji",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 760,
+      "conflictsWith": [
+        "zwds.pattern.spouse_empty"
+      ],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.spouse_ji"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.spouse_ji"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 52,
+        "label": "紫微·夫妻宫见化忌"
+      }
+    },
+    {
+      "id": "zwds.pattern.spouse_empty",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 740,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.spouse_empty"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.spouse_empty"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "NEUTRAL",
+        "weight": 46,
+        "label": "紫微·夫妻宫空宫（借对宫论）"
+      }
+    },
+    {
+      "id": "zwds.pattern.wealth_lu",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 680,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.wealth_lu"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.wealth_lu"
+        ],
+        "domain": "WEALTH",
+        "polarity": "OPPORTUNITY",
+        "weight": 54,
+        "label": "紫微·财帛宫见禄"
+      }
+    },
+    {
+      "id": "zwds.pattern.wealth_sha",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 700,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.wealth_sha"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.wealth_sha"
+        ],
+        "domain": "WEALTH",
+        "polarity": "RISK",
+        "weight": 54,
+        "label": "紫微·财帛宫见煞忌"
+      }
+    },
+    {
+      "id": "zwds.pattern.wealth_lu_sha_tension",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 900,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "hasTag",
+            "tag": "zwds.wealth_lu"
+          },
+          {
+            "op": "hasTag",
+            "tag": "zwds.wealth_sha"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.wealth_lu_sha_tension"
+        ],
+        "domain": "WEALTH",
+        "polarity": "RISK",
+        "weight": 66,
+        "label": "紫微·财帛宫禄煞同宫",
+        "horizon": "DECADE"
+      }
+    },
+    {
+      "id": "zwds.pattern.career_strong",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 660,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.career_strong"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.career_strong"
+        ],
+        "domain": "CAREER",
+        "polarity": "OPPORTUNITY",
+        "weight": 52,
+        "label": "紫微·官禄宫主星得位"
+      }
+    },
+    {
+      "id": "zwds.pattern.health_sha",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 620,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.health_sha"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.health_sha"
+        ],
+        "domain": "WELLNESS_HABIT",
+        "polarity": "RISK",
+        "weight": 46,
+        "label": "紫微·疾厄宫见煞曜",
+        "horizon": "IMMEDIATE"
+      }
+    },
+    {
+      "id": "zwds.pattern.travel_helper",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 560,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.travel_helper"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.travel_helper"
+        ],
+        "domain": "SOCIAL",
+        "polarity": "OPPORTUNITY",
+        "weight": 44,
+        "label": "紫微·迁移交友宫见辅曜"
+      }
+    },
+    {
+      "id": "zwds.pattern.travel_drain",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 560,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.travel_drain"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.travel_drain"
+        ],
+        "domain": "SOCIAL",
+        "polarity": "RISK",
+        "weight": 44,
+        "label": "紫微·迁移交友宫见煞曜"
+      }
+    },
+    {
+      "id": "zwds.pattern.home_ji",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 720,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.home_ji"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.home_ji"
+        ],
+        "domain": "FAMILY",
+        "polarity": "RISK",
+        "weight": 48,
+        "label": "紫微·田宅宫见化忌"
+      }
+    },
+    {
+      "id": "zwds.pattern.body_palace_ming",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 580,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.body_palace_ming"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.body_palace_ming"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "NEUTRAL",
+        "weight": 42,
+        "label": "紫微·命身同宫（自我认同集中）"
+      }
+    },
+    {
+      "id": "zwds.pattern.empty_ming",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 640,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.empty_ming"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.empty_ming"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "NEUTRAL",
+        "weight": 42,
+        "label": "紫微·命宫无主星（借对宫论）"
+      }
+    },
+    {
+      "id": "zwds.pattern.ming_self_hua_ji",
+      "schemaVersion": 1,
+      "system": "ZWDS",
+      "schools": [
+        "紫微斗数全书"
+      ],
+      "priority": 690,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "紫微斗数全书",
+      "when": {
+        "op": "hasTag",
+        "tag": "zwds.ming_self_hua_ji"
+      },
+      "emit": {
+        "tags": [
+          "zwds.pattern.ming_self_hua_ji"
+        ],
+        "domain": "CORE_SELF",
+        "polarity": "RISK",
+        "weight": 50,
+        "label": "紫微·命宫见自化忌"
+      }
+    }
+  ]
+}

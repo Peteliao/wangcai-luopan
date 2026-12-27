@@ -1,0 +1,12 @@
+{
+  "name": "@armiloom/core-naming",
+  "version": "0.1.0",
+  "private": true,
+  "description": "懒加载字库/康熙笔画/诗词库、喜用诊断桥接、六维评分、MMR 重排",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

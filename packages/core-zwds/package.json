@@ -1,0 +1,15 @@
+{
+  "name": "@armiloom/core-zwds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "安星Adapter/自研内核、OverlayLayer(含宫干层)、飞星分层状态机",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "iztro": "2.7.1",
+    "tyme4ts": "1.5.7"
+  }
+}

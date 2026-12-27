@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`snapshot · 规则判定 > 固定命例规则命中与压制 1`] = `
+{
+  "fired": [
+    "bazi.pattern.shang_guan_pei_yin",
+    "bazi.pattern.peer_heavy_wealth_present",
+    "zwds.pattern.career_strong",
+    "bazi.pattern.strong_day_master",
+    "zwds.pattern.health_sha",
+    "zwds.pattern.travel_helper",
+    "zwds.pattern.travel_drain",
+  ],
+  "suppressed": [],
+}
+`;

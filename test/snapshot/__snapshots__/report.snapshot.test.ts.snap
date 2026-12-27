@@ -1,0 +1,66 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`snapshot · 报告文稿 > 固定命例离线报告文稿结构 1`] = `
+{
+  "checklist": [
+    "适合靠专业表达与规则化创意建立壁垒",
+    "外部助力不缺，关键在把精力留给高信任关系",
+    "亲密关系中节奏与期待容易错位，重在把需求说具体",
+    "具备体系化吸收优势，宜聚焦可复利的核心技能",
+    "精力易透支，建议把“恢复节律”排进日程表",
+  ],
+  "contentPackVersion": "core-default-hans@0.4.0",
+  "disclaimer": "本报告属于传统文化符号解析与自我觉察辅助工具，所有表述均为倾向性参考而非确定预测，不构成医疗诊断、财务投资或法律决策建议。",
+  "sections": [
+    {
+      "cards": [
+        "适合靠专业表达与规则化创意建立壁垒",
+      ],
+      "domain": "CAREER",
+      "posture": "CONSOLIDATE",
+      "title": "事业定位与协作模式",
+    },
+    {
+      "cards": [
+        "具备体系化吸收优势，宜聚焦可复利的核心技能",
+      ],
+      "domain": "LEARNING",
+      "posture": "ADVANCE",
+      "title": "学习转化与成长路径",
+    },
+    {
+      "cards": [
+        "亲密关系中节奏与期待容易错位，重在把需求说具体",
+      ],
+      "domain": "RELATIONSHIP",
+      "posture": "BUILD",
+      "title": "情感互动与沟通方式",
+    },
+    {
+      "cards": [
+        "兼顾家庭责任的同时，建立清晰的心理与财务边界",
+      ],
+      "domain": "FAMILY",
+      "posture": "BUILD",
+      "title": "家庭关系与界限",
+    },
+    {
+      "cards": [
+        "外部助力不缺，关键在把精力留给高信任关系",
+      ],
+      "domain": "SOCIAL",
+      "posture": "BUILD",
+      "title": "人际网络与贵人筛选",
+    },
+    {
+      "cards": [
+        "精力易透支，建议把“恢复节律”排进日程表",
+      ],
+      "domain": "WELLNESS_HABIT",
+      "posture": "BUILD",
+      "title": "精力管理与作息节律",
+    },
+  ],
+  "summary": "本次报告基于 12 项盘面信号完成冲突融合，整体节奏宜守成理顺。重点关注面向：事业定位与协作模式、学习转化与成长路径、情感互动与沟通方式。每条建议均已挂载依据引用，可点击卡片溯源查看。",
+}
+`;

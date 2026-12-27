@@ -1,0 +1,12 @@
+{
+  "name": "@armiloom/core-bazi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "四柱、十神、Slot(role)、独立合化判定、起运双口径、反推候选集",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

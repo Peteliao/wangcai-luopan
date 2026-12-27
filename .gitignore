@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vitest-cache/
+.playwright-cli/
+.workbuddy-ai/
+.wbapp_*.genie
+.DS_Store
+*.log
+*.local
+.workbuddy/

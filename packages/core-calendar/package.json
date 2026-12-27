@@ -1,0 +1,14 @@
+{
+  "name": "@armiloom/core-calendar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "唯一历法真源：锁定 tyme4ts + 校准表",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "tyme4ts": "1.5.7"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-default-hant",
+  "version": "0.1.0",
+  "locale": "zh-Hant",
+  "checksumSha256": "0c8d884bed7317f41dce6ebfa8c29814c93d8ab5a568c1e1083f9c076265a9fc",
+  "forbiddenPatterns": [
+    "克夫|克妻|克父|克母|克子|絕後|短命|必死|大凶必亡",
+    "注定離婚|命中注定離婚|一定破產|犯太歲必遭災|血光之災|注定孤獨",
+    "購買開光|法事改運|化解符咒|轉運符|改運手串|付費法事|開光符",
+    "確診|停藥|代替就醫|包治百病|藥到病除|無需就醫|代替化療",
+    "穩賺不賠|滿倉買入|必漲股|推薦買入|抄底必賺",
+    "官司必勝|訴訟必贏|保證勝訴|一定贏官司",
+    "下下簽|大凶|上上大吉必發|必離|破產註定|買符化解|改運法事|爛簽|凶簽|一簽定生死"
+  ],
+  "crisisPatterns": [
+    "債務崩盤想放棄",
+    "家暴威脅生命"
+  ],
+  "softeningRules": [
+    {
+      "from": "一定會",
+      "to": "較容易"
+    },
+    {
+      "from": "必然",
+      "to": "傾向於"
+    },
+    {
+      "from": "絕對不能",
+      "to": "建議謹慎避免"
+    },
+    {
+      "from": "註定",
+      "to": "較可能"
+    }
+  ],
+  "domainTitles": {
+    "CORE_SELF": "性格底色與決策慣性",
+    "CAREER": "事業定位與協作模式",
+    "WEALTH": "財務節奏與風險邊界",
+    "RELATIONSHIP": "情感互動與溝通方式",
+    "FAMILY": "家庭關係與界線",
+    "WELLNESS_HABIT": "精力管理與作息節律",
+    "LEARNING": "學習轉化與成長路徑",
+    "SOCIAL": "人際網絡與貴人篩選",
+    "TIMING_DECADE": "大運大限階段策略",
+    "TIMING_YEAR": "年度運勢節奏錦囊",
+    "NAMING": "姓名匹配與優化建議"
+  },
+  "cards": [
+    {
+      "id": "self.strong_resource_low_output",
+      "domain": "CORE_SELF",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.resource_heavy",
+          "bazi.output_weak"
+        ],
+        "minTotalWeight": 30
+      },
+      "priority": 720,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "想法儲備充足，重在打破「準備過度」",
+          "observation": "你往往善於吸收資訊、復盤細節並建構內部判斷框架，但在真正對外交付時，容易因擔心不夠完善而拉長啟動週期。",
+          "tensionTemplate": "儲備深厚是你的護城河，但若長期缺少外部回饋，也容易陷入獨自反覆推演的消耗，平衡點在於先發出 70 分版本再迭代。"
+        }
+      },
+      "actionsDo": [
+        "為每個計畫設定明確的「最小可發布里程碑」，先完成再打磨細節",
+        "每週固定一次對外表達（文件、簡報或作品草稿），用真實回饋校準方向"
+      ],
+      "actionsAvoid": [
+        "避免在尚未試水前反覆推倒重來或過度囤積課程筆記"
+      ],
+      "tags": [
+        "完美主義",
+        "執行力"
+      ]
+    },
+    {
+      "id": "career.hurt_officer_with_seal",
+      "domain": "CAREER",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.shang_guan_pei_yin"
+        ],
+        "tensionTags": [
+          "bazi.wealth_harm_seal"
+        ],
+        "minTotalWeight": 35
+      },
+      "priority": 840,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "適合靠專業表達與規則化創意建立壁壘",
+          "observation": "盤面呈現銳氣與約束並存的特質，常見於能夠把創新構想轉化為方案、制度、內容或技術架構的角色，單純重複執行容易消磨熱情。",
+          "tensionTemplate": "同時需留意短期收益誘惑與長期累積之間的拉扯：若為快錢頻繁切換賽道或越過規則紅線，反而削弱你最核心的專業信用。"
+        }
+      },
+      "actionsDo": [
+        "優先選擇允許「方法論沉澱＋結果可見」的崗位，例如研發架構、策略諮詢、專業創作",
+        "將重要創意落成可複用的流程、文件或專利，而非停留在口頭靈感"
+      ],
+      "actionsAvoid": [
+        "避免在公開場合情緒化頂撞決策流程，先給出替代方案再表達異議"
+      ],
+      "tags": [
+        "事業",
+        "傷官配印"
+      ]
+    },
+    {
+      "id": "wealth.opportunity_vs_peer_leak",
+      "domain": "WEALTH",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "wealth.opportunity",
+          "wealth.partner_leak"
+        ],
+        "tensionTags": [
+          "wealth.partner_leak"
+        ],
+        "minTotalWeight": 40,
+        "requirePolarityTension": true
+      },
+      "priority": 900,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "賺錢線索活躍，但須同步紮緊分帳與人情口袋",
+          "observation": "當前週期在合作業務、資源對接或新收入渠道上有可見機會，同時伴隨競爭分食與熟人往來帶來的計畫外現金流出。",
+          "tensionTemplate": "這並非「不能做」，而是「機會與漏損同源」：越容易透過人脈拿到資源，越需要在進場前把權責與退出機制寫清楚。"
+        }
+      },
+      "actionsDo": [
+        "凡涉及合夥或共同出資，提前書面明確出資比例、分潤順序、虧損承擔與退出條款",
+        "設立獨立的風險緩衝金帳戶，將日常可動用資金與應急／長期儲蓄隔離"
+      ],
+      "actionsAvoid": [
+        "避免口頭借貸、替親友擔保或因面子跟投自己看不懂的項目"
+      ],
+      "tags": [
+        "財務",
+        "張力融合示範"
+      ]
+    },
+    {
+      "id": "relationship.pace_mismatch_communication",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.spouse_clash_or_ji"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 760,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "親密關係中節奏與期待容易錯位，重在把需求說具體",
+          "observation": "你在關係裡往往不是投入很快、就是在失望時迅速抽離；溝通壓力常源自雙方對「被重視」的理解標準不一致，而非缺乏善意。",
+          "tensionTemplate": "敏感度高既能讓你快速感知變化，也容易在資訊不足時提前腦補最壞結果。"
+        }
+      },
+      "actionsDo": [
+        "將情緒指責改寫為具體請求，例如明確溝通「我需要怎樣的回應或陪伴時段」",
+        "出現分歧時約定 24 小時冷靜期再復盤，避免在疲勞或氣頭上做重大關係決定"
+      ],
+      "actionsAvoid": [
+        "避免用冷處理測試對方底線，或頻繁翻出已解決的歷史舊帳"
+      ],
+      "tags": [
+        "感情",
+        "溝通"
+      ]
+    },
+    {
+      "id": "family.boundary_and_responsibility",
+      "domain": "FAMILY",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.home_or_parent_self_hua"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 640,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "兼顧家庭責任的同時，建立清晰的心理與財務界線",
+          "observation": "家庭環境與長輩期待對你影響較為明顯，常在「順從照顧」與「獨立自主」之間反覆搖擺，容易暗中累積隱性愧疚感。"
+        }
+      },
+      "actionsDo": [
+        "以「固定頻率＋力所能及」的方式表達關懷（如定期預算、探望計畫），而非無限兜底",
+        "重大居住或財務決定前，先評估自身長期現金流與精力承受度"
+      ],
+      "actionsAvoid": [
+        "避免用過度犧牲換取認可，事後再因委屈產生劇烈反彈"
+      ],
+      "tags": [
+        "家庭",
+        "界線"
+      ]
+    },
+    {
+      "id": "wellness.rhythm_and_stress_buffer",
+      "domain": "WELLNESS_HABIT",
+      "horizon": "IMMEDIATE",
+      "trigger": {
+        "requiredTags": [
+          "wellness.high_pressure_signal"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 680,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "精力易透支，建議把「恢復節律」排進行事曆",
+          "observation": "盤面呈現高專注與緊張並存的傾向，忙碌期容易忽略睡眠品質、飲食規律與久坐疲勞，屬於先透支後集中疲累的類型。"
+        }
+      },
+      "actionsDo": [
+        "保持固定入睡窗口與規律體檢習慣，若出現持續不適請及時諮詢專業醫師",
+        "在高強度工作塊之間插入 10–15 分鐘無螢幕散步或伸展，切斷持續緊繃狀態"
+      ],
+      "actionsAvoid": [
+        "避免長期以熬夜壓縮休息來趕進度，或靠高糖高咖啡因硬撐節奏"
+      ],
+      "tags": [
+        "作息",
+        "非醫療合規"
+      ]
+    },
+    {
+      "id": "learning.knowledge_to_asset",
+      "domain": "LEARNING",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "learning.literary_strength"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 660,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "具備體系化吸收優勢，宜聚焦可複利的核心技能",
+          "observation": "你對結構清晰、邏輯完整的知識領域吸收較快，適合透過考證、寫作整理、專題研究或帶教他人來鞏固記憶並放大聲譽。"
+        }
+      },
+      "actionsDo": [
+        "採用「費曼輸出法」：每學完一個主題，產出一篇筆記、清單或案例拆解",
+        "把 70% 學習時間集中在能直接服務當前主業的深度領域"
+      ],
+      "actionsAvoid": [
+        "避免因興趣廣泛同時開太多新坑，導致淺嘗輒止難以形成門檻"
+      ],
+      "tags": [
+        "學習",
+        "複利"
+      ]
+    },
+    {
+      "id": "social.filter_high_trust_circle",
+      "domain": "SOCIAL",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "social.helper_present",
+          "social.drain_risk"
+        ],
+        "tensionTags": [
+          "social.drain_risk"
+        ],
+        "minTotalWeight": 30,
+        "requirePolarityTension": true
+      },
+      "priority": 710,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "外部助力不缺，關鍵在把精力留給高信任關係",
+          "observation": "今年容易接觸到跨圈層資訊或關鍵引薦者，但與此同時無效社交、情緒索取與口頭承諾也會分散注意力。",
+          "tensionTemplate": "機會往往藏在少數長期可靠的連結裡，而不是最熱鬧的飯局或臨時群聊中。"
+        }
+      },
+      "actionsDo": [
+        "把重要引薦單獨記錄並在 48 小時內跟進，避免只停留在寒暄",
+        "為社交設定每週時間上限，把可支配精力優先留給長期互助的少數關係"
+      ],
+      "actionsAvoid": [
+        "避免因人情壓力答應超出能力範圍的請求，或替他人背書"
+      ],
+      "tags": [
+        "人際",
+        "張力融合"
+      ]
+    },
+    {
+      "id": "timing.decade_start_early",
+      "domain": "TIMING_DECADE",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.luck_start_early"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 620,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "起運較早，宜在早期就累積可遷移的通用能力",
+          "observation": "較早進入獨立探索期，往往比同齡人更早面對選擇與責任，若方向清晰，早期的複利效果會更明顯。"
+        }
+      },
+      "actionsDo": [
+        "在 25 歲前後主動累積寫作、資料分析、溝通協作等可遷移技能",
+        "每兩年回顧一次長期方向，避免過早把自己鎖死在單一路徑"
+      ],
+      "actionsAvoid": [
+        "避免因起步早而急於求成，頻繁跳槽消耗信用"
+      ],
+      "tags": [
+        "大運",
+        "節奏"
+      ]
+    },
+    {
+      "id": "timing.flow_year_conflict",
+      "domain": "TIMING_YEAR",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.flow_year_conflict"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 700,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "流年變動感較強，適合先穩住基本盤再談擴張",
+          "observation": "今年在職涯方向、合作關係或居住安排上容易出現拉扯感，決策若在情緒高點做出，事後回看往往需要更多修補成本。"
+        }
+      },
+      "actionsDo": [
+        "重大決定預留至少一週冷靜期，並列出最壞情境與退出方案",
+        "把年度目標拆成季度小步驗證，優先守住現金流與健康作息"
+      ],
+      "actionsAvoid": [
+        "避免在變動期同時啟動多項高槓桿決策或情緒化裸辭"
+      ],
+      "tags": [
+        "流年",
+        "穩守"
+      ]
+    },
+    {
+      "id": "naming.balance_elements_and_sound",
+      "domain": "NAMING",
+      "horizon": "IMMEDIATE",
+      "trigger": {
+        "requiredTags": [
+          "naming.element_aligned"
+        ],
+        "minTotalWeight": 20
+      },
+      "priority": 560,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "姓名可與喜用取向呼應，重在音形義與使用場景協調",
+          "observation": "目前名字與盤面喜用元素存在對應空間，但取名不必執著於「缺什麼補什麼」，更應兼顧讀音順口、字形辨識與日常使用便利。"
+        }
+      },
+      "actionsDo": [
+        "先確認喜用取向，再從音律、字義與五格三個角度篩選候選字",
+        "把候選名放進自我介紹與簽名場景朗讀三遍，確認無諧音歧義"
+      ],
+      "actionsAvoid": [
+        "避免為追求生僻字或筆畫吉數而犧牲日常辨識度"
+      ],
+      "tags": [
+        "取名",
+        "音形義"
+      ]
+    }
+  ]
+}

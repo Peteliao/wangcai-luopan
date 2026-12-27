@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17130f" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: ws: wss:; worker-src 'self' blob:;" />
+    <meta name="description" content="打开旺财小罗盘，八字紫微取名全，少走弯路心不烦！纯前端离线可用的真太阳时八字排盘、紫微斗数、取名测名、夫妻合盘、一生运势与可溯源批签总结系统，出生信息不上传。" />
+    <meta name="keywords" content="旺财小罗盘,八字排盘,紫微斗数,取名,测名,真太阳时,双人合盘,夫妻合盘,一生运势,批签总结,离线排盘,Local-First,隐私优先,证据溯源" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="旺财小罗盘" />
+    <meta property="og:title" content="旺财小罗盘 · 八字紫微取名全" />
+    <meta property="og:description" content="打开旺财小罗盘，八字紫微取名全，少走弯路心不烦！纯前端 Local-First，离线完整可用的真太阳时八字 × 紫微斗数 × 取名 × 双人合盘 × 批签总结。" />
+    <meta property="og:image" content="/logo.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="旺财小罗盘 · 八字紫微取名全" />
+    <meta name="twitter:description" content="打开旺财小罗盘，八字紫微取名全，少走弯路心不烦！纯前端离线、零上传、结果可溯源。" />
+    <meta name="twitter:image" content="/logo.jpg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="/logo.jpg" />
+    <title>旺财小罗盘 · 八字紫微取名全</title>
+    <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "旺财小罗盘",
+          "description": "打开旺财小罗盘，八字紫微取名全，少走弯路心不烦！纯前端 Local-First 的真太阳时八字排盘、紫微斗数、取名测名、夫妻/伴侣双人合盘、一生运势与可溯源批签总结系统。",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Web Browser",
+          "browserRequirements": "支持 ES2020、IndexedDB 的现代浏览器",
+          "inLanguage": "zh-CN",
+          "image": "/logo.jpg",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+          "keywords": "八字排盘, 紫微斗数, 取名, 测名, 真太阳时, 双人合盘, 一生运势, 批签总结, 离线排盘, Local-First, 隐私优先",
+          "featureList": [
+            "真太阳时双轨八字排盘与历史时区DST覆写",
+            "紫微斗数OverlayLayer与飞星状态机",
+            "六维取名、测名、改名对比与辈分联动",
+            "0-89岁一生运势时间轴与大运流年同步",
+            "双人八字紫微合盘、六维关系画像与双视角忠告",
+            "离线确定性批签总结与逐句证据溯源",
+            "IndexedDB本地存储与CBOR脱敏分享"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "旺财小罗盘是什么？",
+              "acceptedAnswer": { "@type": "Answer", "text": "旺财小罗盘是纯前端 Local-First 的八字 × 紫微斗数 × 取名一体化系统，打开浏览器即可离线完成排盘、报告、批签、合盘与取名，出生信息不上传服务器。" }
+            },
+            {
+              "@type": "Question",
+              "name": "旺财小罗盘会推算寿命或断言凶吉吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "不会。系统采用反宿命论护栏，只描述阶段态势、互动主题与可执行行动建议，禁词表拦截恐吓、宿命与改运商品诱导，并明确不推算寿命与死期。" }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么需要真太阳时？",
+              "acceptedAnswer": { "@type": "Answer", "text": "真太阳时按出生地经度与均时差（EoT）校正钟表时间，避免同一时刻在不同经度下时辰与换日错位；节气判定与真太阳时判定走两条分离时间轨，互不污染。" }
+            },
+            {
+              "@type": "Question",
+              "name": "双人合盘会给出「不合就分手」的结论吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "不会。双人合盘输出六维关系画像与双视角行动建议，交换 A/B 后无向指标保持一致；风险信号只描述常见互动摩擦点与磨合策略。" }
+            },
+            {
+              "@type": "Question",
+              "name": "数据会上传到服务器吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "默认不会。全部计算在本地完成，数据存于浏览器 IndexedDB / localStorage；仅当用户主动启用 BYOK AI 时才向用户自填端点发送脱敏 ReportIR，API Key 仅驻留当前标签页 sessionStorage。" }
+            },
+            {
+              "@type": "Question",
+              "name": "批签总结是随机生成的吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "不是。批签由离线确定性引擎按「起·承·转·合」与押韵规则从 128 组校验句库中选取，使用规范化盘面指纹的 FNV-1a 哈希保证同盘同配置结果稳定，夫妻签交换 A/B 文本完全对称，每句均可点击溯源。" }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

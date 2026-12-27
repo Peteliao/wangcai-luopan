@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-synastry-default-hans",
+  "version": "0.1.0",
+  "locale": "zh-Hans",
+  "checksumSha256": "09ca56e9d259e8214acfb1a00e7fb197d48d8a717b69ec91e491f6dedfc0b679",
+  "forbiddenPatterns": [
+    "克夫|克妻|命理相克必离婚|注定出轨|必须分手|八字不合绝不可婚|绝后|无子|天生不合|必须离婚",
+    "和合符|斩桃花|买和合|法事改运|化解符咒|转运符|改运手串|付费法事",
+    "克父|克母|克子|短命|必死|大凶必亡|血光之灾|注定孤独",
+    "确诊|停药|代替就医|包治百病|药到病除|无需就医",
+    "稳赚不赔|满仓买入|必涨股|推荐买入|抄底必赚",
+    "官司必胜|诉讼必赢|保证胜诉",
+    "下下签|大凶|上上大吉必发|必离|破产注定|买符化解|改运法事|烂签|凶签|一签定生死"
+  ],
+  "crisisPatterns": [
+    "家暴|家庭暴力|打我|打人|威胁杀|人身威胁|控制我|囚禁|自残|自杀|不想活|轻生|活着没意义",
+    "债务崩盘想放弃"
+  ],
+  "softeningRules": [
+    {
+      "from": "一定会",
+      "to": "较容易"
+    },
+    {
+      "from": "必然",
+      "to": "倾向于"
+    },
+    {
+      "from": "绝对不能",
+      "to": "建议谨慎避免"
+    },
+    {
+      "from": "注定",
+      "to": "较可能"
+    }
+  ],
+  "cards": [
+    {
+      "id": "synastry.useful_bidirectional",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.useful_bidirectional"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 760,
+      "defaultPosture": "ADVANCE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "双方五行结构能滋养彼此的喜用取向",
+          "observation": "从双方喜用与忌神结构看，A 与 B 的偏旺五行都能对对方的用神形成支持，属于双向互补的加分项。",
+          "tensionTemplate": "互补不是自动顺滑：优势资源越明显，越需要把“我为你好”的方式说清楚，避免把支持变成替对方做决定。"
+        }
+      },
+      "actionsForA": [
+        "在对方承压时，先问“你现在更需要倾听还是建议”，再提供支持",
+        "把擅长的资源（信息、人脉、执行）主动分享给 B，并保留各自独立空间"
+      ],
+      "actionsForB": [
+        "识别自己能为 A 提供的具体支持（例如稳定情绪、梳理方案），用行动表达而非揣测",
+        "在获得帮助时给出明确反馈，让 A 知道哪种支持最有效"
+      ],
+      "actionsTogether": [
+        "每月一次“状态对齐”：各自说一件最近被对方支持到的事和一件希望调整的事",
+        "重大决定前各自写下真实需求，再共同讨论方案"
+      ],
+      "actionsAvoid": [
+        "避免把五行互补当作关系一定顺利的保证，也避免用“我旺你”居高临下地替对方安排"
+      ],
+      "tags": [
+        "互补",
+        "喜用"
+      ]
+    },
+    {
+      "id": "synastry.useful_vs_chong_tension",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.useful_bidirectional",
+          "synastry.day_branch_liuchong"
+        ],
+        "tensionTags": [
+          "synastry.day_branch_liuchong"
+        ],
+        "minTotalWeight": 20,
+        "requirePolarityTension": true
+      },
+      "priority": 900,
+      "defaultPosture": "CONSOLIDATE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "吸引力与磨合成本同时偏高，关键在于把分歧规则化",
+          "observation": "盘面同时出现喜用双向互补与日支六冲：彼此容易形成吸引力与成长价值，但日常节奏、作息或亲密距离的需求容易不同步，摩擦频率可能偏高。",
+          "tensionTemplate": "这不是“相配”或“不相配”的二选一：优势在于互补，风险在于节奏冲突；平衡支点是把分歧提前规则化，而不是靠情绪硬扛。"
+        }
+      },
+      "actionsForA": [
+        "在冲突升温时先暂停 30 分钟，再回到具体问题，避免翻旧账",
+        "把对作息、空间与陪伴时长的需求写成可执行的约定"
+      ],
+      "actionsForB": [
+        "在分歧中复述对方的诉求，确认理解后再表达自己的立场",
+        "承担起自己那一半的节奏调整，而不是要求 A 单方面适应"
+      ],
+      "actionsTogether": [
+        "共同约定“争吵 24 小时冷静机制”：冷静期后必须复盘一次",
+        "每季度检查一次共同约定是否仍然适用，按现实情况微调"
+      ],
+      "actionsAvoid": [
+        "避免在疲劳、酒精或深夜情绪高点时讨论重大关系决定"
+      ],
+      "tags": [
+        "张力融合",
+        "日支六冲"
+      ]
+    },
+    {
+      "id": "synastry.day_branch_liuhe",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.day_branch_liuhe"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 720,
+      "defaultPosture": "ADVANCE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "日支六合：日常相处容易形成默契",
+          "observation": "双方日支呈六合关系，代表生活习惯与亲密互动较容易形成配合，适合共同经营长期目标。"
+        }
+      },
+      "actionsForA": [
+        "把默契落到具体行动：共同制定生活分工与周末安排",
+        "在关系中保持主动表达，不要把默契当作不必沟通的理由"
+      ],
+      "actionsForB": [
+        "及时回应 A 的善意与配合，用小而具体的感谢强化正向循环",
+        "遇到不同意见时直接提出，而不是为了维持和谐而沉默"
+      ],
+      "actionsTogether": [
+        "每半年一起回顾一次共同目标与分工是否仍然合适",
+        "保留各自的独处与朋友空间，让默契不变成捆绑"
+      ],
+      "actionsAvoid": [
+        "避免因为“应该懂我”而省略必要说明"
+      ],
+      "tags": [
+        "日支六合"
+      ]
+    },
+    {
+      "id": "synastry.day_branch_liuchong",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.day_branch_liuchong"
+        ],
+        "tensionTags": [
+          "synastry.day_branch_liuchong"
+        ],
+        "minTotalWeight": 20
+      },
+      "priority": 700,
+      "defaultPosture": "CONSOLIDATE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "日支六冲：节奏与期待容易错位，适合提前约定规则",
+          "observation": "双方日支呈六冲关系，生活节奏、作息或对亲密距离的需求容易不同步，日常摩擦频率可能偏高；这描述的是磨合点，不是关系结论。",
+          "tensionTemplate": "六冲带来的张力也可以成为成长动力：把分歧规则化，比试图消除分歧更现实。"
+        }
+      },
+      "actionsForA": [
+        "在表达不满时聚焦具体行为与具体请求，避免人格评价",
+        "给彼此留出独立的恢复时间，不在对方疲惫时追问"
+      ],
+      "actionsForB": [
+        "遇到节奏冲突时先确认对方的时间安排，再协商折中方案",
+        "用书面或清单方式记录共同约定，减少口头误会"
+      ],
+      "actionsTogether": [
+        "约定冲突升级时的“暂停词”与 24 小时冷静复盘机制",
+        "每季度复盘一次高频摩擦场景，逐条调整规则"
+      ],
+      "actionsAvoid": [
+        "避免用冷处理、翻旧账或拿分手试探对方底线"
+      ],
+      "tags": [
+        "日支六冲"
+      ]
+    },
+    {
+      "id": "synastry.one_way_support",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.useful_one_way"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 620,
+      "defaultPosture": "BUILD",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "单向滋养：支持需要被看见，也需要回流",
+          "observation": "一方对另一方的喜用支持更明显，同时另一方可能带来消耗；这种结构并非不可持续，但需要留意付出与回馈是否平衡。"
+        }
+      },
+      "actionsForA": [
+        "把支持具体化，同时明确自己的底线与可承受范围，避免过度付出后积怨",
+        "定期表达自己的需求，让对方知道怎样回馈最有效"
+      ],
+      "actionsForB": [
+        "主动识别 A 的付出并给出具体反馈，而不是视为理所当然",
+        "找到自己能回馈的方式（情绪支持、分担事务、共同规划）"
+      ],
+      "actionsTogether": [
+        "每月一次“付出与回馈”对账：各说一件被支持的事和一件希望对方调整的事",
+        "把不平衡转化为可调整的分工，而不是道德评判"
+      ],
+      "actionsAvoid": [
+        "避免用牺牲换认可，也避免把对方的付出当作控制筹码"
+      ],
+      "tags": [
+        "单向滋养"
+      ]
+    },
+    {
+      "id": "synastry.mutual_drain",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.useful_mutual_drain"
+        ],
+        "tensionTags": [
+          "synastry.useful_mutual_drain"
+        ],
+        "minTotalWeight": 20
+      },
+      "priority": 680,
+      "defaultPosture": "CAUTION",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "相互消耗：压力叠加时需要更多空间与规则",
+          "observation": "双方偏旺的五行都容易触碰对方忌神，压力期可能彼此放大情绪反应；这是需要刻意经营的信号，不等于关系不能继续。",
+          "tensionTemplate": "摩擦频率偏高时，关系质量更依赖沟通机制与边界，而不是靠忍耐。"
+        }
+      },
+      "actionsForA": [
+        "压力大时先说明自己的状态，避免把情绪直接倾倒给对方",
+        "保留固定的个人恢复时间与独立空间"
+      ],
+      "actionsForB": [
+        "在对方需要空间时给予尊重，同时约定明确的回到对话的时间",
+        "用“我感到……我需要……”表达，减少指责式开头"
+      ],
+      "actionsTogether": [
+        "建立“压力期预案”：谁先暂停、多久复盘、哪些话题留到冷静后谈",
+        "必要时共同寻求伴侣咨询或可信赖的第三方支持"
+      ],
+      "actionsAvoid": [
+        "避免同时做出高杠杆财务或居住决定，避免情绪化威胁分手"
+      ],
+      "tags": [
+        "相互消耗"
+      ]
+    },
+    {
+      "id": "synastry.zwds_resonance",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.zwds_ming_spouse_resonance"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 660,
+      "defaultPosture": "ADVANCE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "紫微互映：命身宫与伴侣宫气质同频或互补",
+          "observation": "紫微盘上双方命宫/身宫与对方伴侣宫的主星气质同频或形成互补，代表情感理解与相处默契有较好的基础。"
+        }
+      },
+      "actionsForA": [
+        "把理解力转化为具体行动：记住对方在意的小事并持续回应",
+        "在对方焦虑时先共情，再一起拆解问题"
+      ],
+      "actionsForB": [
+        "在获得理解时明确表达感谢，让正向互动被看见",
+        "主动分享自己的脆弱与期待，而不是只展示稳定的一面"
+      ],
+      "actionsTogether": [
+        "每季度安排一次不谈事务的“关系约会”，维护情感连接",
+        "遇到分歧时提醒自己：同频不等于想法完全相同"
+      ],
+      "actionsAvoid": [
+        "避免因为“对方应该懂”而省略确认"
+      ],
+      "tags": [
+        "紫微互映",
+        "命宫"
+      ]
+    },
+    {
+      "id": "synastry.zwds_tension",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.zwds_ming_spouse_tension"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 650,
+      "defaultPosture": "CONSOLIDATE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "紫微互映见张力：压力期容易放大情绪反应",
+          "observation": "紫微盘上命宫/身宫与对方伴侣宫见煞或气质差异较大，压力期容易对彼此的反应更敏感；这提示需要更多沟通缓冲。",
+          "tensionTemplate": "张力不是判决书：把它当作提醒——提前约定冷静机制，比事后补救更有效。"
+        }
+      },
+      "actionsForA": [
+        "在情绪上来时先离场冷静，避免在高压下做关系决定",
+        "把期待说具体，减少对方猜测的空间"
+      ],
+      "actionsForB": [
+        "在对方表达压力时先倾听，不急着给方案或反驳",
+        "用固定时间讨论分歧，而不是在疲惫时临时开战"
+      ],
+      "actionsTogether": [
+        "约定冲突升级时的暂停信号与复盘时间",
+        "必要时一起做一次关系沟通咨询或阅读沟通类书籍"
+      ],
+      "actionsAvoid": [
+        "避免用沉默惩罚、翻旧账或把第三方卷入争执"
+      ],
+      "tags": [
+        "紫微互映",
+        "张力"
+      ]
+    },
+    {
+      "id": "synastry.fly_ji_cross",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.zwds_fly_ji_cross"
+        ],
+        "tensionTags": [
+          "synastry.zwds_fly_ji_cross"
+        ],
+        "minTotalWeight": 20
+      },
+      "priority": 620,
+      "defaultPosture": "CONSOLIDATE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "跨盘化忌互入：相关议题容易被放大",
+          "observation": "飞星层显示双方生年四化或宫干飞化中有化忌落入对方宫位，代表某些责任、财务或家庭议题容易被放大（流派定义有分歧，仅作参考）。",
+          "tensionTemplate": "化忌描述的是需要留意的课题，不是“注定不好”；把课题命名出来，反而更容易协商。"
+        }
+      },
+      "actionsForA": [
+        "识别最容易触发自己情绪的具体议题，提前准备冷静表达方式",
+        "涉及财务或家庭责任时，先书面确认边界与分工"
+      ],
+      "actionsForB": [
+        "在对方敏感议题上放慢节奏，先确认事实再表达判断",
+        "避免用化忌标签给对方贴“制造麻烦”的标签"
+      ],
+      "actionsTogether": [
+        "把“化忌议题”列成清单，每季度复盘一次哪些已经改善",
+        "重大共同决定引入可信任的第三方意见或专业咨询"
+      ],
+      "actionsAvoid": [
+        "避免在压力期做高杠杆财务决定或替对方承担超出能力的责任"
+      ],
+      "tags": [
+        "飞星互化",
+        "化忌"
+      ]
+    },
+    {
+      "id": "synastry.timing_high",
+      "domain": "TIMING_YEAR",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "synastry.timing_sync_high"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 640,
+      "defaultPosture": "ADVANCE",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "未来存在同频高光窗口，适合共同推进重要计划",
+          "observation": "未来周期中双方阶段节奏同步偏顺的年份较多，适合一起安排旅行、置业讨论、共同目标或关系推进；仍建议重大决定留冷静期。"
+        }
+      },
+      "actionsForA": [
+        "把想推进的共同计划列出来，与 B 对齐优先级与时间表",
+        "在高光窗口内主动安排深度沟通与共同体验"
+      ],
+      "actionsForB": [
+        "表达自己对未来的真实期待，与 A 一起把计划拆成可执行步骤",
+        "在顺利期也保留复盘习惯，不把好节奏当作理所当然"
+      ],
+      "actionsTogether": [
+        "每年初做一次“年度共同计划”对齐会，年中复盘一次",
+        "高光期也保持财务与情绪的缓冲空间"
+      ],
+      "actionsAvoid": [
+        "避免因为阶段顺畅就同时启动过多高杠杆决定"
+      ],
+      "tags": [
+        "周期同步",
+        "高光期"
+      ]
+    },
+    {
+      "id": "synastry.timing_pressure",
+      "domain": "TIMING_YEAR",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "synastry.timing_mutual_pressure"
+        ],
+        "tensionTags": [
+          "synastry.timing_mutual_pressure"
+        ],
+        "minTotalWeight": 20
+      },
+      "priority": 660,
+      "defaultPosture": "CAUTION",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "共同承压窗口：避免同时做重大变动",
+          "observation": "未来周期中存在双方阶段信号同步偏紧的年份，容易出现节奏冲突或情绪叠加；提醒错峰推进重大决定并保留冷静期。",
+          "tensionTemplate": "承压期不是“必出事”，而是提醒把节奏放慢、把支持做足。"
+        }
+      },
+      "actionsForA": [
+        "承压年份减少同时变动（换工作、搬家、大额支出），重大决定留冷静期",
+        "主动说明自己的压力水平，避免把情绪转成指责"
+      ],
+      "actionsForB": [
+        "在对方承压时多承担协调与日常事务，少做价值评判",
+        "约定压力期的沟通频率与暂停机制"
+      ],
+      "actionsTogether": [
+        "年初标记承压年份，提前安排预算缓冲与休假恢复",
+        "遇到持续情绪困扰时，鼓励彼此寻求专业心理支持"
+      ],
+      "actionsAvoid": [
+        "避免在承压期翻旧账、做高杠杆投资或情绪化提分手"
+      ],
+      "tags": [
+        "周期同步",
+        "承压期"
+      ]
+    },
+    {
+      "id": "synastry.collaboration_mode",
+      "domain": "CAREER",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.mode_collaboration"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 600,
+      "defaultPosture": "BUILD",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "协作/合伙模式：把分工、权责与退出机制写清楚",
+          "observation": "以协作或合伙视角审视双方结构：互补资源与沟通节奏是合作基础，但权责边界、分账与决策机制需要明确约定。"
+        }
+      },
+      "actionsForA": [
+        "明确自己负责的模块与交付标准，避免模糊分工",
+        "涉及共同出资时，提前书面约定出资、分润与退出条款"
+      ],
+      "actionsForB": [
+        "把自己的资源与限制坦诚说明，避免过度承诺",
+        "在决策分歧时回到共同目标，而不是争夺控制权"
+      ],
+      "actionsTogether": [
+        "建立固定的项目复盘节奏与冲突升级处理机制",
+        "重要合作前做一次角色与预期对齐"
+      ],
+      "actionsAvoid": [
+        "避免口头约定、混用个人与共同账户、替对方做超出授权的决定"
+      ],
+      "tags": [
+        "协作模式"
+      ]
+    },
+    {
+      "id": "synastry.general_partner_mode",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.mode_general_partner"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 560,
+      "defaultPosture": "BUILD",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "中性伴侣模式：关注支持方式与边界，而非角色标签",
+          "observation": "以中性伴侣视角解读：双方在情绪支持、责任承担与协作分工上的互动模式，比套用固定角色标签更有参考价值。"
+        }
+      },
+      "actionsForA": [
+        "说出自己偏好的支持方式（倾听、陪伴、实际帮助），并询问对方偏好",
+        "在分工上主动协商，而不是默认某一方应该承担"
+      ],
+      "actionsForB": [
+        "同样明确表达自己的需求与边界，避免用沉默或暗示测试对方",
+        "在对方付出时给出具体反馈，让支持形成正向循环"
+      ],
+      "actionsTogether": [
+        "每季度复盘一次分工与情绪支持是否平衡",
+        "把“我们怎么合作”放在“谁应该怎样”之前讨论"
+      ],
+      "actionsAvoid": [
+        "避免用性别或角色刻板印象替对方做决定"
+      ],
+      "tags": [
+        "中性模式"
+      ]
+    },
+    {
+      "id": "synastry.useful_neutral",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "synastry.useful_neutral"
+        ],
+        "tensionTags": [],
+        "minTotalWeight": 20
+      },
+      "priority": 560,
+      "defaultPosture": "BUILD",
+      "requiredSlots": [],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "五行互补不是主要变量，重心放在沟通与共同目标",
+          "observation": "双方喜用与忌神结构没有显著偏向，说明五行互补不是这段关系的主要变量；关系质量更多取决于沟通方式、共同目标与日常经营。"
+        }
+      },
+      "actionsForA": [
+        "把精力放在具体沟通与共同计划上，不必过度纠结五行是否互补",
+        "保持自己的兴趣与社交圈，让关系有呼吸感"
+      ],
+      "actionsForB": [
+        "主动创造共同体验与固定沟通时间",
+        "在分歧中聚焦具体问题与可执行方案"
+      ],
+      "actionsTogether": [
+        "每月一次轻松的关系回顾：什么让你感到被重视、什么希望调整",
+        "共同设定一个季度小目标并一起完成"
+      ],
+      "actionsAvoid": [
+        "避免用命理标签替现实沟通下结论"
+      ],
+      "tags": [
+        "中性",
+        "沟通"
+      ]
+    }
+  ]
+}

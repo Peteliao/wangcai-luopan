@@ -1,0 +1,15 @@
+{
+  "name": "@armiloom/core-serialize",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ReportIR 序列化（供 AI 润色，带证据引用校验）、lz-string 脱敏分享",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lz-string": "^1.5.0",
+    "zod": "^3.24.2"
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-synastry-seed-zh-hans",
+  "version": "0.1.0",
+  "checksumSha256": "540cf3abc1fef55f31afb6c7d347bf8b33f5a086315460a7aff6859785b528b9",
+  "rules": [
+    {
+      "id": "synastry.rule.useful_bidirectional",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 720,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "USEFUL_SUPPORT",
+        "value": "BIDIRECTIONAL"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.useful_bidirectional"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "OPPORTUNITY",
+        "weight": 70,
+        "label": "合盘·喜用双向互补",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.useful_one_way",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 560,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "USEFUL_SUPPORT",
+        "value": "ONE_WAY"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.useful_one_way"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "NEUTRAL",
+        "weight": 48,
+        "label": "合盘·喜用单向滋养",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.useful_mutual_drain",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 640,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "USEFUL_SUPPORT",
+        "value": "MUTUAL_DRAIN"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.useful_mutual_drain"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 60,
+        "label": "合盘·喜用相互消耗",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.day_branch_liuhe",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 700,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "DAY_BRANCH",
+        "value": "六合"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.day_branch_liuhe"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "OPPORTUNITY",
+        "weight": 65,
+        "label": "合盘·日支六合",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.day_branch_liuchong",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 700,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "DAY_BRANCH",
+        "value": "六冲"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.day_branch_liuchong"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 65,
+        "label": "合盘·日支六冲",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.day_branch_xing",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 620,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "DAY_BRANCH",
+        "value": "相刑"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.day_branch_xing"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 50,
+        "label": "合盘·日支相刑",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.day_branch_hai",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 600,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "DAY_BRANCH",
+        "value": "相害"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.day_branch_hai"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 46,
+        "label": "合盘·日支相害",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.stem_combine_success",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 680,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "DAY_STEM",
+        "value": "SUCCESS"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.stem_combine_success"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "OPPORTUNITY",
+        "weight": 60,
+        "label": "合盘·日主五合成立",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.useful_vs_chong_tension",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 860,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "cross",
+            "predicate": "USEFUL_SUPPORT",
+            "value": "BIDIRECTIONAL"
+          },
+          {
+            "op": "cross",
+            "predicate": "DAY_BRANCH",
+            "value": "六冲"
+          }
+        ]
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.useful_vs_chong_tension"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "NEUTRAL",
+        "weight": 85,
+        "label": "合盘·喜用互补与日支六冲并存",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.zwds_ming_spouse_resonance",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 660,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "PALACE_OVERLAP",
+        "value": "MING_SPOUSE:RESONANCE"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.zwds_ming_spouse_resonance"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "OPPORTUNITY",
+        "weight": 55,
+        "label": "紫微合盘·命宫与伴侣宫同频",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.zwds_ming_spouse_tension",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 640,
+      "conflictsWith": [],
+      "confidence": "DEBATED",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "PALACE_OVERLAP",
+        "value": "MING_SPOUSE:TENSION"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.zwds_ming_spouse_tension"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 52,
+        "label": "紫微合盘·命宫与伴侣宫见煞张力",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.fly_ji_cross",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 600,
+      "conflictsWith": [],
+      "confidence": "DEBATED",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "hasTag",
+        "tag": "synastry.zwds_fly_ji_cross"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.fly_ji_cross"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "RISK",
+        "weight": 45,
+        "label": "紫微合盘·跨盘化忌互入",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.timing_sync_high",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 620,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "TIMING_WINDOW",
+        "value": "SYNC_HIGH"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.timing_sync_high"
+        ],
+        "domain": "TIMING_YEAR",
+        "polarity": "OPPORTUNITY",
+        "weight": 55,
+        "label": "双人周期·同频高光窗口",
+        "horizon": "ANNUAL"
+      }
+    },
+    {
+      "id": "synastry.rule.timing_mutual_pressure",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 620,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "TIMING_WINDOW",
+        "value": "MUTUAL_PRESSURE"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.timing_mutual_pressure"
+        ],
+        "domain": "TIMING_YEAR",
+        "polarity": "RISK",
+        "weight": 55,
+        "label": "双人周期·共同承压窗口",
+        "horizon": "ANNUAL"
+      }
+    },
+    {
+      "id": "synastry.rule.collaboration_mode",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 520,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "MODE",
+        "value": "COLLABORATION"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.collaboration_mode"
+        ],
+        "domain": "CAREER",
+        "polarity": "NEUTRAL",
+        "weight": 30,
+        "label": "合盘·协作/合伙模式",
+        "horizon": "LIFELONG"
+      }
+    },
+    {
+      "id": "synastry.rule.general_partner_mode",
+      "schemaVersion": 1,
+      "system": "SYNASTRY",
+      "schools": [
+        "合盘",
+        "子平",
+        "飞星"
+      ],
+      "priority": 520,
+      "conflictsWith": [],
+      "confidence": "CONSENSUS",
+      "source": "合盘种子规则库 v1",
+      "when": {
+        "op": "cross",
+        "predicate": "MODE",
+        "value": "GENERAL_PARTNER"
+      },
+      "emit": {
+        "tags": [
+          "synastry.rule.general_partner_mode"
+        ],
+        "domain": "RELATIONSHIP",
+        "polarity": "NEUTRAL",
+        "weight": 30,
+        "label": "合盘·中性伴侣模式",
+        "horizon": "LIFELONG"
+      }
+    }
+  ]
+}

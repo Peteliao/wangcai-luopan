@@ -1,0 +1,124 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`snapshot · 引擎计算 > 固定命例四柱与十神 1`] = `
+{
+  "dayMaster": {
+    "element": "金",
+    "stem": "辛",
+  },
+  "luckStart": {
+    "days": 8,
+    "forward": false,
+    "months": 0,
+    "startSolar": "1993-06-23",
+    "years": 3,
+  },
+  "pillars": [
+    "年柱:庚午:劫财:路旁土",
+    "月柱:壬午:正印:杨柳木",
+    "日柱:辛亥:比肩:钗钏金",
+    "时柱:壬辰:正印:长流水",
+  ],
+  "usefulElements": [
+    "水",
+    "木",
+  ],
+}
+`;
+
+exports[`snapshot · 引擎计算 > 固定命例紫微主星与四化 1`] = `
+{
+  "bodyBranch": "戌",
+  "effectiveSolarDate": "1990-06-15",
+  "fiveElementsClass": "土五局",
+  "palaces": [
+    {
+      "major": [
+        "七杀",
+      ],
+      "name": "命宫",
+      "stemBranch": "戊寅",
+    },
+    {
+      "major": [
+        "天同化忌",
+      ],
+      "name": "父母",
+      "stemBranch": "己卯",
+    },
+    {
+      "major": [
+        "武曲化权",
+      ],
+      "name": "福德",
+      "stemBranch": "庚辰",
+    },
+    {
+      "major": [
+        "太阳化禄",
+      ],
+      "name": "田宅",
+      "stemBranch": "辛巳",
+    },
+    {
+      "major": [
+        "破军",
+      ],
+      "name": "官禄",
+      "stemBranch": "壬午",
+    },
+    {
+      "major": [
+        "天机",
+      ],
+      "name": "仆役",
+      "stemBranch": "癸未",
+    },
+    {
+      "major": [
+        "紫微",
+        "天府",
+      ],
+      "name": "迁移",
+      "stemBranch": "甲申",
+    },
+    {
+      "major": [
+        "太阴化科",
+      ],
+      "name": "疾厄",
+      "stemBranch": "乙酉",
+    },
+    {
+      "major": [
+        "贪狼",
+      ],
+      "name": "财帛",
+      "stemBranch": "丙戌",
+    },
+    {
+      "major": [
+        "巨门",
+      ],
+      "name": "子女",
+      "stemBranch": "丁亥",
+    },
+    {
+      "major": [
+        "廉贞",
+        "天相",
+      ],
+      "name": "夫妻",
+      "stemBranch": "戊子",
+    },
+    {
+      "major": [
+        "天梁",
+      ],
+      "name": "兄弟",
+      "stemBranch": "己丑",
+    },
+  ],
+  "soulBranch": "寅",
+}
+`;

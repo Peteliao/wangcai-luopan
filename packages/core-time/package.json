@@ -1,0 +1,12 @@
+{
+  "name": "@armiloom/core-time",
+  "version": "0.1.0",
+  "private": true,
+  "description": "历史时区/DST 覆写、NOAA/Meeus EoT、CivilDateTime、真太阳时轨",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@armiloom/core-synastry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "双人合盘：八字合盘、紫微互参、大运流年同步、六维关系画像与可选择日联动",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

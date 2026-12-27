@@ -1,0 +1,14 @@
+{
+  "name": "@armiloom/core-storage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IndexedDB (Dexie)、命例/规则包/字库/语料包版本化 + 验盘笔记",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "dexie": "^4.0.11"
+  }
+}

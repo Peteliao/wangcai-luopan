@@ -1,0 +1,19 @@
+{
+  "name": "旺财小罗盘",
+  "short_name": "旺财小罗盘",
+  "description": "打开旺财小罗盘，八字紫微取名全，少走弯路心不烦！",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e5",
+  "theme_color": "#17130f",
+  "lang": "zh-Hans",
+  "icons": [
+    {
+      "src": "/logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

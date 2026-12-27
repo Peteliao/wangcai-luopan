@@ -1,0 +1,1972 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "core-verdict-slip-hans",
+  "version": "0.1.0",
+  "checksumSha256": "2f1cbf1a57126acd602c3a58b2cb64f6ab83c7c7b208bf82d70fcc0b4fef88b0",
+  "verses": [
+    {
+      "id": "v.1.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "厚土藏金底蕴长",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "厚土藏金底蘊長"
+    },
+    {
+      "id": "v.2.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "清和入局气宇扬",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "清和入局氣宇揚"
+    },
+    {
+      "id": "v.3.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "锋芒收束待风光",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "鋒芒收束待風光"
+    },
+    {
+      "id": "v.4.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "顺势铺开万里疆",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "顺勢鋪開萬里疆"
+    },
+    {
+      "id": "v.5.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "且借静水流深力",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "hant": "且借靜水流深力"
+    },
+    {
+      "id": "v.6.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "莫因急进失方向",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "hant": "莫因急進失方向"
+    },
+    {
+      "id": "v.7.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "稳步开局莫急忙",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "穩步開局莫急忙"
+    },
+    {
+      "id": "v.8.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "从容落子自彰扬",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "從容落子自彰揚"
+    },
+    {
+      "id": "v.9.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "心藏丘壑志自明",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "心藏丘壑志自明"
+    },
+    {
+      "id": "v.10.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "风急须将舵守定",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "風急須將舵守定"
+    },
+    {
+      "id": "v.11.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "细磨利器待时行",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "细磨利器待时行"
+    },
+    {
+      "id": "v.12.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "担重方知步要轻",
+      "semanticTags": [
+        "PRESSURE"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "擔重方知步要輕"
+    },
+    {
+      "id": "v.13.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "先收散念归一处",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "hant": "先收散念歸一處"
+    },
+    {
+      "id": "v.14.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "逢烦先退三分省",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "hant": "逢煩先退三分省"
+    },
+    {
+      "id": "v.15.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "小步成环自可宁",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "小步成環自可寧"
+    },
+    {
+      "id": "v.16.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "留得余力见澄清",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "留得餘力見澄清"
+    },
+    {
+      "id": "v.17.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "根深不惧岁寒高",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "根深不懼歲寒高"
+    },
+    {
+      "id": "v.18.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "乘风振翼上云遥",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "乘風振翼上雲遥"
+    },
+    {
+      "id": "v.19.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "敛锋养锐待春韶",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "斂鋒養銳待春韶"
+    },
+    {
+      "id": "v.20.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "新程渐阔意气豪",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "新程渐闊意氣豪"
+    },
+    {
+      "id": "v.21.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "先固本源再望远",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "hant": "先固本源再望遠"
+    },
+    {
+      "id": "v.22.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "行前先把界限划",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "hant": "行前先把界限劃"
+    },
+    {
+      "id": "v.23.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "循序渐进自登高",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "循序渐進自登高"
+    },
+    {
+      "id": "v.24.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "稳握节奏渡潮高",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "穩握節奏渡潮高"
+    },
+    {
+      "id": "v.25.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "静水涵光意自安",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "an",
+      "hant": "靜水涵光意自安"
+    },
+    {
+      "id": "v.26.natal.qi",
+      "scope": "NATAL",
+      "role": "QI",
+      "text": "久经风雨心仍安",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "久經風雨心仍安"
+    },
+    {
+      "id": "v.27.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "厚积薄发端可攀",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "an",
+      "hant": "厚積薄發端可攀"
+    },
+    {
+      "id": "v.28.natal.cheng",
+      "scope": "NATAL",
+      "role": "CHENG",
+      "text": "收束枝叶归本端",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "收束枝葉歸本端"
+    },
+    {
+      "id": "v.29.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "先收浮躁守一段",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "hant": "先收浮躁守一段"
+    },
+    {
+      "id": "v.30.natal.zhuan",
+      "scope": "NATAL",
+      "role": "ZHUAN",
+      "text": "逢歧暂歇再重判",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "hant": "逢歧暫歇再重判"
+    },
+    {
+      "id": "v.31.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "徐图渐进自宽安",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "an",
+      "hant": "徐圖渐進自寬安"
+    },
+    {
+      "id": "v.32.natal.he",
+      "scope": "NATAL",
+      "role": "HE",
+      "text": "守正从容岁月宽",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "守正從容歲月寬"
+    },
+    {
+      "id": "v.33.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "新岁逢时气象扬",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "新歲逢时氣象揚"
+    },
+    {
+      "id": "v.34.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "岁序更新底蕴长",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "歲序更新底蘊長"
+    },
+    {
+      "id": "v.35.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "借势开门见景光",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "借勢開門見景光"
+    },
+    {
+      "id": "v.36.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "稳守基盘待景光",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "穩守基盤待景光"
+    },
+    {
+      "id": "v.37.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "机会来临先核量",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "hant": "機會來臨先核量"
+    },
+    {
+      "id": "v.38.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "大额决策宜暂放",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "hant": "大額決策宜暫放"
+    },
+    {
+      "id": "v.39.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "顺势推进莫慌忙",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "顺勢推進莫慌忙"
+    },
+    {
+      "id": "v.40.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "留足退路自安常",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "留足退路自安常"
+    },
+    {
+      "id": "v.41.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "流年清朗路自明",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "流年清朗路自明"
+    },
+    {
+      "id": "v.42.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "风来缓步意须宁",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "風來緩步意須寧"
+    },
+    {
+      "id": "v.43.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "贵人引路共前行",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "貴人引路共前行"
+    },
+    {
+      "id": "v.44.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "分歧须将话语轻",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "分歧須將話語輕"
+    },
+    {
+      "id": "v.45.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "先分主次莫争胜",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "hant": "先分主次莫爭勝"
+    },
+    {
+      "id": "v.46.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "冷静一天再论定",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "hant": "冷靜一天再論定"
+    },
+    {
+      "id": "v.47.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "小步落子自清明",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "小步落子自清明"
+    },
+    {
+      "id": "v.48.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "留白守信得长宁",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "留白守信得長寧"
+    },
+    {
+      "id": "v.49.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "岁华顺势上登高",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "歲華顺勢上登高"
+    },
+    {
+      "id": "v.50.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "养精蓄锐待春韶",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "養精蓄銳待春韶"
+    },
+    {
+      "id": "v.51.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "新机渐启意气豪",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "新機渐啟意氣豪"
+    },
+    {
+      "id": "v.52.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "繁务当前莫自劳",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "繁務當前莫自勞"
+    },
+    {
+      "id": "v.53.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "聚焦一事莫旁骛",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "hant": "聚焦一事莫旁騖"
+    },
+    {
+      "id": "v.54.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "风控先设戒轻躁",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "hant": "風控先設戒輕躁"
+    },
+    {
+      "id": "v.55.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "稳握节律任远遥",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "穩握節律任遠遥"
+    },
+    {
+      "id": "v.56.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "缓行留白自清高",
+      "semanticTags": [
+        "CAUTION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "緩行留白自清高"
+    },
+    {
+      "id": "v.57.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "和风入岁意自安",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "和風入歲意自安"
+    },
+    {
+      "id": "v.58.annual.qi",
+      "scope": "ANNUAL",
+      "role": "QI",
+      "text": "事繁须把心放宽",
+      "semanticTags": [
+        "PRESSURE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "事繁須把心放寬"
+    },
+    {
+      "id": "v.59.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "步步有据可登攀",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "步步有據可登攀"
+    },
+    {
+      "id": "v.60.annual.cheng",
+      "scope": "ANNUAL",
+      "role": "CHENG",
+      "text": "旧业深耕端自宽",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "舊業深耕端自寬"
+    },
+    {
+      "id": "v.61.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "先核底线再落判",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "hant": "先核底線再落判"
+    },
+    {
+      "id": "v.62.annual.zhuan",
+      "scope": "ANNUAL",
+      "role": "ZHUAN",
+      "text": "压力叠加宜暂缓",
+      "semanticTags": [
+        "PRESSURE"
+      ],
+      "hant": "壓力疊加宜暫緩"
+    },
+    {
+      "id": "v.63.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "顺时积累岁岁安",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "顺时積累歲歲安"
+    },
+    {
+      "id": "v.64.annual.he",
+      "scope": "ANNUAL",
+      "role": "HE",
+      "text": "守稳节奏得宽安",
+      "semanticTags": [
+        "PRESSURE"
+      ],
+      "rhymeGroup": "an",
+      "hant": "守穩節奏得寬安"
+    },
+    {
+      "id": "v.65.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "两心相照底蕴长",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "两心相照底蘊長"
+    },
+    {
+      "id": "v.66.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "刚柔相遇各飞扬",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "剛柔相遇各飛揚"
+    },
+    {
+      "id": "v.67.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "互济同舟见景光",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "互濟同舟見景光"
+    },
+    {
+      "id": "v.68.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "节奏参差须共商",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "節奏參差須共商"
+    },
+    {
+      "id": "v.69.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "把期待说具体处",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "hant": "把期待說具體處"
+    },
+    {
+      "id": "v.70.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "分歧先停各退让",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "hant": "分歧先停各退讓"
+    },
+    {
+      "id": "v.71.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "留白守信自安常",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "留白守信自安常"
+    },
+    {
+      "id": "v.72.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "磨合见真意更扬",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "磨合見真意更揚"
+    },
+    {
+      "id": "v.73.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "两星相映各分明",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "两星相映各分明"
+    },
+    {
+      "id": "v.74.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "气质相殊须共听",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "氣質相殊須共聽"
+    },
+    {
+      "id": "v.75.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "刚柔互济亦同行",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "剛柔互濟亦同行"
+    },
+    {
+      "id": "v.76.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "偶有风波意自宁",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "偶有風波意自寧"
+    },
+    {
+      "id": "v.77.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "各陈所需不遮掩",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "hant": "各陳所需不遮掩"
+    },
+    {
+      "id": "v.78.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "冷静一宵再论定",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "hant": "冷靜一宵再論定"
+    },
+    {
+      "id": "v.79.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "留白守信自长宁",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "留白守信自長寧"
+    },
+    {
+      "id": "v.80.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "相扶相谅见清明",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "相扶相谅見清明"
+    },
+    {
+      "id": "v.81.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "双影临风意自高",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "双影臨風意自高"
+    },
+    {
+      "id": "v.82.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "各有来路势自遥",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "各有來路勢自遥"
+    },
+    {
+      "id": "v.83.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "同心共把岁月韶",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "同心共把歲月韶"
+    },
+    {
+      "id": "v.84.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "步调不齐须共调",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "步調不齊須共調"
+    },
+    {
+      "id": "v.85.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "先问对方真所愿",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "hant": "先問對方真所願"
+    },
+    {
+      "id": "v.86.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "争执暂歇戒轻躁",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "hant": "爭執暫歇戒輕躁"
+    },
+    {
+      "id": "v.87.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "相携稳步共登高",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "相攜穩步共登高"
+    },
+    {
+      "id": "v.88.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "磨合之后见清韶",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "磨合之後見清韶"
+    },
+    {
+      "id": "v.89.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "并肩看水意自安",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "an",
+      "hant": "并肩看水意自安"
+    },
+    {
+      "id": "v.90.relationship.qi",
+      "scope": "RELATIONSHIP",
+      "role": "QI",
+      "text": "各自根系本自端",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "an",
+      "hant": "各自根系本自端"
+    },
+    {
+      "id": "v.91.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "互补相扶路更宽",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "an",
+      "hant": "互補相扶路更寬"
+    },
+    {
+      "id": "v.92.relationship.cheng",
+      "scope": "RELATIONSHIP",
+      "role": "CHENG",
+      "text": "界限谈明心自宽",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "an",
+      "hant": "界限談明心自寬"
+    },
+    {
+      "id": "v.93.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "每月复盘两件事",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "hant": "每月復盤两件事"
+    },
+    {
+      "id": "v.94.relationship.zhuan",
+      "scope": "RELATIONSHIP",
+      "role": "ZHUAN",
+      "text": "情绪起时先暂缓",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "hant": "情緒起时先暫緩"
+    },
+    {
+      "id": "v.95.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "和而不同岁岁安",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "rhymeGroup": "an",
+      "hant": "和而不同歲歲安"
+    },
+    {
+      "id": "v.96.relationship.he",
+      "scope": "RELATIONSHIP",
+      "role": "HE",
+      "text": "留足余地两心宽",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "rhymeGroup": "an",
+      "hant": "留足餘地两心寬"
+    },
+    {
+      "id": "v.97.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "同频今岁气象扬",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "同頻今歲氣象揚"
+    },
+    {
+      "id": "v.98.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "同舟今岁遇风霜",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "同舟今歲遇風霜"
+    },
+    {
+      "id": "v.99.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "共举新猷见景光",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "共舉新猷見景光"
+    },
+    {
+      "id": "v.100.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "一稳一扶共渡长",
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "一穩一扶共渡長"
+    },
+    {
+      "id": "v.101.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "共同目标先列项",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "hant": "共同目標先列項"
+    },
+    {
+      "id": "v.102.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "高杠杆事宜暂放",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "hant": "高杠杆事宜暫放"
+    },
+    {
+      "id": "v.103.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "同步前行莫慌忙",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "同步前行莫慌忙"
+    },
+    {
+      "id": "v.104.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "错峰缓行自安常",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "rhymeGroup": "ang",
+      "hant": "錯峰緩行自安常"
+    },
+    {
+      "id": "v.105.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "今岁双星并耀明",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "今歲双星并耀明"
+    },
+    {
+      "id": "v.106.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "流年引动话须听",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "流年引動話須聽"
+    },
+    {
+      "id": "v.107.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "同向筹谋共赴行",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "同向籌谋共赴行"
+    },
+    {
+      "id": "v.108.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "一方托底一方宁",
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "一方托底一方寧"
+    },
+    {
+      "id": "v.109.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "预算分工先议定",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "hant": "预算分工先議定"
+    },
+    {
+      "id": "v.110.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "关系议题少辩胜",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "hant": "關系議題少辯勝"
+    },
+    {
+      "id": "v.111.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "携手落子自清明",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "攜手落子自清明"
+    },
+    {
+      "id": "v.112.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "多留对话得长宁",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "rhymeGroup": "ing",
+      "hant": "多留對話得長寧"
+    },
+    {
+      "id": "v.113.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "双轨同趋意气豪",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "双軌同趨意氣豪"
+    },
+    {
+      "id": "v.114.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "并辔逢坡莫自劳",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "并轡逢坡莫自勞"
+    },
+    {
+      "id": "v.115.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "共拓新程向远遥",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "共拓新程向遠遥"
+    },
+    {
+      "id": "v.116.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "稳者分担劳者陶",
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "穩者分擔勞者陶"
+    },
+    {
+      "id": "v.117.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "年度计划先定稿",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "hant": "年度計劃先定稿"
+    },
+    {
+      "id": "v.118.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "压力叠加戒轻躁",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "hant": "壓力疊加戒輕躁"
+    },
+    {
+      "id": "v.119.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "同频稳步共登高",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "同頻穩步共登高"
+    },
+    {
+      "id": "v.120.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "错峰留白意自高",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "rhymeGroup": "ao",
+      "hant": "錯峰留白意自高"
+    },
+    {
+      "id": "v.121.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "今岁同舟意自安",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "an",
+      "hant": "今歲同舟意自安"
+    },
+    {
+      "id": "v.122.couple_annual.qi",
+      "scope": "COUPLE_ANNUAL",
+      "role": "QI",
+      "text": "关系关口宜细观",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "rhymeGroup": "an",
+      "hant": "關系關口宜细觀"
+    },
+    {
+      "id": "v.123.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "互补合力路更宽",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "an",
+      "hant": "互補合力路更寬"
+    },
+    {
+      "id": "v.124.couple_annual.cheng",
+      "scope": "COUPLE_ANNUAL",
+      "role": "CHENG",
+      "text": "一肩稳住一肩安",
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "rhymeGroup": "an",
+      "hant": "一肩穩住一肩安"
+    },
+    {
+      "id": "v.125.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "共同账户先核判",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "hant": "共同賬戶先核判"
+    },
+    {
+      "id": "v.126.couple_annual.zhuan",
+      "scope": "COUPLE_ANNUAL",
+      "role": "ZHUAN",
+      "text": "分歧当日莫积攒",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "hant": "分歧當日莫積攢"
+    },
+    {
+      "id": "v.127.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "同向经营岁岁安",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "rhymeGroup": "an",
+      "hant": "同向經營歲歲安"
+    },
+    {
+      "id": "v.128.couple_annual.he",
+      "scope": "COUPLE_ANNUAL",
+      "role": "HE",
+      "text": "留白相谅两心宽",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "rhymeGroup": "an",
+      "hant": "留白相谅两心寬"
+    }
+  ],
+  "titleRules": [
+    {
+      "id": "t.natal.build",
+      "scopes": [
+        "NATAL"
+      ],
+      "semanticTags": [
+        "BUILD"
+      ],
+      "priority": 700,
+      "signTitle": "厚积待发",
+      "toneTag": "蓄势之象",
+      "classicGrade": "中平 · 蓄势",
+      "hantTitle": "厚積待發",
+      "hantToneTag": "蓄勢之象"
+    },
+    {
+      "id": "t.natal.advance",
+      "scopes": [
+        "NATAL"
+      ],
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "priority": 720,
+      "signTitle": "顺势展卷",
+      "toneTag": "顺遂之象",
+      "classicGrade": "上平 · 顺遂",
+      "hantTitle": "順勢展卷",
+      "hantToneTag": "順遂之象"
+    },
+    {
+      "id": "t.natal.consolidate",
+      "scopes": [
+        "NATAL"
+      ],
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "priority": 680,
+      "signTitle": "稳中有进",
+      "toneTag": "守成之象",
+      "classicGrade": "中平 · 蓄势",
+      "hantTitle": "穩中有進",
+      "hantToneTag": "守成之象"
+    },
+    {
+      "id": "t.natal.caution",
+      "scopes": [
+        "NATAL"
+      ],
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 690,
+      "signTitle": "缓步守心",
+      "toneTag": "审慎之象",
+      "classicGrade": "稳守 · 审慎",
+      "hantTitle": "緩步守心",
+      "hantToneTag": "審慎之象"
+    },
+    {
+      "id": "t.annual.advance",
+      "scopes": [
+        "ANNUAL"
+      ],
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "priority": 720,
+      "signTitle": "乘风有度",
+      "toneTag": "推进之象",
+      "classicGrade": "上平 · 顺遂",
+      "hantTitle": "乘風有度",
+      "hantToneTag": "推進之象"
+    },
+    {
+      "id": "t.annual.build",
+      "scopes": [
+        "ANNUAL"
+      ],
+      "semanticTags": [
+        "BUILD"
+      ],
+      "priority": 690,
+      "signTitle": "蓄力待时",
+      "toneTag": "蓄势之象",
+      "classicGrade": "中平 · 蓄势",
+      "hantTitle": "蓄力待時",
+      "hantToneTag": "蓄勢之象"
+    },
+    {
+      "id": "t.annual.tension",
+      "scopes": [
+        "ANNUAL"
+      ],
+      "semanticTags": [
+        "TENSION",
+        "CONSOLIDATE"
+      ],
+      "priority": 700,
+      "signTitle": "稳桨渡澜",
+      "toneTag": "磨合之象",
+      "classicGrade": "中平 · 磨合",
+      "hantTitle": "穩槳渡瀾",
+      "hantToneTag": "磨合之象"
+    },
+    {
+      "id": "t.annual.caution",
+      "scopes": [
+        "ANNUAL"
+      ],
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 710,
+      "signTitle": "留白慢行",
+      "toneTag": "审慎之象",
+      "classicGrade": "稳守 · 审慎",
+      "hantTitle": "留白慢行",
+      "hantToneTag": "審慎之象"
+    },
+    {
+      "id": "t.rel.harmony",
+      "scopes": [
+        "RELATIONSHIP"
+      ],
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "priority": 720,
+      "signTitle": "双星同轨",
+      "toneTag": "互补之象",
+      "classicGrade": "上平 · 顺遂",
+      "hantTitle": "雙星同軌",
+      "hantToneTag": "互補之象"
+    },
+    {
+      "id": "t.rel.tension",
+      "scopes": [
+        "RELATIONSHIP"
+      ],
+      "semanticTags": [
+        "TENSION"
+      ],
+      "priority": 730,
+      "signTitle": "磨合见真",
+      "toneTag": "互补磨合之象",
+      "classicGrade": "中平 · 磨合",
+      "hantTitle": "磨合見真",
+      "hantToneTag": "互補磨合之象"
+    },
+    {
+      "id": "t.rel.consolidate",
+      "scopes": [
+        "RELATIONSHIP"
+      ],
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "priority": 690,
+      "signTitle": "和而不同",
+      "toneTag": "守衡之象",
+      "classicGrade": "中平 · 磨合",
+      "hantTitle": "和而不同",
+      "hantToneTag": "守衡之象"
+    },
+    {
+      "id": "t.rel.caution",
+      "scopes": [
+        "RELATIONSHIP"
+      ],
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 700,
+      "signTitle": "留白相守",
+      "toneTag": "审慎之象",
+      "classicGrade": "稳守 · 审慎",
+      "hantTitle": "留白相守",
+      "hantToneTag": "審慎之象"
+    },
+    {
+      "id": "t.ca.advance",
+      "scopes": [
+        "COUPLE_ANNUAL"
+      ],
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "priority": 730,
+      "signTitle": "同频共举",
+      "toneTag": "同频之象",
+      "classicGrade": "上平 · 顺遂",
+      "hantTitle": "同頻共舉",
+      "hantToneTag": "同頻之象"
+    },
+    {
+      "id": "t.ca.support",
+      "scopes": [
+        "COUPLE_ANNUAL"
+      ],
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "priority": 710,
+      "signTitle": "相扶一程",
+      "toneTag": "托底之象",
+      "classicGrade": "中平 · 蓄势",
+      "hantTitle": "相扶一程",
+      "hantToneTag": "托底之象"
+    },
+    {
+      "id": "t.ca.pressure",
+      "scopes": [
+        "COUPLE_ANNUAL"
+      ],
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "priority": 720,
+      "signTitle": "并辔缓行",
+      "toneTag": "共守之象",
+      "classicGrade": "稳守 · 审慎",
+      "hantTitle": "並轡緩行",
+      "hantToneTag": "共守之象"
+    },
+    {
+      "id": "t.ca.focus",
+      "scopes": [
+        "COUPLE_ANNUAL"
+      ],
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "priority": 740,
+      "signTitle": "对话生明",
+      "toneTag": "沟通之象",
+      "classicGrade": "中平 · 磨合",
+      "hantTitle": "對話生明",
+      "hantToneTag": "溝通之象"
+    }
+  ],
+  "plainTemplates": [
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "priority": 700,
+      "template": "命局底色偏于沉淀与积累，优势在吸收与复盘，主要变量是启动节奏与对外表达；长期重心是先做小闭环，再逐步放大输出。",
+      "hant": "命局底色偏於沉澱與積累，優勢在吸收與復盤，主要變量是啟動節奏與對外表達；長期重心是先做小閉環，再逐步放大輸出。"
+    },
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "priority": 720,
+      "template": "命局结构契合当前推进节奏，优势与资源较易形成合力；主要变量在于保持收支与精力的边界，长期重心是把机会沉淀为可复用的能力。",
+      "hant": "命局結構契合當前推進節奏，優勢與資源較易形成合力；主要變量在於保持收支與精力的邊界，長期重心是把機會沉澱為可複用的能力。"
+    },
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "priority": 680,
+      "template": "命局呈现优势与张力并存的格局，适合在稳住基本盘的同时打磨方法；主要变量是节奏与预期管理，长期重心在于把分歧规则化。",
+      "hant": "命局呈現優勢與張力並存的格局，適合在穩住基本盤的同時打磨方法；主要變量是節奏與預期管理，長期重心在於把分歧規則化。"
+    },
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 690,
+      "template": "命局压力与责任信号较为集中，优势是承担与执行；主要变量是恢复节律与边界，长期重心是先稳住作息与现金流，再谈扩张。",
+      "hant": "命局壓力與責任信號較為集中，優勢是承擔與執行；主要變量是恢復節律與邊界，長期重心是先穩住作息與現金流，再談擴張。"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "priority": 720,
+      "template": "{{year}} 年阶段信号偏顺，机会与协作窗口相对活跃；主要变量在于避免同时启动过多高杠杆计划，行动重心是把重要事项拆成可验证的小步。",
+      "hant": "{{year}} 年階段信號偏順，機會與協作窗口相對活躍；主要變量在於避免同時啟動過多高槓桿計劃，行動重心是把重要事項拆成可驗證的小步。"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "priority": 690,
+      "template": "{{year}} 年适合蓄力与打磨底层能力，外部节奏未必急促；主要变量是持续输出而非囤积准备，行动重心是固定频率交付与复盘。",
+      "hant": "{{year}} 年適合蓄力與打磨底層能力，外部節奏未必急促；主要變量是持續輸出而非囤積準備，行動重心是固定頻率交付與複盤。"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "TENSION",
+        "CONSOLIDATE"
+      ],
+      "priority": 700,
+      "template": "{{year}} 年存在推进与磨合并行的信号，机会与摩擦可能同源；主要变量是沟通与时序安排，行动重心是提前约定边界与冷静机制。",
+      "hant": "{{year}} 年存在推進與磨合並行的信號，機會與摩擦可能同源；主要變量是溝通與時序安排，行動重心是提前約定邊界與冷靜機制。"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 710,
+      "template": "{{year}} 年压力或变动信号相对集中，宜放慢决策节奏；主要变量是情绪与预算缓冲，行动重心是守住睡眠、现金流与关键关系。",
+      "hant": "{{year}} 年壓力或變動信號相對集中，宜放慢決策節奏；主要變量是情緒與預算緩衝，行動重心是守住睡眠、現金流與關鍵關係。"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "priority": 720,
+      "template": "双方结构以互补与默契为主要底色，容易在长期目标上形成合力；主要变量是保留各自空间，经营重心在于把理解落到固定沟通与共同仪式。",
+      "hant": "雙方結構以互補與默契為主要底色，容易在長期目標上形成合力；主要變量是保留各自空間，經營重心在於把理解落到固定溝通與共同儀式。"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "priority": 730,
+      "template": "关系呈现吸引与摩擦同源的特征，成长价值与日常磨合成本并存；主要变量是节奏差异与表达方式，经营重心在于把分歧提前规则化而非靠忍耐。",
+      "hant": "關係呈現吸引與摩擦同源的特徵，成長價值與日常磨合成本並存；主要變量是節奏差異與表達方式，經營重心在於把分歧提前規則化而非靠忍耐。"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "priority": 690,
+      "template": "双方相处总体平稳但仍有议题需要协商，优势在于愿意共同调整；主要变量是责任与边界分配，经营重心是定期复盘分工与期待。",
+      "hant": "雙方相處總體平穩但仍有議題需要協商，優勢在於願意共同調整；主要變量是責任與邊界分配，經營重心是定期覆盤分工與期待。"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 700,
+      "template": "压力期彼此容易放大情绪反应，关系韧性需要刻意维护；主要变量是恢复空间与求助机制，经营重心是先稳住沟通秩序再处理分歧。",
+      "hant": "壓力期彼此容易放大情緒反應，關係韌性需要刻意維護；主要變量是恢復空間與求助機制，經營重心是先穩住溝通秩序再處理分歧。"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "priority": 730,
+      "template": "{{year}} 年双方节奏同频，适合推进共同计划与关系议题；主要变量是避免同时做过多重大变动，相处重心是把年度目标与预算写清楚。",
+      "hant": "{{year}} 年雙方節奏同頻，適合推進共同計劃與關係議題；主要變量是避免同時做過多重大變動，相處重心是把年度目標與預算寫清楚。"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "priority": 710,
+      "template": "{{year}} 年一方阶段更稳、另一方承压较明显，适合明确互助分工；主要变量是付出与回馈是否平衡，相处重心是让支持被看见、让需求被说清。",
+      "hant": "{{year}} 年一方階段更穩、另一方承壓較明顯，適合明確互助分工；主要變量是付出與回饋是否平衡，相處重心是讓支持被看見、讓需求被說清。"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "priority": 720,
+      "template": "{{year}} 年双方信号同步偏紧，容易在外界压力下产生争执；主要变量是错峰决策与情绪缓冲，相处重心是留足冷静期与预算余地。",
+      "hant": "{{year}} 年雙方信號同步偏緊，容易在外界壓力下產生爭執；主要變量是錯峰決策與情緒緩衝，相處重心是留足冷靜期與預算餘地。"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "priority": 740,
+      "template": "{{year}} 年流年引动关系宫位，适合主动安排深度沟通或讨论关系推进；主要变量是表达方式与期待澄清，相处重心是多对话、少猜测。",
+      "hant": "{{year}} 年流年引動關係宮位，適合主動安排深度溝通或討論關係推進；主要變量是表達方式與期待澄清，相處重心是多對話、少猜測。"
+    }
+  ],
+  "adviceTemplates": [
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "priority": 700,
+      "template": "先做一个可交付的小闭环，再谈扩张",
+      "hant": "先做一個可交付的小閉環，再談擴張"
+    },
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "priority": 720,
+      "template": "把当前机会沉淀为可复用的方法",
+      "hant": "把當前機會沉澱為可複用的方法"
+    },
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "priority": 680,
+      "template": "先把分歧规则化，再推进下一步",
+      "hant": "先把分歧規則化，再推進下一步"
+    },
+    {
+      "scope": "NATAL",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 690,
+      "template": "先守住作息与现金流，重大决定留冷静期",
+      "hant": "先守住作息與現金流，重大決定留冷靜期"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "ADVANCE"
+      ],
+      "priority": 720,
+      "template": "把年度重点拆成季度可验证的小步",
+      "hant": "把年度重點拆成季度可驗證的小步"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "BUILD"
+      ],
+      "priority": 690,
+      "template": "固定频率交付，用真实反馈校准方向",
+      "hant": "固定頻率交付，用真實回饋校準方向"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "TENSION",
+        "CONSOLIDATE"
+      ],
+      "priority": 700,
+      "template": "提前约定边界与冷静期，再谈合作",
+      "hant": "提前約定邊界與冷靜期，再談合作"
+    },
+    {
+      "scope": "ANNUAL",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 710,
+      "template": "少做高杠杆决定，先留预算与恢复空间",
+      "hant": "少做高槓桿決定，先留預算與恢復空間"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "HARMONY"
+      ],
+      "priority": 720,
+      "template": "把默契落到固定沟通与共同仪式",
+      "hant": "把默契落到固定溝通與共同儀式"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "TENSION"
+      ],
+      "priority": 730,
+      "template": "把分歧提前规则化，冲突先暂停再复盘",
+      "hant": "把分歧提前規則化，衝突先暫停再覆盤"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "CONSOLIDATE"
+      ],
+      "priority": 690,
+      "template": "每季度复盘一次分工与情绪支持",
+      "hant": "每季度覆盤一次分工與情緒支持"
+    },
+    {
+      "scope": "RELATIONSHIP",
+      "semanticTags": [
+        "CAUTION",
+        "PRESSURE"
+      ],
+      "priority": 700,
+      "template": "先稳住沟通秩序，必要时寻求专业支持",
+      "hant": "先穩住溝通秩序，必要時尋求專業支持"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "ADVANCE",
+        "SYNC_HIGH"
+      ],
+      "priority": 730,
+      "template": "共同写清年度目标与预算，再同步推进",
+      "hant": "共同寫清年度目標與預算，再同步推進"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "ONE_SUPPORT"
+      ],
+      "priority": 710,
+      "template": "明确互助分工，让付出与回馈都可见",
+      "hant": "明確互助分工，讓付出與回饋都可見"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "MUTUAL_PRESSURE",
+        "CAUTION"
+      ],
+      "priority": 720,
+      "template": "错峰做重大决定，保留冷静期与缓冲金",
+      "hant": "錯峰做重大決定，保留冷靜期與緩衝金"
+    },
+    {
+      "scope": "COUPLE_ANNUAL",
+      "semanticTags": [
+        "RELATIONSHIP_FOCUS",
+        "TENSION"
+      ],
+      "priority": 740,
+      "template": "主动安排一次深度对话，少猜测多确认",
+      "hant": "主動安排一次深度對話，少猜測多確認"
+    }
+  ],
+  "disclaimer": "象意诗签 · 辅助觉察，非吉凶定论",
+  "hantDisclaimer": "象意詩簽 · 輔助覺察，非吉凶定論"
+}

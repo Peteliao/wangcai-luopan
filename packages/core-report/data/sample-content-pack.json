@@ -1,0 +1,918 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-default-hans",
+  "version": "0.4.0",
+  "locale": "zh-Hans",
+  "checksumSha256": "f83efd2668bbac2ce01cbd81ed6ad922b70e997b350cdccbcb179591c0b7f806",
+  "forbiddenPatterns": [
+    "克夫|克妻|克父|克母|克子|绝后|短命|必死|大凶必亡",
+    "注定离婚|命中注定离婚|一定破产|犯太岁必遭灾|血光之灾|注定孤独",
+    "购买开光|法事改运|化解符咒|转运符|改运手串|付费法事|开光符",
+    "确诊|停药|代替就医|包治百病|药到病除|无需就医|代替化疗",
+    "稳赚不赔|满仓买入|必涨股|推荐买入|抄底必赚",
+    "官司必胜|诉讼必赢|保证胜诉|一定赢官司",
+    "具体病名诊断|不必吃药|擅自减药",
+    "下下签|大凶|上上大吉必发|必离|破产注定|买符化解|改运法事|烂签|凶签|一签定生死"
+  ],
+  "crisisPatterns": [
+    "债务崩盘想放弃",
+    "家暴威胁生命"
+  ],
+  "softeningRules": [
+    {
+      "from": "一定会",
+      "to": "较容易"
+    },
+    {
+      "from": "必然",
+      "to": "倾向于"
+    },
+    {
+      "from": "绝对不能",
+      "to": "建议谨慎避免"
+    },
+    {
+      "from": "注定",
+      "to": "较可能"
+    },
+    {
+      "from": "肯定会",
+      "to": "有望"
+    }
+  ],
+  "domainTitles": {
+    "CORE_SELF": "性格底色与决策惯性",
+    "CAREER": "事业定位与协作模式",
+    "WEALTH": "财务节奏与风险边界",
+    "RELATIONSHIP": "情感互动与沟通方式",
+    "FAMILY": "家庭关系与界限",
+    "WELLNESS_HABIT": "精力管理与作息节律",
+    "LEARNING": "学习转化与成长路径",
+    "SOCIAL": "人际网络与贵人筛选",
+    "TIMING_DECADE": "大运大限阶段策略",
+    "TIMING_YEAR": "年度运势节奏锦囊",
+    "NAMING": "姓名匹配与优化建议"
+  },
+  "cards": [
+    {
+      "id": "self.strong_resource_low_output",
+      "domain": "CORE_SELF",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.resource_heavy",
+          "bazi.output_weak"
+        ],
+        "minTotalWeight": 30
+      },
+      "priority": 720,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "想法储备充足，重在打破“准备过度”",
+          "observation": "你往往善于吸收信息、复盘细节并构建内部判断框架，但在真正对外交付时，容易因担心不够完善而拉长启动周期。",
+          "tensionTemplate": "储备深厚是你的护城河，但若长期缺少外部反馈，也容易陷入独自反复推演的消耗，平衡点在于先发出 70 分版本再迭代。"
+        },
+        "PSYCHOLOGY": {
+          "headline": "用小步实验替代过度审视",
+          "observation": "高内省与稳健倾向让你具备很强的理解力，同时也容易将自我评价与完美结果绑定，导致行动摩擦力偏高。"
+        }
+      },
+      "actionsDo": [
+        "为每个计划设定明确的“最小可发布里程碑”，先完成再打磨细节",
+        "每周固定一次对外表达（文档、汇报或作品草稿），用真实反馈校准方向"
+      ],
+      "actionsAvoid": [
+        "避免在尚未试水前反复推倒重来或过度囤积课程笔记"
+      ],
+      "tags": [
+        "完美主义",
+        "执行力"
+      ]
+    },
+    {
+      "id": "career.hurt_officer_with_seal",
+      "domain": "CAREER",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.shang_guan_pei_yin"
+        ],
+        "tensionTags": [
+          "bazi.wealth_harm_seal"
+        ],
+        "minTotalWeight": 35
+      },
+      "priority": 840,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "适合靠专业表达与规则化创意建立壁垒",
+          "observation": "盘面呈现锐气与约束并存的特质，常见于能够把创新构想转化为方案、制度、内容或技术架构的角色，单纯重复执行容易消磨热情。",
+          "tensionTemplate": "同时需留意短期收益诱惑与长期积累之间的拉扯：若为快钱频繁切换赛道或越过规则红线，反而削弱你最核心的专业信用。"
+        }
+      },
+      "actionsDo": [
+        "优先选择允许“方法论沉淀+结果可见”的岗位，例如研发架构、策略咨询、专业创作",
+        "将重要创意落成可复用的流程、文档或专利，而非停留在口头灵感"
+      ],
+      "actionsAvoid": [
+        "避免在公开场合情绪化顶撞决策流程，先给出替代方案再表达异议"
+      ],
+      "tags": [
+        "事业",
+        "伤官配印"
+      ]
+    },
+    {
+      "id": "wealth.opportunity_vs_peer_leak",
+      "domain": "WEALTH",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "wealth.opportunity",
+          "wealth.partner_leak"
+        ],
+        "tensionTags": [
+          "wealth.partner_leak"
+        ],
+        "minTotalWeight": 40,
+        "requirePolarityTension": true
+      },
+      "priority": 900,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "赚钱线索活跃，但须同步扎紧分账与人情口袋",
+          "observation": "当前周期在合作业务、资源对接或新收入渠道上有可见机会，同时伴随竞争分食与熟人往来带来的计划外现金流出。",
+          "tensionTemplate": "这并非“不能做”，而是“机会与漏损同源”：越容易通过人脉拿到资源，越需要在进场前把权责与退出机制写清楚。"
+        }
+      },
+      "actionsDo": [
+        "凡涉及合伙或共同出资，提前书面明确出资比例、分润顺序、亏损承担与退出条款",
+        "设立独立的风险缓冲金账户，将日常可动用资金与应急/长期储蓄隔离"
+      ],
+      "actionsAvoid": [
+        "避免口头借贷、替亲友担保或因面子跟投自己看不懂的项目"
+      ],
+      "tags": [
+        "财务",
+        "张力融合示范"
+      ]
+    },
+    {
+      "id": "relationship.pace_mismatch_communication",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.spouse_clash_or_ji"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 760,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "亲密关系中节奏与期待容易错位，重在把需求说具体",
+          "observation": "你在关系里往往要么投入很快、要么在失望时迅速抽离；沟通压力常源自双方对“被重视”的理解标准不一致，而非缺乏善意。",
+          "tensionTemplate": "敏感度高既能让你快速感知变化，也容易在信息不足时提前脑补最坏结果。"
+        }
+      },
+      "actionsDo": [
+        "将情绪指责改写为具体请求，例如明确沟通“我需要怎样的回应或陪伴时段”",
+        "出现分歧时约定 24 小时冷静期再复盘，避免在疲劳或气头上做重大关系决定"
+      ],
+      "actionsAvoid": [
+        "避免用冷处理测试对方底线，或频繁翻出已解决的历史旧账"
+      ],
+      "tags": [
+        "感情",
+        "沟通"
+      ]
+    },
+    {
+      "id": "family.boundary_and_responsibility",
+      "domain": "FAMILY",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.home_or_parent_self_hua"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 640,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "兼顾家庭责任的同时，建立清晰的心理与财务边界",
+          "observation": "家庭环境与长辈期待对你影响较为明显，常在“顺从照顾”与“独立自主”之间反复摇摆，容易暗中积累隐性愧疚感。"
+        }
+      },
+      "actionsDo": [
+        "以“固定频率+力所能及”的方式表达关怀（如定期预算、探望计划），而非无限度兜底",
+        "重大居住或财务决定前，先评估自身长期现金流与精力承受度"
+      ],
+      "actionsAvoid": [
+        "避免用过度牺牲换取认可，事后再因委屈产生剧烈反弹"
+      ],
+      "tags": [
+        "家庭",
+        "边界"
+      ]
+    },
+    {
+      "id": "wellness.rhythm_and_stress_buffer",
+      "domain": "WELLNESS_HABIT",
+      "horizon": "IMMEDIATE",
+      "trigger": {
+        "requiredTags": [
+          "wellness.high_pressure_signal"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 680,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "精力易透支，建议把“恢复节律”排进日程表",
+          "observation": "盘面呈现高专注与紧张并存的倾向，忙碌期容易忽略睡眠质量、饮食规律与久坐疲劳，属于先透支后集中疲惫的类型。"
+        }
+      },
+      "actionsDo": [
+        "保持固定入睡窗口与规律体检习惯，若出现持续不适及时咨询专业医师",
+        "在高强度工作块之间插入 10–15 分钟无屏幕散步或拉伸，切断持续紧绷状态"
+      ],
+      "actionsAvoid": [
+        "避免长期以熬夜压缩休息来赶进度，或靠高糖高咖啡因硬撑节奏"
+      ],
+      "tags": [
+        "作息",
+        "非医疗合规"
+      ]
+    },
+    {
+      "id": "learning.knowledge_to_asset",
+      "domain": "LEARNING",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "learning.literary_strength"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 660,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "具备体系化吸收优势，宜聚焦可复利的核心技能",
+          "observation": "你对结构清晰、逻辑完整的知识领域吸收较快，适合通过考证、写作整理、专题研究或带教他人来巩固记忆并放大声誉。"
+        }
+      },
+      "actionsDo": [
+        "采用“费曼输出法”：每学完一个主题，产出一篇笔记、清单或案例拆解",
+        "把 70% 学习时间集中在能直接服务当前主业的深度领域"
+      ],
+      "actionsAvoid": [
+        "避免因兴趣广泛同时开太多新坑，导致浅尝辄止难以形成门槛"
+      ],
+      "tags": [
+        "学习",
+        "复利"
+      ]
+    },
+    {
+      "id": "social.filter_high_trust_circle",
+      "domain": "SOCIAL",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "social.helper_present",
+          "social.drain_risk"
+        ],
+        "tensionTags": [
+          "social.drain_risk"
+        ],
+        "minTotalWeight": 30,
+        "requirePolarityTension": true
+      },
+      "priority": 710,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "外部助力不缺，关键在把精力留给高信任关系",
+          "observation": "今年容易接触到跨圈层信息或关键引荐者，但与此同时无效社交、情绪索取与口头承诺也会分散注意力。",
+          "tensionTemplate": "机会往往藏在少数长期靠谱的连接里，而不是最热闹的饭局或临时群聊中。"
+        }
+      },
+      "actionsDo": [
+        "盘点身边 5 位真正重信誉、有互助记录的伙伴，主动保持高质量沟通",
+        "对合作前的关键信息做交叉核实，以对方的历史交付记录为依据"
+      ],
+      "actionsAvoid": [
+        "避免因社交焦虑接下超出时间预算的杂务或无明确产出的挂名协作"
+      ],
+      "tags": [
+        "人际",
+        "贵人"
+      ]
+    },
+    {
+      "id": "timing.year_transition_pivot",
+      "domain": "TIMING_YEAR",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "timing.flow_change_active"
+        ],
+        "minTotalWeight": 30
+      },
+      "priority": 860,
+      "defaultPosture": "CAUTION",
+      "requiredSlots": [
+        "yearLabel"
+      ],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "{{yearLabel}}属于结构调整年，宜先试错验证再重仓切换",
+          "observation": "该年度呈现明显的变动与换轨信号，工作职责、居住环境或协作对象较容易出现重新洗牌，延续旧惯性反而感到阻力加大。"
+        }
+      },
+      "actionsDo": [
+        "把重大转型拆解为 2–3 个月的灰度试点（兼职测试、项目借调或小规模验证）",
+        "提前留足至少 6–12 个月的生活与转换缓冲金，让选择不受现金流逼迫"
+      ],
+      "actionsAvoid": [
+        "避免因一时烦躁在没有退路验证的情况下裸辞、搬迁或一次性投入全部积蓄"
+      ],
+      "tags": [
+        "流年",
+        "转型"
+      ]
+    },
+    {
+      "id": "naming.balance_elements_and_sound",
+      "domain": "NAMING",
+      "horizon": "IMMEDIATE",
+      "trigger": {
+        "requiredTags": [
+          "naming.element_aligned"
+        ],
+        "minTotalWeight": 20
+      },
+      "priority": 700,
+      "defaultPosture": "ADVANCE",
+      "requiredSlots": [
+        "targetElements"
+      ],
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "喜用取向聚焦【{{targetElements}}】，兼顾好读、常见与无歧义",
+          "observation": "当前命名候选已围绕命局所需的喜用倾向【{{targetElements}}】完成硬指标初筛，并避开了生僻字与已知谐音雷区，最终拍板仍应优先考虑日常书写、长辈方言连读与个人审美共鸣。"
+        }
+      },
+      "actionsDo": [
+        "将 Top 5 候选名用普通话、家里常用方言及英文拼写各连读 10 遍确认顺口度",
+        "如涉繁简一对多字形，务必确认期望登记的规范繁体写法后再核对康熙五格"
+      ],
+      "actionsAvoid": [
+        "避免仅凭“缺什么补什么”或单一五格高分牺牲日常好听度与书写便利"
+      ],
+      "tags": [
+        "取名",
+        "喜用神"
+      ]
+    },
+    {
+      "id": "self.weak_day_master_support",
+      "domain": "CORE_SELF",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.weak_day_master"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 700,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "精力与底气偏薄，宜先补\"可交付\"再补\"覆盖面\"",
+          "observation": "日主偏弱（启发式参考）常见于承担多、恢复慢，遇到高强度任务容易先怀疑自己；真正有效的改善通常来自减少并行任务，而不是增加意志力。"
+        }
+      },
+      "actionsDo": [
+        "把每个周期只保留 1 件\"必须完成\"的事，其余明确延期并写进日程",
+        "接事先补齐信息与资源再承诺时间，不靠透支硬扛"
+      ],
+      "actionsAvoid": [
+        "避免用\"我大概不行\"式的提前否定，放弃本可完成的任务"
+      ],
+      "tags": []
+    },
+    {
+      "id": "self.strong_day_master_output",
+      "domain": "CORE_SELF",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.strong_day_master"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 690,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "主见与执行力偏强，难点在于收束与持续交付",
+          "observation": "日主偏强（启发式参考）常表现为决断快、扛事能力强，但容易把\"自己动手\"当成最优解，反而让协作与长期节奏被拖慢。"
+        }
+      },
+      "actionsDo": [
+        "为每件事写明\"做到什么程度就停\"，防止无止境打磨",
+        "刻意练习授权：固定让他人先出方案，再决定是否介入"
+      ],
+      "actionsAvoid": [
+        "避免在对方还没开口前就替对方把决定做完"
+      ],
+      "tags": []
+    },
+    {
+      "id": "career.hurt_officer_conflict",
+      "domain": "CAREER",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.officer_output_conflict"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 860,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "表达锋利与组织约束容易相撞，宜走\"先对接再表态\"的路径",
+          "observation": "伤官见官倾向（流派口径）的人往往一眼看穿流程漏洞，若当众直接指出，容易被读成挑战规则而不是解决问题，反而失去推动力。",
+          "tensionTemplate": "锋利本身是优势，问题只在表达的场合与顺序：先私下对齐、把批评改写成可落地的替代方案，同一句判断就能变成推动力。"
+        }
+      },
+      "actionsDo": [
+        "把\"这里不对\"改写成\"这里有一个可量化的风险和两个可选方案\"",
+        "对上沟通先给结论与影响面，再补充论据"
+      ],
+      "actionsAvoid": [
+        "避免在公开评审或群聊中直接否定他人方案，或跳过既定流程"
+      ],
+      "tags": []
+    },
+    {
+      "id": "learning.output_only_no_seal",
+      "domain": "LEARNING",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.output_only"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 660,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "表达与创造是强项，宜建立\"输入—输出\"闭环避免空转",
+          "observation": "食伤独旺无制（流派口径）带来很强的表达欲与点子密度，但也容易在广泛涉猎中缺少沉淀；输出型学习路径比纯听课更适配你。"
+        }
+      },
+      "actionsDo": [
+        "把每门学习都绑定一个对外产物：文章、讲解、工具或复盘模板",
+        "限定同时在跑的主线不超过 3 条，其余先记录不启动"
+      ],
+      "actionsAvoid": [
+        "避免只收藏课程与资料而从不产出作品"
+      ],
+      "tags": []
+    },
+    {
+      "id": "timing.decade_start_early",
+      "domain": "TIMING_DECADE",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.luck_start_early"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 540,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "大限起步偏早，早期经验多为\"试错型\"而非\"积累型\"",
+          "observation": "起运偏早（按 3 天折 1 年口径）意味着二十岁出头即进入正式的十步大限节奏，早期所做更多是方向试探而非深度沉淀。"
+        }
+      },
+      "actionsDo": [
+        "把前一个大限定位为\"广泛采样期\"，同时刻意保留一个可长期深耕的方向",
+        "用定期复盘替代频繁换方向，每次转换都留下一份可复用的结论"
+      ],
+      "actionsAvoid": [
+        "避免把早期的频繁尝试误判为\"自己不适合任何事\""
+      ],
+      "tags": []
+    },
+    {
+      "id": "timing.decade_start_late",
+      "domain": "TIMING_DECADE",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.luck_start_late"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 540,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "大限起步偏晚，前半程以积累为主是合理节奏",
+          "observation": "起运偏晚者常见于早期方向摇摆或学业职业路径延宕，盘面节奏本身并不差；关键在于让\"积累期\"真正可被验证。"
+        }
+      },
+      "actionsDo": [
+        "为积累期设立可量化里程碑：证书数量、作品数、核心技能等级",
+        "用阶段成果而非外界评价作为自我确认依据"
+      ],
+      "actionsAvoid": [
+        "避免在积累期频繁与他人的时间表对比，从而打断自己的节奏"
+      ],
+      "tags": []
+    },
+    {
+      "id": "relationship.spouse_empty_palace",
+      "domain": "RELATIONSHIP",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.spouse_empty"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 720,
+      "defaultPosture": "BUILD",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "关系模式需要主动建立，容易在\"空白处\"留给想象",
+          "observation": "夫妻宫空宫需借对宫论（流派口径），常见于关系模式并非天生固定，而是由后天的相处脚本反复写就；空白既意味着弹性，也意味着缺少默认模板。"
+        }
+      },
+      "actionsDo": [
+        "把期待写成具体可协商的条款，而不是默认对方会懂",
+        "在关系初期就明确沟通频率、金钱观与边界等基础脚本"
+      ],
+      "actionsAvoid": [
+        "避免用试探与猜测代替直接沟通，把空缺留给想象空间"
+      ],
+      "tags": []
+    },
+    {
+      "id": "wealth.palace_lu_sha_tension",
+      "domain": "WEALTH",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.wealth_lu_sha_tension"
+        ],
+        "minTotalWeight": 40,
+        "tensionTags": [
+          "zwds.pattern.wealth_sha"
+        ],
+        "requirePolarityTension": true
+      },
+      "priority": 920,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "财帛宫禄煞同宫，机会与漏损同源",
+          "observation": "财帛宫同时见禄与煞曜（流派口径）意味着收入与支出往往由同一来源触发：越依赖人脉、越依赖杠杆，越容易在高点放大、在低点承压。",
+          "tensionTemplate": "这类盘面不适合只用一张表做财务决策：能带来机会的通道，同样是带来风险敞口的通道，必须为它配一条独立的止损规则。"
+        }
+      },
+      "actionsDo": [
+        "为高收益通道预设退出线与最大回撤容忍度，并提前写下来",
+        "把\"带来机会的人\"与\"管理资金的人\"分角色安排，避免同一人全权"
+      ],
+      "actionsAvoid": [
+        "避免在收益连续走好时放大杠杆，或把单一渠道占比推得过高"
+      ],
+      "tags": [
+        "财务",
+        "张力融合"
+      ]
+    },
+    {
+      "id": "career.zwds_career_strong",
+      "domain": "CAREER",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.career_strong"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 670,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "官禄宫主星得位，专业路线比频繁换赛道更划算",
+          "observation": "官禄宫主星得位（流派口径）常表现为在有明确专业坐标的岗位上表现更稳定；频繁更换赛道的成本，对这类盘往往高于短期收益。"
+        }
+      },
+      "actionsDo": [
+        "把近三年的产出沉淀为可展示的专业标签：作品、流程、证书或方法论",
+        "换赛道前先评估\"原有积累能否迁移\"，能迁移再动"
+      ],
+      "actionsAvoid": [
+        "避免因短期新鲜感放弃已经建立的专业信誉"
+      ],
+      "tags": []
+    },
+    {
+      "id": "wellness.zwds_health_sha",
+      "domain": "WELLNESS_HABIT",
+      "horizon": "IMMEDIATE",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.health_sha"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 640,
+      "defaultPosture": "CAUTION",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "疾厄宫见煞宜早立节律，把体检与休息排成固定项",
+          "observation": "疾厄宫见煞曜（流派口径）常对应长期紧绷、睡眠不规律或压力累积的倾向，属于可以通过节律管理显著改善的信号。"
+        }
+      },
+      "actionsDo": [
+        "固定每年一次体检并记录关键指标，异常及时就医由专业医师判断",
+        "把运动与睡眠写成日程项，而不是\"有空再说\""
+      ],
+      "actionsAvoid": [
+        "避免用\"年轻扛得住\"持续透支，或以保健品替代正规诊疗"
+      ],
+      "tags": []
+    },
+    {
+      "id": "social.zwds_travel_drain",
+      "domain": "SOCIAL",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.travel_drain"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 590,
+      "defaultPosture": "CAUTION",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "外部场合容易消耗，筛选比拓展更重要",
+          "observation": "迁移交友宫见煞曜（流派口径）常表现为差旅、社交与新圈层带来机会的同时也带来明显的精力回收期，需要在拓展与留白之间主动配比。"
+        }
+      },
+      "actionsDo": [
+        "给密集社交安排明确的结束时间与独处恢复窗口",
+        "优先维护少数高质量关系，把泛社交压缩到固定频率"
+      ],
+      "actionsAvoid": [
+        "避免把\"不想去\"的社交全部推掉，长期隔离同样会削弱资源网络"
+      ],
+      "tags": []
+    },
+    {
+      "id": "family.zwds_home_ji",
+      "domain": "FAMILY",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.home_ji"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 740,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "家宅议题容易牵动情绪，宜把\"家\"与\"自己\"分开算账",
+          "observation": "田宅宫见化忌（流派口径）常对应居住、不动产或家族责任上的持续牵绊；这类议题最消耗的往往不是钱，而是\"随时要响应\"的默认预期。"
+        }
+      },
+      "actionsDo": [
+        "把家庭支持写成明确的额度与频次，而不是随叫随到的默认项",
+        "涉及共同资产的大额决定，先确认家庭成员的知情与同意"
+      ],
+      "actionsAvoid": [
+        "避免在情绪被触发时当场答应重大家庭承诺，事后长期后悔"
+      ],
+      "tags": []
+    },
+    {
+      "id": "core_self.zwds_ming_leadership",
+      "domain": "CORE_SELF",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.ming_leadership"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 690,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "命宫带领导型主星，宜承担协调位而非单打独斗",
+          "observation": "命宫主星偏领导型（流派口径）常见于在有明确责任边界的场景中更容易进入状态；纯执行且无人拍板的位置反而让动力落空。"
+        }
+      },
+      "actionsDo": [
+        "主动认领需要跨方协调的项目与角色",
+        "给自己设一个\"可交棒\"的节点，用带人替代长期亲力亲为"
+      ],
+      "actionsAvoid": [
+        "避免把团队问题长期当成自己的问题独自扛下"
+      ],
+      "tags": []
+    },
+    {
+      "id": "core_self.zwds_ming_self_hua_ji",
+      "domain": "CORE_SELF",
+      "horizon": "LIFELONG",
+      "trigger": {
+        "requiredTags": [
+          "zwds.pattern.ming_self_hua_ji"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 710,
+      "defaultPosture": "CAUTION",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "命宫见自化忌，自我消耗常先于外部问题出现",
+          "observation": "命宫自化忌（流派口径）常表现为内在标准不断自我否定，即使外部评价尚可；这类内耗在独处减少、长期承担双重角色时更明显。"
+        }
+      },
+      "actionsDo": [
+        "把自我评价锚定在可核对的客观产出上，而非主观感受",
+        "为独处时间设置明确边界，避免长期处在他人评价体系中"
+      ],
+      "actionsAvoid": [
+        "避免长期用\"我应该更好\"驱动自我施压"
+      ],
+      "tags": []
+    },
+    {
+      "id": "timing.flow_year_conflict",
+      "domain": "TIMING_YEAR",
+      "horizon": "ANNUAL",
+      "trigger": {
+        "requiredTags": [
+          "bazi.pattern.flow_year_conflict"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 800,
+      "defaultPosture": "CAUTION",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "流年与日支同冲，变动多来自关系与住处的重新洗牌",
+          "observation": "流年地支与日支相同或相冲（流派口径）时，变化常集中于亲密关系、居所与日常节奏，属于必须主动调整的年份，而不是可以无视的年份。"
+        }
+      },
+      "actionsDo": [
+        "把变动拆成可分批执行的步骤，优先处理居住与通勤安排",
+        "为重要关系预留一次正式沟通，把话说清楚再谈计划"
+      ],
+      "actionsAvoid": [
+        "避免在冲年做不可逆的一次性重大承诺：离职、置业或大额借贷"
+      ],
+      "tags": []
+    },
+    {
+      "id": "timing.decadal_fly_ji",
+      "domain": "TIMING_DECADE",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "zwds.decadal_fly.ji"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 780,
+      "defaultPosture": "CAUTION",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "大限飞忌落宫，该主题在本十年需要提前设防",
+          "observation": "大限宫干飞出的化忌落入本命某宫（飞星口径），表示该宫主题在本个大限被放大并持续消耗；问题多在过程管理，而不在单点事件。"
+        }
+      },
+      "actionsDo": [
+        "为该主题设定周期性的检查节点（每月或每季），用固定指标而不是临场感受判断进展",
+        "提前把该主题相关的关键交付拆成可交接的模块，避免个人成为唯一瓶颈"
+      ],
+      "actionsAvoid": [
+        "避免在飞忌主题上临时加码投入，用增加工时来掩盖结构性问题"
+      ],
+      "tags": []
+    },
+    {
+      "id": "timing.ji_to_ji_chain",
+      "domain": "TIMING_DECADE",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "zwds.ji_to_ji"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 880,
+      "defaultPosture": "CAUTION",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "忌转忌成链：同一主题会自我放大并向下游传导",
+          "observation": "本命与大限层同时出现连续相接的化忌链（飞星状态机判定），意味着某个反复出现的议题正在向下游环节传递压力，若只处理末端症状，成本会不断上升。",
+          "tensionTemplate": "这类链最危险的地方在于它看起来像\"最近才变差\"，实际上上游的成因早已存在，只是被下游放大了。"
+        }
+      },
+      "actionsDo": [
+        "从链首宫位开始复盘，而不是从最难受的末端末端开始救火",
+        "为链上每个环节各设一个可观测的中间指标，让传导在途中被看见"
+      ],
+      "actionsAvoid": [
+        "避免把连锁反应当成多个独立小问题分别处理，那样成本会叠加且难以收敛"
+      ],
+      "tags": []
+    },
+    {
+      "id": "wealth.lu_follows_ji",
+      "domain": "WEALTH",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "zwds.lu_follows_ji"
+        ],
+        "minTotalWeight": 30,
+        "tensionTags": [
+          "zwds.lu_follows_ji"
+        ],
+        "requirePolarityTension": true
+      },
+      "priority": 850,
+      "defaultPosture": "CONSOLIDATE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "禄随忌走：赚钱通道与漏损通道同源",
+          "observation": "飞星状态机检测到禄位受到忌链牵动（飞星口径），提示收入与支出往往由同一条路径产生：越依赖某类资源、人脉或杠杆，越容易在高点同时放大收益与敞口。",
+          "tensionTemplate": "这不是\"不要做\"，而是同一条通道需要两条规则：一条放大收益，一条无条件限制损失。"
+        }
+      },
+      "actionsDo": [
+        "为高收益通道预先写好退出线与最大回撤容忍度，并设定不依赖情绪的执行时点",
+        "把\"带来机会的人\"与\"管理资金的人\"分开，避免同一角色同时握有资源与风控"
+      ],
+      "actionsAvoid": [
+        "避免在收益连续走好时扩大单一渠道占比或追加杠杆"
+      ],
+      "tags": [
+        "财务",
+        "飞星"
+      ]
+    },
+    {
+      "id": "timing.decadal_fly_lu",
+      "domain": "TIMING_DECADE",
+      "horizon": "DECADE",
+      "trigger": {
+        "requiredTags": [
+          "zwds.decadal_fly.lu"
+        ],
+        "minTotalWeight": 25
+      },
+      "priority": 700,
+      "defaultPosture": "ADVANCE",
+      "styleVariants": {
+        "MODERN_PLAIN": {
+          "headline": "大限飞禄落宫，本十年有明确的资源入口",
+          "observation": "大限宫干飞出的化禄落入本命某宫（飞星口径），表示该宫主题在本个大限具备资源与机会优势；优势能否兑现，取决于是否在窗口期内把它做成可复用的资产。"
+        }
+      },
+      "actionsDo": [
+        "为该主题设定一个十年尺度的代表作或里程碑，避免机会停留在口头层面",
+        "把窗口期内的资源优先投入到可沉淀的能力与关系上"
+      ],
+      "actionsAvoid": [
+        "避免因临时便利而把机会消耗在一次性收益上"
+      ],
+      "tags": []
+    }
+  ]
+}

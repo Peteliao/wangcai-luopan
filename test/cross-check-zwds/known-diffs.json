@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "notes": "已知差异登记表。CRITICAL 级差异必须在此登记，否则 test/cross-check-zwds/cross-check.test.ts 直接失败。当前 1900–2100 全量对拍未发现未登记的 CRITICAL 差异，故为空表；后续如发现历法真源缺陷，先在此登记再修复。",
+  "diffs": []
+}
