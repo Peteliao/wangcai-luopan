@@ -1,6 +1,6 @@
 /* 旺财小罗盘 Service Worker：仅预缓存应用壳，核心计算全部在本地完成 */
 const SHELL_CACHE = 'wangcai-shell-v3';
-const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/logo.jpg'];
+const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './logo.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -37,6 +37,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('/index.html'))),
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html'))),
   );
 });

@@ -12,9 +12,11 @@ slogan: "打开旺财小罗盘，八字紫微取名全，少走弯路心不烦�
 
 ## 🌐 在线体验（免安装，打开即用）
 
-**[点击进入旺财小罗盘在线测试网站](https://wbapp-y2p78i9snmbvd650piztd2.app.workbuddy.cc/?sharecode=3OUA63DOKV)**
+**[点击进入旺财小罗盘在线测试网站（GitHub Pages）](https://peteliao.github.io/wangcai-luopan/)**
 
 > 纯前端浏览器运行，出生数据不上传；支持真太阳时八字、紫微斗数、一生运势、双人合盘、取名测名与批签总结。
+>
+> 备用预览：[WorkBuddy 在线预览](https://wbapp-y2p78i9snmbvd650piztd2.app.workbuddy.cc/?sharecode=3OUA63DOKV)
 
 **一句话定位**：旺财小罗盘是一款**纯前端、Local-First、离线完整可用**的传统文化推算与辅助命名系统，把真太阳时八字排盘、紫微斗数、取名测名、一生运势时间轴、夫妻/伴侣双人合盘与可溯源的「批签总结」整合在一个浏览器应用里，出生数据不上传服务器。
 
