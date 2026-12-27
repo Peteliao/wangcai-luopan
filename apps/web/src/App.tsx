@@ -5,7 +5,7 @@ import {
 } from './engine';
 import type { AdviceCard, EvidenceRef, LifeDomain, ReportStyle } from '../../../packages/core-report/src/schema';
 import {
-  createNameWorkerClient, NAME_WEIGHT_PRESETS, loadHanziDictV2, getActiveDictVersion,
+  createNameWorkerClient, NAME_WEIGHT_PRESETS, loadHanziDictV2, getActiveDictVersion, compareNames,
   type NameCandidate, type NameDimension, type NameWeightPreset,
 } from '../../../packages/core-naming/src';
 import {
@@ -752,12 +752,13 @@ function ReportView({ result, onPick, locale }: { result: ComputeResult; onPick:
 }
 
 function NamingView({
-  result, surname, gender, usefulElements, unfavorableElements, avoidChars, generationChar,
+  result, surname, givenName, gender, usefulElements, unfavorableElements, avoidChars, generationChar,
   confirmedTraditional, onConfirmTraditional, elementMode, avoidUnfavorable,
   nameLength, weightPreset, onNameLengthChange, onWeightPresetChange, dictReady,
 }: {
   result: ComputeResult;
   surname: string;
+  givenName: string;
   elementMode?: 'RADICAL' | 'MEANING' | 'SOUND' | 'STRICT_ALL';
   avoidUnfavorable?: boolean;
   gender: 'MALE' | 'FEMALE';
@@ -834,6 +835,20 @@ function NamingView({
   if (!naming) return <p className="hint">请在左侧填写姓名。</p>;
   const w = naming.wuge;
   const rawCandidates = workerCandidates && workerCandidates.length > 0 ? workerCandidates : naming.candidates;
+  const comparison = useMemo(() => {
+    if (!rawCandidates?.length || !givenName.trim()) return naming.comparison;
+    return compareNames(surname, [givenName.trim(), ...rawCandidates.map(c => c.name)], {
+      usefulElements,
+      candidatePool: rawCandidates,
+      confirmedTraditional,
+    }).map(r => ({
+      name: r.name,
+      rank: r.rank,
+      deltaToBest: r.deltaToBest,
+      score: r.candidate.score,
+      isCurrent: r.name === surname + givenName.trim(),
+    }));
+  }, [rawCandidates, givenName, surname, usefulElements.join(','), tradKey, naming.comparison]);
   const candidates = (rawCandidates ?? []).filter(c =>
     groupFilter === 'ALL' || (groupFilter === 'SINGLE' ? c.chars.length === 1 : c.chars.length === 2),
   );
@@ -1027,7 +1042,7 @@ function NamingView({
         </section>
       )}
 
-      {naming.comparison && naming.comparison.length > 0 && (
+      {comparison && comparison.length > 0 && (
         <section className="panel">
           <div className="panel-title"><h3>改名对比</h3><span className="hint">当前名与候选名同口径排序</span></div>
           <table className="cmp-table">
@@ -1035,7 +1050,7 @@ function NamingView({
               <tr><th>排名</th><th>名</th><th>综合分</th><th>与最优差距</th></tr>
             </thead>
             <tbody>
-              {naming.comparison.slice(0, 8).map(c => (
+              {comparison.slice(0, 8).map(c => (
                 <tr key={c.name} className={c.isCurrent ? 'current' : ''}>
                   <td>{c.rank}</td>
                   <td>{c.name}{c.isCurrent ? '（当前）' : ''}</td>
@@ -1105,7 +1120,7 @@ export default function App() {
   useEffect(() => {
     setComputeReady(false);
     const frame = requestAnimationFrame(() => {
-      setResult(computeAll(form, { confirmedTraditional }));
+      setResult(computeAll(form, { confirmedTraditional, skipCandidateSearch: true }));
       setComputeReady(true);
     });
     return () => cancelAnimationFrame(frame);
@@ -1600,6 +1615,7 @@ export default function App() {
                 <NamingView
                   result={result}
                   surname={form.surname}
+                  givenName={form.givenName}
                   gender={form.gender}
                   usefulElements={(result.bazi?.usefulElements ?? []).map(e => ELEMENT_FROM_CN[e]).filter((e): e is 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER' => !!e)}
                   unfavorableElements={(result.bazi?.unfavorableElements ?? []).map(e => ELEMENT_FROM_CN[e]).filter((e): e is 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER' => !!e)}

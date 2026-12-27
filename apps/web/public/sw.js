@@ -1,5 +1,5 @@
 /* 旺财小罗盘 Service Worker：仅预缓存应用壳，核心计算全部在本地完成 */
-const SHELL_CACHE = 'wangcai-shell-v6';
+const SHELL_CACHE = 'wangcai-shell-v7';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -31,7 +31,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && res.type === 'basic') {
+        // 仅缓存带内容哈希的静态资源，避免 ?v= 等查询串导致 CacheStorage 无限增长
+        if (res.ok && res.type === 'basic' && !url.search && url.pathname.includes('/assets/')) {
           const copy = res.clone();
           caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy)).catch(() => undefined);
         }

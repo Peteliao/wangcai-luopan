@@ -232,7 +232,7 @@ function parseTime(time: string): { hour: number; minute: number; second: number
 
 export function computeAll(
   form: BirthForm,
-  namingOverrides?: { confirmedTraditional?: Record<string, string> },
+  namingOverrides?: { confirmedTraditional?: Record<string, string>; skipCandidateSearch?: boolean },
 ): ComputeResult {
   const currentYear = new Date().getFullYear();
   const d = parseDate(form.date);
@@ -409,27 +409,31 @@ export function computeAll(
       try {
         const generationChar = form.generationChar.trim();
         const avoidChars = [...form.avoidChars.trim()];
-        naming.candidates = generateNames({
-          surname,
-          gender: form.gender,
-          usefulElements: usefulForNaming,
-          unfavorableElements: (bazi.unfavorableElements ?? [])
-            .map(e => ELEMENT_FROM_CN[e])
-            .filter((e): e is Element => !!e),
-          avoidUnfavorable: form.namingAvoidUnfavorable ?? false,
-          elementMode: form.namingElementMode,
-          fixedChars: generationChar ? [generationChar] : undefined,
-          bannedChars: avoidChars.length ? avoidChars : undefined,
-          nameLength: form.namingNameLength,
-          weights: form.namingWeightPreset ? NAME_WEIGHT_PRESETS[form.namingWeightPreset].weights : undefined,
-          confirmedTraditional: namingOverrides?.confirmedTraditional,
-          count: 12,
-        });
+        // 主线程轻量化：候选搜索由取名 Worker 承担，此处仅在需要时执行（默认执行，保持对外语义）
+        const candidates = namingOverrides?.skipCandidateSearch
+          ? []
+          : generateNames({
+              surname,
+              gender: form.gender,
+              usefulElements: usefulForNaming,
+              unfavorableElements: (bazi.unfavorableElements ?? [])
+                .map(e => ELEMENT_FROM_CN[e])
+                .filter((e): e is Element => !!e),
+              avoidUnfavorable: form.namingAvoidUnfavorable ?? false,
+              elementMode: form.namingElementMode,
+              fixedChars: generationChar ? [generationChar] : undefined,
+              bannedChars: avoidChars.length ? avoidChars : undefined,
+              nameLength: form.namingNameLength,
+              weights: form.namingWeightPreset ? NAME_WEIGHT_PRESETS[form.namingWeightPreset].weights : undefined,
+              confirmedTraditional: namingOverrides?.confirmedTraditional,
+              count: 12,
+            });
+        naming.candidates = candidates.length ? candidates : undefined;
         const currentName = form.givenName.trim();
-        if (currentName && naming.candidates.length > 0) {
-          const ranked = compareNames(surname, [currentName, ...naming.candidates.map(c => c.name)], {
+        if (currentName && (candidates.length > 0 || namingOverrides?.skipCandidateSearch)) {
+          const ranked = compareNames(surname, [currentName, ...candidates.map(c => c.name)], {
             usefulElements: usefulForNaming,
-            candidatePool: naming.candidates,
+            candidatePool: candidates,
             confirmedTraditional: namingOverrides?.confirmedTraditional,
           });
           naming.comparison = ranked.map(r => ({

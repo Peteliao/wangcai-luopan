@@ -644,15 +644,24 @@ function buildDoubleCombos(pool: NameCharacter[], fixedChars: string[], fixedPos
 }
 
 function evaluateCombos(combos: string[][], ctx: EvalContext, mmrLambda: number, limit: number): NameCandidate[] {
+  // 有界 Top-K 收集：只保留 MMR 短名单候选，避免 19k 组合同时驻留造成内存峰值
+  const shortlistLimit = Math.max(limit, MMR_SHORTLIST_MAX);
+  const cmp = (a: NameCandidate, b: NameCandidate) => b.score - a.score || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   const scored: NameCandidate[] = [];
   for (const combo of combos) {
     const ev = evaluateName(combo.join(''), ctx);
     if (ev.blocked) continue;
-    scored.push(ev.candidate);
+    if (scored.length < shortlistLimit) {
+      scored.push(ev.candidate);
+    } else if (cmp(ev.candidate, scored[scored.length - 1]) < 0) {
+      scored[scored.length - 1] = ev.candidate;
+    } else {
+      continue;
+    }
+    if (scored.length === shortlistLimit) scored.sort(cmp);
   }
-  scored.sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  // MMR 只在高分短名单内执行，避免 19k 组合的 O(n²) 重排
-  return rerankMMR(scored.slice(0, Math.max(limit, MMR_SHORTLIST_MAX)), mmrLambda, limit);
+  scored.sort(cmp);
+  return rerankMMR(scored, mmrLambda, limit);
 }
 
 /** 两个候选的相似度：六维向量距离 + 用字重合度 */
