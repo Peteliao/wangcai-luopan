@@ -95,7 +95,7 @@ function timeIndexOfChart(chart: ZwdsChart): number | undefined {
 function fetchScope(
   chart: ZwdsChart,
   layer: OverlayLayerId,
-  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE'; date?: { year: number; month: number; day: number }; ziHourRule?: import('../../core-bazi/src/types').ZiHourRule },
+  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE'; date?: { year: number; month: number; day: number }; targetDate?: { year: number; month: number; day: number }; ziHourRule?: import('../../core-bazi/src/types').ZiHourRule },
 ): ScopeSnapshot | null {
   const gender = options?.gender ?? chart.gender;
   if (!gender) return null;
@@ -120,9 +120,14 @@ function fetchScope(
       const [y, m, d] = chart.solarDate.split('-').map(Number);
       return { year: y, month: m, day: d };
     })();
-    const horoscopeDate = year !== undefined
-      ? `${year}-${String(dateObj.month).padStart(2, '0')}-${String(dateObj.day).padStart(2, '0')}`
-      : undefined;
+    // horoscope() 需要「当前目标公历年月日」（如 2026-12-27），不是出生日期；
+    // targetDate 缺省时退化为「目标年 + 出生月日」的生日对齐口径。
+    const td = options?.targetDate;
+    const horoscopeDate = td
+      ? `${td.year}-${String(td.month).padStart(2, '0')}-${String(td.day).padStart(2, '0')}`
+      : year !== undefined
+        ? `${year}-${String(dateObj.month).padStart(2, '0')}-${String(dateObj.day).padStart(2, '0')}`
+        : undefined;
     const hs = astrolabe.horoscope(horoscopeDate);
     const scope = layer === 'DECADAL' ? hs.decadal : hs.yearly;
     // index < 0 表示运限未定位（如童限），此时降级
@@ -211,7 +216,7 @@ function resolveMingBranch(chart: ZwdsChart, nameByBranch: Record<string, string
 export function buildOverlayLayer(
   chart: ZwdsChart,
   layer: OverlayLayerId,
-  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE'; date?: { year: number; month: number; day: number }; ziHourRule?: import('../../core-bazi/src/types').ZiHourRule },
+  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE'; date?: { year: number; month: number; day: number }; targetDate?: { year: number; month: number; day: number }; ziHourRule?: import('../../core-bazi/src/types').ZiHourRule },
 ): OverlayLayer {
   const branchOrder = [...EARTHLY_BRANCHES];
   const natalNameByBranch: Record<string, string> = {};

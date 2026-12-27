@@ -127,3 +127,67 @@ describe('第 1 批代码审查 · P0 回归', () => {
     expect(res.trueSolar?.boundaryWarnings.some(w => w.kind === 'SOLAR_TERM' && w.suggestion.includes('立春'))).toBe(true);
   });
 });
+
+describe('补充核对：fetchScope 目标日期与语义开关', () => {
+  it('buildOverlayLayer 的 targetDate 决定流年干支（非出生日期）', async () => {
+    const { buildOverlayLayer } = await import('../packages/core-zwds/src/overlay');
+    const chart = computeZwds({ year: 1990, month: 6, day: 15, hour: 8, minute: 30, second: 0 }, 'FEMALE', 2026);
+    const a = buildOverlayLayer(chart, 'ANNUAL', {
+      currentYear: 2026,
+      gender: 'FEMALE',
+      date: { year: 1990, month: 6, day: 15 },
+      targetDate: { year: 2026, month: 12, day: 27 },
+    });
+    const b = buildOverlayLayer(chart, 'ANNUAL', {
+      currentYear: 2027,
+      gender: 'FEMALE',
+      date: { year: 1990, month: 6, day: 15 },
+      targetDate: { year: 2027, month: 6, day: 1 },
+    });
+    expect(a.siHuaStem).toBe('丙'); // 2026 丙午
+    expect(b.siHuaStem).toBe('丁'); // 2027 丁未
+  });
+
+  it('useTrueSolar=true 且 trueSolarAffectsDate=false 时 effectiveCivil 退回民用日期', () => {
+    const res = computeAll({
+      ...base,
+      date: '2024-05-02', time: '00:30',
+      cityId: 'kashgar', lat: 39.4704, lon: 75.9898, ianaTz: 'Asia/Shanghai',
+      useTrueSolar: true, trueSolarAffectsDate: false,
+    });
+    expect(res.effectiveCivil).toEqual({ year: 2024, month: 5, day: 2, hour: 0, minute: 30, second: 0 });
+    expect(res.trueSolar?.trueSolarWallClock.day).toBe(1);
+  });
+});
+
+describe('补充核对：fetchScope 目标日期与语义开关', () => {
+  it('buildOverlayLayer 的 targetDate 决定流年干支（非出生日期）', async () => {
+    const { buildOverlayLayer } = await import('../packages/core-zwds/src/overlay');
+    const chart = computeZwds({ year: 1990, month: 6, day: 15, hour: 8, minute: 30, second: 0 }, 'FEMALE', 2026);
+    const a = buildOverlayLayer(chart, 'ANNUAL', {
+      currentYear: 2026,
+      gender: 'FEMALE',
+      date: { year: 1990, month: 6, day: 15 },
+      targetDate: { year: 2026, month: 12, day: 27 },
+    });
+    const b = buildOverlayLayer(chart, 'ANNUAL', {
+      currentYear: 2027,
+      gender: 'FEMALE',
+      date: { year: 1990, month: 6, day: 15 },
+      targetDate: { year: 2027, month: 6, day: 1 },
+    });
+    expect(a.siHuaStem).toBe('丙'); // 2026 丙午
+    expect(b.siHuaStem).toBe('丁'); // 2027 丁未
+  });
+
+  it('useTrueSolar=true 且 trueSolarAffectsDate=false 时 effectiveCivil 退回民用日期', () => {
+    const res = computeAll({
+      ...base,
+      date: '2024-05-02', time: '00:30',
+      cityId: 'kashgar', lat: 39.4704, lon: 75.9898, ianaTz: 'Asia/Shanghai',
+      useTrueSolar: true, trueSolarAffectsDate: false,
+    });
+    expect(res.effectiveCivil).toEqual({ year: 2024, month: 5, day: 2, hour: 0, minute: 30, second: 0 });
+    expect(res.trueSolar?.trueSolarWallClock.day).toBe(1);
+  });
+});

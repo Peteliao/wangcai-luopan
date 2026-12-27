@@ -1318,6 +1318,9 @@ export default function App() {
               <label className="check-line"><input type="checkbox" checked={form.useTrueSolar} onChange={e => update('useTrueSolar', e.target.checked)} />启用真太阳时</label>
               <label className="check-line"><input type="checkbox" checked={form.trueSolarAffectsDate} onChange={e => update('trueSolarAffectsDate', e.target.checked)} />真太阳时影响日期</label>
             </div>
+            {form.useTrueSolar && !form.trueSolarAffectsDate && (
+              <p className="hint">仅跨日开关开启时应用真太阳时：当前真太阳时仅用于双轨展示、节气与预警对照，不参与日柱/时柱。</p>
+            )}
 
             <div className="divider" />
 

@@ -282,6 +282,8 @@ export function computeAll(
 
   // 轨 A 唯一输入：由 UtcInstant + UTC+8 得到，绝不拼接真太阳时的时分到当地民用日期
   const utc8WallClock = pseudoUtcMsToCivil(trueSolar.utcInstant + 8 * 3_600_000);
+  // useTrueSolar=true 且 trueSolarAffectsDate=false 时退回 civil：仅展示真太阳时双轨，
+  // 不把真太阳时拼到民用日期上（避免「日不跨而时支变」的缝合口径）。
   const effectiveCivil: CivilDateTime = form.useTrueSolar && form.trueSolarAffectsDate
     ? trueSolar.trueSolarWallClock
     : civil;
@@ -325,11 +327,18 @@ export function computeAll(
   let zwdsCursor: ActiveTimeCursor | undefined;
   if (zwds) {
     try {
+      const targetNow = new Date(trueSolar.utcInstant + 8 * 3_600_000);
       const overlayOpts = {
         currentYear,
         gender: form.gender,
         ziHourRule: form.zwdsZiHourRule,
+        // date：构建本命盘的出生日期；targetDate：ActiveTimeCursor 当前目标公历年月日
         date: { year: effectiveCivil.year, month: effectiveCivil.month, day: effectiveCivil.day },
+        targetDate: {
+          year: targetNow.getUTCFullYear(),
+          month: targetNow.getUTCMonth() + 1,
+          day: targetNow.getUTCDate(),
+        },
       };
       const natalLayer = buildOverlayLayer(zwds, 'NATAL', overlayOpts);
       const decadalLayer = buildOverlayLayer(zwds, 'DECADAL', overlayOpts);
