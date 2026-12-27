@@ -10,3 +10,8 @@ dist/
 .workbuddy/
 .vitest-tmp/
 .vitest-tmp/
+# 本地审查交付物（不入库）
+取名部分完整代码.txt
+待办与地基审查清单.txt
+第1批地基审查材料.zip
+第1批地基审查材料/
