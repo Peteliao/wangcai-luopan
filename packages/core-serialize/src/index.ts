@@ -1,6 +1,8 @@
 import lzString from 'lz-string';
 import type { AdviceCard, ReportIR } from '../../core-report/src/schema';
-import { findForbiddenHits, hasTemplateArtifact } from '../../core-report/src/safety';
+import {
+  checkUserQueryCrisis, findForbiddenHits, hasTemplateArtifact, safeCompileRegex, verifyAiOutput,
+} from '../../core-report/src/safety';
 import { binaryStringToBytes, bytesToBinaryString, cborDecode, cborEncode } from './cbor';
 
 export * from './cbor';
@@ -11,6 +13,10 @@ export function collectEvidenceRefIds(ir: ReportIR): Set<string> {
     for (const card of sec.cards) for (const e of card.evidenceRefs) ids.add(e.refId);
   }
   for (const card of ir.actionChecklist) for (const e of card.evidenceRefs) ids.add(e.refId);
+  for (const slip of ir.slips ?? []) {
+    for (const e of slip.evidenceRefs) ids.add(e.refId);
+    for (const line of slip.poemLines) for (const e of line.evidenceRefs) ids.add(e.refId);
+  }
   return ids;
 }
 
@@ -35,15 +41,7 @@ export interface AiOutputCheck {
 }
 
 export function validateAiOutput(aiText: string, allowedRefIds: Set<string>, forbiddenRegexes: RegExp[]): AiOutputCheck {
-  const cited = [...aiText.matchAll(/\[ref:([a-zA-Z0-9_.:-]+)\]/g)].map(m => m[1]);
-  const hallucinatedRefs = [...new Set(cited.filter(id => !allowedRefIds.has(id)))];
-  const forbiddenHits = findForbiddenHits(aiText, forbiddenRegexes);
-  return {
-    ok: hallucinatedRefs.length === 0 && forbiddenHits.length === 0 && !hasTemplateArtifact(aiText),
-    hallucinatedRefs,
-    forbiddenHits,
-    citedCount: cited.length,
-  };
+  return verifyAiOutput(aiText, allowedRefIds, forbiddenRegexes);
 }
 
 /** 脱敏分享结构：只保留结构字段，去除出生信息、个人备注与证据细节 */
@@ -101,6 +99,49 @@ export interface ByokResult {
   error?: string;
 }
 
+/** 仅允许 HTTPS 端点；本地调试放行 http://localhost 与 http://127.0.0.1 */
+export function assertSafeAiEndpoint(endpoint: string): void {
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    throw new Error('UNSAFE_AI_ENDPOINT');
+  }
+  const isHttps = url.protocol === 'https:';
+  const isLocal = url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1');
+  if (!isHttps && !isLocal) throw new Error('UNSAFE_AI_ENDPOINT');
+  if (url.username || url.password) throw new Error('UNSAFE_AI_ENDPOINT');
+}
+
+/** 防御性危机拦截：即使调用方漏检，也不把高危文本发往外部 LLM */
+function blockedByCrisis(userContext: string): boolean {
+  return checkUserQueryCrisis(userContext).triggered;
+}
+
+/** 双人 AI 引用的 party 一致性核验：明确指向单方的行，不得只引用另一方的证据 */
+export function checkCouplePartyCitations(aiText: string, ir: CoupleReportIR): string[] {
+  const parties = collectCoupleEvidenceParties(ir);
+  const mismatches: string[] = [];
+  for (const rawLine of aiText.split(/\r?\n/)) {
+    const cited = [...rawLine.matchAll(/\[ref:([a-zA-Z0-9_.:-]+)\]/g)].map(m => m[1]);
+    if (cited.length === 0) continue;
+    const padded = ` ${rawLine} `;
+    const hasA = /[^A-Za-z]A[^A-Za-z]/.test(padded);
+    const hasB = /[^A-Za-z]B[^A-Za-z]/.test(padded);
+    if (hasA === hasB) continue; // 同时提及双方或未明确指向单方
+    const target = hasA ? 'A' : 'B';
+    const other = hasA ? 'B' : 'A';
+    for (const refId of cited) {
+      const owners = parties[refId];
+      if (!owners || owners.length === 0) continue; // refId 幻觉由 verifyAiOutput 拦截
+      if (!owners.includes(target) && !owners.includes('CROSS') && owners.length === 1 && owners.includes(other)) {
+        mismatches.push(`${refId}:${target}`);
+      }
+    }
+  }
+  return [...new Set(mismatches)];
+}
+
 const SYSTEM_PROMPT =
   '你是旺财小罗盘的个性化解读润色助手。只能基于用户提供的 ReportIR 展开情境化建议，不得虚构星曜、神煞、年份或格局。' +
   '每条建议必须使用 [ref:refId] 标注依据且只能引用给定 refId；禁止宿命论、医疗诊断、投资荐股、法律胜负保证、改运商品诱导。';
@@ -116,10 +157,13 @@ export async function callByokAi(
   forbiddenPatterns: string[],
   fallbackText: string,
   signal?: AbortSignal,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<ByokResult> {
   const allowed = collectEvidenceRefIds(ir);
   try {
-    const res = await fetch(config.endpoint, {
+    assertSafeAiEndpoint(config.endpoint);
+    if (blockedByCrisis(userContext)) return { ok: false, text: fallbackText, error: 'AI_CRISIS_BLOCKED' };
+    const res = await fetchImpl(config.endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -141,7 +185,8 @@ export async function callByokAi(
     const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> };
     const text = data.choices?.[0]?.message?.content?.trim() ?? '';
     if (!text) return { ok: false, text: fallbackText, error: 'AI_EMPTY_RESPONSE' };
-    const regexes = forbiddenPatterns.map(p => new RegExp(p, 'u'));
+    if (blockedByCrisis(text)) return { ok: false, text: fallbackText, error: 'AI_CRISIS_BLOCKED' };
+    const regexes = forbiddenPatterns.map(safeCompileRegex);
     const check = validateAiOutput(text, allowed, regexes);
     if (!check.ok) {
       return { ok: false, text: fallbackText, check, error: 'AI_OUTPUT_REJECTED' };
@@ -238,10 +283,13 @@ export async function callCoupleByokAi(
   forbiddenPatterns: string[],
   fallbackText: string,
   signal?: AbortSignal,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<ByokResult> {
   const allowed = collectCoupleEvidenceRefIds(ir);
   try {
-    const res = await fetch(config.endpoint, {
+    assertSafeAiEndpoint(config.endpoint);
+    if (blockedByCrisis(userContext)) return { ok: false, text: fallbackText, error: 'AI_CRISIS_BLOCKED' };
+    const res = await fetchImpl(config.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
       body: JSON.stringify({
@@ -258,9 +306,12 @@ export async function callCoupleByokAi(
     const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> };
     const text = data.choices?.[0]?.message?.content?.trim() ?? '';
     if (!text) return { ok: false, text: fallbackText, error: 'AI_EMPTY_RESPONSE' };
-    const regexes = forbiddenPatterns.map(p => new RegExp(p, 'u'));
+    if (blockedByCrisis(text)) return { ok: false, text: fallbackText, error: 'AI_CRISIS_BLOCKED' };
+    const regexes = forbiddenPatterns.map(safeCompileRegex);
     const check = validateAiOutput(text, allowed, regexes);
     if (!check.ok) return { ok: false, text: fallbackText, check, error: 'AI_OUTPUT_REJECTED' };
+    const partyMismatches = checkCouplePartyCitations(text, ir);
+    if (partyMismatches.length > 0) return { ok: false, text: fallbackText, check, error: 'AI_PARTY_MISMATCH' };
     return { ok: true, text, check };
   } catch (e) {
     return { ok: false, text: fallbackText, error: e instanceof Error ? e.message : 'AI_REQUEST_FAILED' };
@@ -316,6 +367,7 @@ export async function polishVerdictSlipWithAi(
   slip: VerdictSlip,
   forbiddenPatterns: string[],
   signal?: AbortSignal,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<SlipPolishResult> {
   const allowed = [...new Set(slip.evidenceRefs.map(e => e.refId))].join(', ');
   const prompt = [
@@ -326,7 +378,8 @@ export async function polishVerdictSlipWithAi(
     '原文：' + JSON.stringify(slip),
   ].join('\n');
   try {
-    const res = await fetch(config.endpoint, {
+    assertSafeAiEndpoint(config.endpoint);
+    const res = await fetchImpl(config.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
       body: JSON.stringify({
@@ -342,7 +395,7 @@ export async function polishVerdictSlipWithAi(
     if (!res.ok) return { ok: false, slip, check: { ok: false, forbiddenHits: [], hallucinatedRefs: [], error: `AI_HTTP_${res.status}` }, error: `AI_HTTP_${res.status}` };
     const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> };
     const text = data.choices?.[0]?.message?.content?.trim() ?? '';
-    const check = validatePolishedSlip(text, slip, forbiddenPatterns.map(p => new RegExp(p, 'u')));
+    const check = validatePolishedSlip(text, slip, forbiddenPatterns.map(safeCompileRegex));
     if (!check.ok || !check.lines) {
       return { ok: false, slip, check, error: check.error ?? 'AI_SLIP_REJECTED' };
     }

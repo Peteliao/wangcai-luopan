@@ -1,5 +1,5 @@
 import { computeTrueSolarTime, appendSolarTermWarning } from '../../core-time/src/true-solar';
-import type { CivilDateTime } from '../../core-time/src/types';
+import { pseudoUtcMsToCivil, type CivilDateTime } from '../../core-time/src/types';
 import type { UniversalConfig } from '../../core-time/src/birth-input';
 import { getCalendarSnapshot, lunarToSolar, getSolarTermBoundary, SOLAR_TERM_THRESHOLD_MINUTES } from '../../core-calendar/src';
 import { computeBazi, type BaziOptions } from '../../core-bazi/src';
@@ -72,28 +72,33 @@ export function resolveSynastryPerson(
     };
   }
   const trueSolar = ts.result!;
-  const effectiveCivil: CivilDateTime = config.useTrueSolar
-    ? config.trueSolarAffectsDate
-      ? trueSolar.trueSolarWallClock
-      : { ...civil, hour: trueSolar.trueSolarWallClock.hour, minute: trueSolar.trueSolarWallClock.minute, second: trueSolar.trueSolarWallClock.second }
+  // 轨 A 唯一输入：由 UtcInstant + UTC+8 得到，绝不拼接真太阳时的时分到当地民用日期
+  // （与 apps/web/src/engine.ts 严格同口径）
+  const utc8WallClock = pseudoUtcMsToCivil(trueSolar.utcInstant + 8 * 3_600_000);
+  // useTrueSolar=true 且 trueSolarAffectsDate=false 时退回 civil，仅展示真太阳时双轨
+  const effectiveCivil: CivilDateTime = config.useTrueSolar && config.trueSolarAffectsDate
+    ? trueSolar.trueSolarWallClock
     : civil;
 
-  const calendar = getCalendarSnapshot(effectiveCivil);
+  const calendar = getCalendarSnapshot(utc8WallClock);
   const baziOptions: BaziOptions = {
     yearDivide: config.yearDivide as BaziOptions['yearDivide'],
     ziHourRule: config.ziHourRule as BaziOptions['ziHourRule'],
     lateZiStemRule: config.lateZiStemRule as BaziOptions['lateZiStemRule'],
     luckStartMethod: config.luckStartMethod as BaziOptions['luckStartMethod'],
+    astroUtc8: utc8WallClock,
   };
   const bazi = computeBazi(effectiveCivil, chartGender, baziOptions);
 
+  const currentYear = new Date().getFullYear();
   let zwds;
   try {
-    zwds = computeZwds(effectiveCivil, chartGender, new Date().getFullYear(), {
+    zwds = computeZwds(effectiveCivil, chartGender, currentYear, {
       lunarOrigin: config.zwdsLunarOrigin,
       ziHourRule: config.zwdsZiHourRule,
       civilWallClock: civil,
       trueSolarCivil: trueSolar.trueSolarWallClock,
+      astroUtc8: utc8WallClock,
     });
   } catch {
     zwds = undefined;
@@ -101,7 +106,7 @@ export function resolveSynastryPerson(
 
   const warnings = [...trueSolar.boundaryWarnings];
   try {
-    const termBoundary = getSolarTermBoundary(trueSolar.standardWallClock);
+    const termBoundary = getSolarTermBoundary(utc8WallClock);
     appendSolarTermWarning(warnings, termBoundary, SOLAR_TERM_THRESHOLD_MINUTES);
   } catch {
     // 节气边界不可用时忽略

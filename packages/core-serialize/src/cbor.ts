@@ -63,9 +63,29 @@ function encodeValue(w: Writer, v: unknown): void {
   throw new Error('CBOR_UNSUPPORTED_TYPE');
 }
 
+export interface CborDecodeLimits {
+  /** 最大嵌套深度（数组/对象） */
+  maxDepth: number;
+  /** 单个数组/对象的最大元素数 */
+  maxContainerLen: number;
+  /** 输入字节上限与单个文本/字节串的字节上限 */
+  maxByteLen: number;
+}
+
+export const DEFAULT_CBOR_DECODE_LIMITS: CborDecodeLimits = {
+  maxDepth: 32,
+  maxContainerLen: 10_000,
+  maxByteLen: 1024 * 1024,
+};
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 class Reader {
   pos = 0;
-  constructor(private readonly bytes: Uint8Array) {}
+  constructor(
+    private readonly bytes: Uint8Array,
+    private readonly limits: CborDecodeLimits,
+  ) {}
   byte(): number {
     if (this.pos >= this.bytes.length) throw new Error('CBOR_TRUNCATED');
     return this.bytes[this.pos++];
@@ -82,31 +102,39 @@ class Reader {
     }
     throw new Error('CBOR_UNSUPPORTED_AI');
   }
-  value(): CborValue {
+  readLen(ai: number, maxLen: number, code: string): number {
+    const len = this.readArg(ai);
+    if (len > maxLen) throw new Error(code);
+    if (len > this.bytes.length - this.pos) throw new Error('CBOR_TRUNCATED');
+    return len;
+  }
+  value(depth = 0): CborValue {
+    if (depth > this.limits.maxDepth) throw new Error('CBOR_DEPTH_EXCEEDED');
     const b = this.byte();
     const major = b >> 5;
     const ai = b & 31;
     if (major === 0) return this.readArg(ai);
     if (major === 1) return -1 - this.readArg(ai);
     if (major === 3) {
-      const len = this.readArg(ai);
+      const len = this.readLen(ai, this.limits.maxByteLen, 'CBOR_BYTE_LEN_EXCEEDED');
       const slice = this.bytes.subarray(this.pos, this.pos + len);
       this.pos += len;
       return new TextDecoder().decode(slice);
     }
     if (major === 4) {
-      const len = this.readArg(ai);
+      const len = this.readLen(ai, this.limits.maxContainerLen, 'CBOR_CONTAINER_LEN_EXCEEDED');
       const arr: CborValue[] = [];
-      for (let i = 0; i < len; i++) arr.push(this.value());
+      for (let i = 0; i < len; i++) arr.push(this.value(depth + 1));
       return arr;
     }
     if (major === 5) {
-      const len = this.readArg(ai);
+      const len = this.readLen(ai, this.limits.maxContainerLen, 'CBOR_CONTAINER_LEN_EXCEEDED');
       const obj: { [key: string]: CborValue } = {};
       for (let i = 0; i < len; i++) {
-        const k = this.value();
+        const k = this.value(depth + 1);
         if (typeof k !== 'string') throw new Error('CBOR_NON_STRING_KEY');
-        obj[k] = this.value();
+        if (FORBIDDEN_KEYS.has(k)) throw new Error(`CBOR_FORBIDDEN_KEY:${k}`);
+        obj[k] = this.value(depth + 1);
       }
       return obj;
     }
@@ -135,9 +163,13 @@ export function cborEncode(value: unknown): Uint8Array {
   return w.out();
 }
 
-export function cborDecode(bytes: Uint8Array): CborValue {
-  const r = new Reader(bytes);
-  return r.value();
+export function cborDecode(bytes: Uint8Array, limits: Partial<CborDecodeLimits> = {}): CborValue {
+  const effective: CborDecodeLimits = { ...DEFAULT_CBOR_DECODE_LIMITS, ...limits };
+  if (bytes.length > effective.maxByteLen) throw new Error('CBOR_BYTE_LEN_EXCEEDED');
+  const r = new Reader(bytes, effective);
+  const value = r.value(0);
+  if (r.pos !== bytes.length) throw new Error('CBOR_TRAILING_BYTES');
+  return value;
 }
 
 export function bytesToBinaryString(bytes: Uint8Array): string {

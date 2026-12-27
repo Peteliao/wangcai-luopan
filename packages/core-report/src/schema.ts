@@ -22,7 +22,7 @@ export const ConfidenceSchema = z.enum(['CONSENSUS', 'DEBATED', 'EXPERIMENTAL'])
 
 export const EvidenceRefSchema = z.object({
   refId: z.string().regex(/^[a-zA-Z0-9_.:-]+$/).max(80),
-  system: z.enum(['BAZI', 'ZWDS', 'NAMING', 'CROSS', 'SYNASTRY']),
+  system: z.enum(['BAZI', 'ZWDS', 'NAMING', 'CROSS', 'SYNASTRY', 'BOTH']),
   kind: z.enum(['RULE', 'PILLAR_REL', 'PALACE_STAR', 'SIHUA', 'USEFUL_ELEMENT', 'NAME_SCORE']),
   label: z.string().min(1).max(60),
   source: z.string().max(120).optional(),
@@ -36,7 +36,7 @@ export const NormalizedSignalSchema = z.object({
   id: z.string().min(1),
   domain: LifeDomainSchema,
   horizon: HorizonSchema,
-  system: z.enum(['BAZI', 'ZWDS', 'NAMING', 'SYNASTRY']),
+  system: z.enum(['BAZI', 'ZWDS', 'NAMING', 'SYNASTRY', 'BOTH']),
   polarity: z.enum(['OPPORTUNITY', 'RISK', 'NEUTRAL']),
   /** 归一化权重 0..100 */
   weight: z.number().min(0).max(100),

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "corpusId": "core-verdict-slip-hans",
   "version": "0.1.0",
-  "checksumSha256": "2f1cbf1a57126acd602c3a58b2cb64f6ab83c7c7b208bf82d70fcc0b4fef88b0",
+  "checksumSha256": "496097579f31c0a67c57ad1cdbab92fd78b4c07d2f1c7402740ffb63e4e1816c",
   "verses": [
     {
       "id": "v.1.natal.qi",
@@ -46,7 +46,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ang",
-      "hant": "顺勢鋪開萬里疆"
+      "hant": "順勢鋪開萬里疆"
     },
     {
       "id": "v.5.natal.zhuan",
@@ -122,7 +122,7 @@
         "BUILD"
       ],
       "rhymeGroup": "ing",
-      "hant": "细磨利器待时行"
+      "hant": "細磨利器待時行"
     },
     {
       "id": "v.12.natal.cheng",
@@ -198,7 +198,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ao",
-      "hant": "乘風振翼上雲遥"
+      "hant": "乘風振翼上雲遙"
     },
     {
       "id": "v.19.natal.cheng",
@@ -220,7 +220,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ao",
-      "hant": "新程渐闊意氣豪"
+      "hant": "新程漸闊意氣豪"
     },
     {
       "id": "v.21.natal.zhuan",
@@ -251,7 +251,7 @@
         "BUILD"
       ],
       "rhymeGroup": "ao",
-      "hant": "循序渐進自登高"
+      "hant": "循序漸進自登高"
     },
     {
       "id": "v.24.natal.he",
@@ -337,7 +337,7 @@
         "BUILD"
       ],
       "rhymeGroup": "an",
-      "hant": "徐圖渐進自寬安"
+      "hant": "徐圖漸進自寬安"
     },
     {
       "id": "v.32.natal.he",
@@ -359,7 +359,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ang",
-      "hant": "新歲逢时氣象揚"
+      "hant": "新歲逢時氣象揚"
     },
     {
       "id": "v.34.annual.qi",
@@ -423,7 +423,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ang",
-      "hant": "顺勢推進莫慌忙"
+      "hant": "順勢推進莫慌忙"
     },
     {
       "id": "v.40.annual.he",
@@ -531,7 +531,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ao",
-      "hant": "歲華顺勢上登高"
+      "hant": "歲華順勢上登高"
     },
     {
       "id": "v.50.annual.qi",
@@ -553,7 +553,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ao",
-      "hant": "新機渐啟意氣豪"
+      "hant": "新機漸啟意氣豪"
     },
     {
       "id": "v.52.annual.cheng",
@@ -595,7 +595,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "ao",
-      "hant": "穩握節律任遠遥"
+      "hant": "穩握節律任遠遙"
     },
     {
       "id": "v.56.annual.he",
@@ -681,7 +681,7 @@
         "ADVANCE"
       ],
       "rhymeGroup": "an",
-      "hant": "顺时積累歲歲安"
+      "hant": "順時積累歲歲安"
     },
     {
       "id": "v.64.annual.he",
@@ -703,7 +703,7 @@
         "HARMONY"
       ],
       "rhymeGroup": "ang",
-      "hant": "两心相照底蘊長"
+      "hant": "兩心相照底蘊長"
     },
     {
       "id": "v.66.relationship.qi",
@@ -789,7 +789,7 @@
         "HARMONY"
       ],
       "rhymeGroup": "ing",
-      "hant": "两星相映各分明"
+      "hant": "兩星相映各分明"
     },
     {
       "id": "v.74.relationship.qi",
@@ -864,7 +864,7 @@
         "TENSION"
       ],
       "rhymeGroup": "ing",
-      "hant": "相扶相谅見清明"
+      "hant": "相扶相諒見清明"
     },
     {
       "id": "v.81.relationship.qi",
@@ -875,7 +875,7 @@
         "HARMONY"
       ],
       "rhymeGroup": "ao",
-      "hant": "双影臨風意自高"
+      "hant": "雙影臨風意自高"
     },
     {
       "id": "v.82.relationship.qi",
@@ -886,7 +886,7 @@
         "TENSION"
       ],
       "rhymeGroup": "ao",
-      "hant": "各有來路勢自遥"
+      "hant": "各有來路勢自遙"
     },
     {
       "id": "v.83.relationship.cheng",
@@ -961,7 +961,7 @@
         "HARMONY"
       ],
       "rhymeGroup": "an",
-      "hant": "并肩看水意自安"
+      "hant": "並肩看水意自安"
     },
     {
       "id": "v.90.relationship.qi",
@@ -1004,7 +1004,7 @@
       "semanticTags": [
         "HARMONY"
       ],
-      "hant": "每月復盤两件事"
+      "hant": "每月復盤兩件事"
     },
     {
       "id": "v.94.relationship.zhuan",
@@ -1014,7 +1014,7 @@
       "semanticTags": [
         "TENSION"
       ],
-      "hant": "情緒起时先暫緩"
+      "hant": "情緒起時先暫緩"
     },
     {
       "id": "v.95.relationship.he",
@@ -1036,7 +1036,7 @@
         "TENSION"
       ],
       "rhymeGroup": "an",
-      "hant": "留足餘地两心寬"
+      "hant": "留足餘地兩心寬"
     },
     {
       "id": "v.97.couple_annual.qi",
@@ -1105,7 +1105,7 @@
         "MUTUAL_PRESSURE",
         "CAUTION"
       ],
-      "hant": "高杠杆事宜暫放"
+      "hant": "高槓桿事宜暫放"
     },
     {
       "id": "v.103.couple_annual.he",
@@ -1141,7 +1141,7 @@
         "SYNC_HIGH"
       ],
       "rhymeGroup": "ing",
-      "hant": "今歲双星并耀明"
+      "hant": "今歲雙星並耀明"
     },
     {
       "id": "v.106.couple_annual.qi",
@@ -1165,7 +1165,7 @@
         "SYNC_HIGH"
       ],
       "rhymeGroup": "ing",
-      "hant": "同向籌谋共赴行"
+      "hant": "同向籌謀共赴行"
     },
     {
       "id": "v.108.couple_annual.cheng",
@@ -1187,7 +1187,7 @@
         "ADVANCE",
         "SYNC_HIGH"
       ],
-      "hant": "预算分工先議定"
+      "hant": "預算分工先議定"
     },
     {
       "id": "v.110.couple_annual.zhuan",
@@ -1198,7 +1198,7 @@
         "RELATIONSHIP_FOCUS",
         "TENSION"
       ],
-      "hant": "關系議題少辯勝"
+      "hant": "關係議題少辯勝"
     },
     {
       "id": "v.111.couple_annual.he",
@@ -1234,7 +1234,7 @@
         "SYNC_HIGH"
       ],
       "rhymeGroup": "ao",
-      "hant": "双軌同趨意氣豪"
+      "hant": "雙軌同趨意氣豪"
     },
     {
       "id": "v.114.couple_annual.qi",
@@ -1246,7 +1246,7 @@
         "CAUTION"
       ],
       "rhymeGroup": "ao",
-      "hant": "并轡逢坡莫自勞"
+      "hant": "並轡逢坡莫自勞"
     },
     {
       "id": "v.115.couple_annual.cheng",
@@ -1258,7 +1258,7 @@
         "SYNC_HIGH"
       ],
       "rhymeGroup": "ao",
-      "hant": "共拓新程向遠遥"
+      "hant": "共拓新程向遠遙"
     },
     {
       "id": "v.116.couple_annual.cheng",
@@ -1280,7 +1280,7 @@
         "ADVANCE",
         "SYNC_HIGH"
       ],
-      "hant": "年度計劃先定稿"
+      "hant": "年度計畫先定稿"
     },
     {
       "id": "v.118.couple_annual.zhuan",
@@ -1339,7 +1339,7 @@
         "TENSION"
       ],
       "rhymeGroup": "an",
-      "hant": "關系關口宜细觀"
+      "hant": "關係關口宜細觀"
     },
     {
       "id": "v.123.couple_annual.cheng",
@@ -1373,7 +1373,7 @@
         "ADVANCE",
         "SYNC_HIGH"
       ],
-      "hant": "共同賬戶先核判"
+      "hant": "共同帳戶先核判"
     },
     {
       "id": "v.126.couple_annual.zhuan",
@@ -1408,7 +1408,7 @@
         "TENSION"
       ],
       "rhymeGroup": "an",
-      "hant": "留白相谅两心寬"
+      "hant": "留白相諒兩心寬"
     }
   ],
   "titleRules": [
@@ -1706,7 +1706,7 @@
       ],
       "priority": 720,
       "template": "{{year}} 年阶段信号偏顺，机会与协作窗口相对活跃；主要变量在于避免同时启动过多高杠杆计划，行动重心是把重要事项拆成可验证的小步。",
-      "hant": "{{year}} 年階段信號偏順，機會與協作窗口相對活躍；主要變量在於避免同時啟動過多高槓桿計劃，行動重心是把重要事項拆成可驗證的小步。"
+      "hant": "{{year}} 年階段信號偏順，機會與協作窗口相對活躍；主要變量在於避免同時啟動過多高槓桿計畫，行動重心是把重要事項拆成可驗證的小步。"
     },
     {
       "scope": "ANNUAL",
@@ -1782,7 +1782,7 @@
       ],
       "priority": 730,
       "template": "{{year}} 年双方节奏同频，适合推进共同计划与关系议题；主要变量是避免同时做过多重大变动，相处重心是把年度目标与预算写清楚。",
-      "hant": "{{year}} 年雙方節奏同頻，適合推進共同計劃與關係議題；主要變量是避免同時做過多重大變動，相處重心是把年度目標與預算寫清楚。"
+      "hant": "{{year}} 年雙方節奏同頻，適合推進共同計畫與關係議題；主要變量是避免同時做過多重大變動，相處重心是把年度目標與預算寫清楚。"
     },
     {
       "scope": "COUPLE_ANNUAL",

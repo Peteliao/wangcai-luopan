@@ -27,7 +27,8 @@ function horizonOf(rule: FiredRule): NormalizedSignal['horizon'] {
 export function applyRulePack(facts: Iterable<string>, pack: RulePack): RuleApplication {
   const { fired, suppressed } = evaluateRulePackDetailed(facts, pack);
   const signals: NormalizedSignal[] = fired.map(f => {
-    const system = f.rule.system === 'ZWDS' ? 'ZWDS' : 'BAZI';
+    // 保留规则声明的真实 system（BAZI / ZWDS / BOTH / SYNASTRY），不再塌缩为 BAZI
+    const system: NormalizedSignal['system'] = f.rule.system;
     return {
       id: `rule.${f.rule.id}`,
       domain: f.rule.emit.domain,

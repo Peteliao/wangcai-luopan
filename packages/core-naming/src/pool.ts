@@ -69,6 +69,21 @@ function describeCharUncached(char: string): NameCharacter | null {
  * 全部可参与起名的单字池（按字典顺序，调用方自行排序与剪枝）。
  * 包含 demo 演示字库中的姓氏用字（常用度低，会被自然剪掉）。
  */
+/** 注册/覆盖单字元数据（懒加载字库 v2 使用），并清掉描述缓存 */
+export function setCharMeta(char: string, meta: CharMeta): void {
+  META_BY_CHAR.set(char, meta);
+  DESC_CACHE.delete(char);
+}
+
+/** 用当前 STROKE_DICT 重建 CHARACTER_POOL（保持数组引用不变，兼容既有 import） */
+export function rebuildCharacterPool(): void {
+  DESC_CACHE.clear();
+  const next = Array.from(STROKE_DICT.keys())
+    .map((ch) => describeChar(ch))
+    .filter((c): c is NameCharacter => c !== null);
+  CHARACTER_POOL.splice(0, CHARACTER_POOL.length, ...next);
+}
+
 export const CHARACTER_POOL: NameCharacter[] = Array.from(STROKE_DICT.keys())
   .map((ch) => describeChar(ch))
   .filter((c): c is NameCharacter => c !== null);

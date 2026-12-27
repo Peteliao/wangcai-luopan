@@ -19,6 +19,8 @@ export default defineConfig({
     ],
     environment: 'node',
     pool: 'forks',
+    // Windows 下多 worker 并发写同一 SSR 缓存文件会触发 EPERM，取消文件级并行保证稳定
+    fileParallelism: false,
     globals: false,
   },
 });

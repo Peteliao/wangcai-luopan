@@ -20,6 +20,12 @@ const EXTRA_FORBIDDEN = [
   '下下签', '大凶', '上上大吉必发', '必离', '破产注定', '买符化解', '改运法事', '烂签', '凶签', '一签定生死',
 ];
 
+/** 内置安全兜底签诗（2/4 同 ang 韵、第 3 句仄收），不依赖句库查找，绝不崩溃 */
+const SAFE_FALLBACK_VERSES: Record<'hans' | 'hant', Record<SlipRole, string>> = {
+  hans: { QI: '稳步开局守本长', CHENG: '细水长流意自扬', ZHUAN: '先核边界再落子', HE: '从容推进自安常' },
+  hant: { QI: '穩步開局守本長', CHENG: '細水長流意自揚', ZHUAN: '先核邊界再落子', HE: '從容推進自安常' },
+};
+
 /** 确定性 FNV-1a（32 位，返回 8 位十六进制），严禁 Math.random() */
 export function fnv1aHex(input: string): string {
   let h = 0x811c9dc5;
@@ -96,8 +102,10 @@ function deriveTags(scope: SlipScope, ir: SlipInput, signals: NormalizedSignal[]
   const tags = new Set<string>();
   const opp = signals.filter(s => s.polarity === 'OPPORTUNITY').reduce((a, s) => a + s.weight, 0);
   const risk = signals.filter(s => s.polarity === 'RISK').reduce((a, s) => a + s.weight, 0);
+  // 跨信号张力必须基于全局标签集合，而非要求单个信号同时携带两个标签
+  const allTags = new Set(signals.flatMap(s => s.tags));
   const tension = signals.some(s => s.tensionGroup && s.conflictsWithTags.length > 0) ||
-    signals.some(s => s.tags.includes('synastry.day_branch_liuchong') && s.tags.includes('synastry.useful_bidirectional'));
+    (allTags.has('synastry.day_branch_liuchong') && allTags.has('synastry.useful_bidirectional'));
 
   for (const s of signals) {
     for (const t of s.tags) for (const mapped of TAG_MAP[t] ?? []) tags.add(mapped);
@@ -197,7 +205,8 @@ function evidenceForLine(active: Set<string>, verse: SlipVerse, signals: Normali
     return true;
   });
   for (const e of uniq) void seed;
-  return uniq.slice(0, 2).sort((a, b) => a.refId.localeCompare(b.refId));
+  // 先整体排序再截断，消除 A/B 信号输入顺序差异
+  return uniq.sort((a, b) => a.refId.localeCompare(b.refId) || (a.party ?? '').localeCompare(b.party ?? '')).slice(0, 2);
 }
 
 function interpolateStrict(template: string, slots: Record<string, string | number>): string | null {
@@ -234,8 +243,16 @@ interface BuildOptions {
   isCouple: boolean;
 }
 
+/** 本命总签 / 关系总签只看长期信号，切换流年（ANNUAL/MONTHLY）不得改变总签 */
+function signalsForScope(scope: SlipScope, signals: NormalizedSignal[]): NormalizedSignal[] {
+  return scope === 'NATAL' || scope === 'RELATIONSHIP'
+    ? signals.filter(s => s.horizon !== 'ANNUAL' && s.horizon !== 'MONTHLY')
+    : signals;
+}
+
 function buildSlip(opts: BuildOptions): VerdictSlip {
-  const { scope, ir, signals, ctx, seed, extraForbidden, isCouple } = opts;
+  const { scope, ir, ctx, seed, extraForbidden, isCouple } = opts;
+  const signals = signalsForScope(scope, opts.signals);
   const hant = ctx.locale === 'zh-Hant';
   const active = new Set(deriveTags(scope, ir, signals, ctx));
   const rhymeGroup = pickRhymeGroup(scope, active, seed, slipCorpus);
@@ -296,14 +313,17 @@ function buildSlip(opts: BuildOptions): VerdictSlip {
     disclaimer,
   };
 
-  // 安全终审：复用既有禁用词/空槽滤网，失败自动回退温和中性签
-  const text = JSON.stringify(slip);
-  if (hasTemplateArtifact(text) || findForbiddenHits(text, extraForbidden).length > 0) {
-    const safeVerses = slipCorpus.verses.filter(v => v.scope === scope && v.semanticTags.includes(scope === 'RELATIONSHIP' || scope === 'COUPLE_ANNUAL' ? 'HARMONY' : 'BUILD'));
-    const byRole = (r: SlipRole) => safeVerses.find(v => v.role === r)!;
+  // 安全终审：仅检查可见展示文案，避免把 deterministicSeed / refId / source 等内部字段误判为禁词
+  const visibleText = [
+    slip.signTitle, slip.toneTag, slip.classicGrade ?? '', slip.rhymeGroup,
+    ...slip.poemLines.map(l => l.text),
+    slip.plainSummary, slip.goldenAdvice, slip.boundaryNote ?? '', slip.disclaimer,
+  ].join('\n');
+  if (hasTemplateArtifact(visibleText) || findForbiddenHits(visibleText, extraForbidden).length > 0) {
+    const safeTexts = SAFE_FALLBACK_VERSES[hant ? 'hant' : 'hans'];
     const fallbackLines = roles.map(r => ({
       role: r,
-      text: hant ? (byRole(r).hant ?? toHant(byRole(r).text)) : byRole(r).text,
+      text: safeTexts[r],
       ...(r === 'ZHUAN' ? {} : { rhymeGroup: 'ang' }),
       evidenceRefs: evidenceRefs.length ? evidenceRefs.slice(0, 1) : signals[0]?.evidenceRefs.slice(0, 1) ?? [],
     })) as [SlipLine, SlipLine, SlipLine, SlipLine];
@@ -321,7 +341,8 @@ function buildSlip(opts: BuildOptions): VerdictSlip {
   return slip;
 }
 
-function makeSeed(scope: SlipScope, ir: SlipInput, signals: NormalizedSignal[], ctx: PersonalSlipContext & CoupleSlipContext, isCouple: boolean): string {
+function makeSeed(scope: SlipScope, ir: SlipInput, rawSignals: NormalizedSignal[], ctx: PersonalSlipContext & CoupleSlipContext, isCouple: boolean): string {
+  const signals = signalsForScope(scope, rawSignals);
   const canonical = canonicalFeatureKey([
     `scope:${scope}`,
     ...signals.map(s => s.tags.join(',')).filter(Boolean),
@@ -344,8 +365,11 @@ export function generateVerdictSlip(
 ): VerdictSlip {
   const isCouple = scope === 'RELATIONSHIP' || scope === 'COUPLE_ANNUAL';
   const seed = makeSeed(scope, ir, signals, ctx, isCouple);
-  const extraForbidden = [...EXTRA_FORBIDDEN, ...(ctx.locale === 'zh-Hant' && scope === 'RELATIONSHIP'
-    ? ['克夫', '克妻', '必離', '下下簽', '大凶', '買符化解'] : [])].map(safeCompileRegex);
+  const extraForbidden = [
+    ...EXTRA_FORBIDDEN,
+    ...(ctx.locale === 'zh-Hant'
+      ? ['克夫', '克妻', '必離', '下下簽', '大凶', '買符化解', '凶簽', '一簽定生死'] : []),
+  ].map(safeCompileRegex);
   return buildSlip({ scope, ir, signals, ctx, seed, extraForbidden, isCouple });
 }
 

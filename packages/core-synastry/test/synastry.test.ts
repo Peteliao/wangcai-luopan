@@ -172,7 +172,7 @@ describe('core-synastry · 双人合盘', () => {
   it('边界：同盘对测（自己与自己）不崩溃、不除零、无 NaN', () => {
     const selfInput: CoupleInput = { personA: A, personB: A, sharedConfig, relationshipMode: 'GENERAL_PARTNER' };
     const r = computeSynastry(selfInput, { fromYear: 2026, yearsAhead: 10 });
-    expect(r.bazi.dayBranch.relation).toBe('无');
+    expect(r.bazi.dayBranch.relation).toBe('伏吟');
     expect(r.bazi.dayBranch.relations).toContain('伏吟');
     expect(r.bazi.supportAtoB.score).toBe(r.bazi.supportBtoA.score);
     for (const d of r.dimensions) {

@@ -53,6 +53,16 @@ describe('core-storage · SavedCoupleProfile（独立集合，不影响 SavedPro
     expect(stored.cachedResultSnapshot).toEqual({ executiveSummary: '旧版快照' });
   });
 
+  it('按主键追加笔记不覆盖同库其它双人存档', async () => {
+    await saveCoupleProfile(couple('c1', '2026-01-01T00:00:00.000Z'));
+    await saveCoupleProfile(couple('c2', '2026-02-01T00:00:00.000Z'));
+    await appendCoupleFeedback('c1', { date: '2026-03-01', topic: 'FINANCE', note: '预算表已共享', helpfulness: 2 });
+    await appendCoupleFeedback('c1', { date: '2026-03-02', topic: 'TIMING', note: '错峰决策', helpfulness: 3 });
+    const all = await listCoupleProfiles();
+    expect(all.find(p => p.id === 'c1')?.feedbackNotes).toHaveLength(2);
+    expect(all.find(p => p.id === 'c2')?.feedbackNotes).toBeUndefined();
+  });
+
   it('版本差异：列出合盘模块/语料包等变化字段', () => {
     const saved = couple('c1', '2026-01-01T00:00:00.000Z').versions;
     const current = { ...saved, synastryVersion: '0.2.0', contentPackVersion: 'core-synastry-default-hans@0.2.0' };

@@ -5,4 +5,5 @@ export * from './data';
 export * from './dict-data';
 export * from './pool';
 export * from './generator';
+export * from './dict-v2';
 export * from './worker';

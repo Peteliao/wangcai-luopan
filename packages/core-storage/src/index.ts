@@ -103,12 +103,24 @@ export async function deleteProfile(id: string): Promise<void> {
 }
 
 export async function appendFeedback(id: string, note: NonNullable<SavedProfile['feedbackNotes']>[number]): Promise<void> {
-  const all = await listProfiles();
-  const target = all.find(p => p.id === id);
-  if (!target) return;
-  target.feedbackNotes = [...(target.feedbackNotes ?? []), note];
-  target.updatedAt = new Date().toISOString();
-  await saveProfile(target);
+  if (!isStorageAvailable()) {
+    const key = `armiloom.profile.${id}`;
+    const raw = localStorage.getItem(key);
+    if (!raw) return;
+    const target = JSON.parse(raw) as SavedProfile;
+    target.feedbackNotes = [...(target.feedbackNotes ?? []), note];
+    target.updatedAt = new Date().toISOString();
+    localStorage.setItem(key, JSON.stringify(target));
+    return;
+  }
+  // 单条 rw 事务内按主键读取并回写，避免读全表后覆盖并发写入导致丢数据
+  await db().transaction('rw', db().profiles, async () => {
+    const target = await db().profiles.get(id);
+    if (!target) return;
+    target.feedbackNotes = [...(target.feedbackNotes ?? []), note];
+    target.updatedAt = new Date().toISOString();
+    await db().profiles.put(target);
+  });
 }
 
 /* ===================== 版本差异体验（架构方案 §七） ===================== */
@@ -213,12 +225,23 @@ export async function appendCoupleFeedback(
   id: string,
   note: NonNullable<SavedCoupleProfile['feedbackNotes']>[number],
 ): Promise<void> {
-  const all = await listCoupleProfiles();
-  const target = all.find(p => p.id === id);
-  if (!target) return;
-  target.feedbackNotes = [...(target.feedbackNotes ?? []), note];
-  target.updatedAt = new Date().toISOString();
-  await saveCoupleProfile(target);
+  if (!isStorageAvailable()) {
+    const key = `armiloom.couple.${id}`;
+    const raw = localStorage.getItem(key);
+    if (!raw) return;
+    const target = JSON.parse(raw) as SavedCoupleProfile;
+    target.feedbackNotes = [...(target.feedbackNotes ?? []), note];
+    target.updatedAt = new Date().toISOString();
+    localStorage.setItem(key, JSON.stringify(target));
+    return;
+  }
+  await db().transaction('rw', db().coupleProfiles, async () => {
+    const target = await db().coupleProfiles.get(id);
+    if (!target) return;
+    target.feedbackNotes = [...(target.feedbackNotes ?? []), note];
+    target.updatedAt = new Date().toISOString();
+    await db().coupleProfiles.put(target);
+  });
 }
 
 const COUPLE_VERSION_LABELS: Record<keyof SavedCoupleProfile['versions'], string> = {

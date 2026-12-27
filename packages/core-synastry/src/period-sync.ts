@@ -4,8 +4,11 @@ import type {
   PeriodSyncResult, ResolvedSynastryPerson, SyncWindowKind, SyncYear,
 } from './types';
 
-const TEN_GOD_BONUS: Record<string, number> = {
-  正印: 5, 偏印: 5, 食神: 5, 伤官: 4, 正财: 5, 偏财: 5, 正官: 2, 七杀: 2, 比肩: -2, 劫财: -3,
+/** 十神加减分随日主强弱切换：身旺喜克泄耗、身弱喜生扶，不再一律把比劫记为减分 */
+const TEN_GOD_BY_STRENGTH: Record<'STRONG' | 'BALANCED' | 'WEAK', Record<string, number>> = {
+  STRONG: { 正印: -2, 偏印: -2, 食神: 4, 伤官: 3, 正财: 5, 偏财: 5, 正官: 4, 七杀: 3, 比肩: -4, 劫财: -5 },
+  BALANCED: { 正印: 3, 偏印: 3, 食神: 3, 伤官: 2, 正财: 3, 偏财: 3, 正官: 1, 七杀: 1, 比肩: 1, 劫财: 1 },
+  WEAK: { 正印: 5, 偏印: 5, 食神: -3, 伤官: -4, 正财: -4, 偏财: -4, 正官: -5, 七杀: -6, 比肩: 4, 劫财: 4 },
 };
 
 function ganzhiOfYear(year: number): { stem: string; branch: string; ganzhi: string } {
@@ -69,10 +72,20 @@ function decadalLabel(person: ResolvedSynastryPerson, year: number): string | un
 function scoreYear(chart: BaziChart, year: number, ctx: YearContext, birthYear: number): { score: number; tags: string[] } {
   const gz = ganzhiOfYear(year);
   const useful = chart.usefulElements as string[];
+  const unfavorable = (chart.unfavorableElements ?? []) as string[];
+  const strength = chart.dayMasterStrength ?? 'BALANCED';
+  const table = TEN_GOD_BY_STRENGTH[strength] ?? TEN_GOD_BY_STRENGTH.BALANCED;
+  const stemEl = STEM_EL[gz.stem];
+  const branchEl = BR_EL[gz.branch];
+  const flowTenGod = tenGodOf(chart.dayMaster.stem, gz.stem);
   const tags: string[] = [];
   let score = 52;
-  if (useful.includes(STEM_EL[gz.stem]) || useful.includes(BR_EL[gz.branch])) { score += 10; tags.push('喜用'); }
-  score += TEN_GOD_BONUS[ctx.tenGod] ?? 0;
+  if (useful.includes(stemEl) || useful.includes(branchEl)) { score += 10; tags.push('喜用'); }
+  if (unfavorable.includes(stemEl) || unfavorable.includes(branchEl)) { score -= 6; tags.push('忌神'); }
+  // 流年天干十神为主、大运十神半权重辅助，按日主强弱分别加减
+  score += table[flowTenGod] ?? 0;
+  score += Math.round((table[ctx.tenGod] ?? 0) * 0.5);
+  if (flowTenGod !== '—') tags.push(`流年${flowTenGod}`);
   const dayBranch = chart.pillars[2].branch;
   const relDay = branchRelations(dayBranch, gz.branch);
   if (relDay.includes('六冲')) { score -= 8; tags.push('冲日支'); }

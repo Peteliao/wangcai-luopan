@@ -16,3 +16,6 @@ dist/
 第1批地基审查材料.zip
 第1批地基审查材料/
 第2批规则报告合盘审查材料.zip
+
+# 字库构建期原始 Unihan / 字表数据（由 scripts/build-hanzi-dict.mjs 按需下载，产物已入库）
+vendor/hanzi/

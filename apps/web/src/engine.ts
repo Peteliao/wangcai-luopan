@@ -18,9 +18,10 @@ import { generateReport, checkUserQueryCrisis, verifyPackChecksum, type Normaliz
 import { ContentPackSchema } from '../../../packages/core-report/src/schema';
 import {
   calculateWuGe, analyzePhonetics, parsePinyinSyllable, generateNames, compareNames, generateBrandNames,
+  NAME_WEIGHT_PRESETS,
   STROKE_DICT, PINYIN_DICT, HOMOPHONE_WORDS,
   type WuGeResult, type PhoneticAnalysisResult, type PinyinSyllable, type Element, type NameCandidate,
-  type BrandNameCandidate, type BrandNameMode,
+  type NameWeightPreset, type BrandNameCandidate, type BrandNameMode,
 } from '../../../packages/core-naming/src';
 import { parseRulePack, applyRulePack, collectAllFacts, type RulePack, type FiredRule } from '../../../packages/core-rules/src';
 import rawPackText from '../../../packages/core-report/data/sample-content-pack.json?raw';
@@ -154,6 +155,10 @@ export interface BirthForm {
   namingElementMode?: 'RADICAL' | 'MEANING' | 'SOUND' | 'STRICT_ALL';
   /** 是否硬过滤忌神字 */
   namingAvoidUnfavorable?: boolean;
+  /** 名字字数：单字 + 双字 / 仅双字 / 仅单字 */
+  namingNameLength?: 'SINGLE' | 'DOUBLE' | 'BOTH';
+  /** 六维权重预设（UI 一键切换） */
+  namingWeightPreset?: NameWeightPreset;
   /** 公司名/笔名前缀 */
   brandPrefix: string;
 }
@@ -415,6 +420,9 @@ export function computeAll(
           elementMode: form.namingElementMode,
           fixedChars: generationChar ? [generationChar] : undefined,
           bannedChars: avoidChars.length ? avoidChars : undefined,
+          nameLength: form.namingNameLength,
+          weights: form.namingWeightPreset ? NAME_WEIGHT_PRESETS[form.namingWeightPreset].weights : undefined,
+          confirmedTraditional: namingOverrides?.confirmedTraditional,
           count: 12,
         });
         const currentName = form.givenName.trim();
@@ -422,6 +430,7 @@ export function computeAll(
           const ranked = compareNames(surname, [currentName, ...naming.candidates.map(c => c.name)], {
             usefulElements: usefulForNaming,
             candidatePool: naming.candidates,
+            confirmedTraditional: namingOverrides?.confirmedTraditional,
           });
           naming.comparison = ranked.map(r => ({
             name: r.name,
@@ -466,7 +475,7 @@ export function computeAll(
   }
 
   // 声明式规则引擎：facts → 格局判定 → 归一化信号（互斥压制已内置）
-  const facts = collectAllFacts(bazi, currentYear, zwds, signals);
+  const facts = collectAllFacts(bazi, currentYear, zwds, signals, zwdsFly);
   const ruleResult = applyRulePack(facts, rulePack);
   signals.push(...ruleResult.signals);
 

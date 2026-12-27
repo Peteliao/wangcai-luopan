@@ -4,7 +4,10 @@ import {
   type BirthForm, type ComputeResult,
 } from './engine';
 import type { AdviceCard, EvidenceRef, LifeDomain, ReportStyle } from '../../../packages/core-report/src/schema';
-import { createNameWorkerClient, type NameCandidate, type NameDimension } from '../../../packages/core-naming/src';
+import {
+  createNameWorkerClient, NAME_WEIGHT_PRESETS, loadHanziDictV2, getActiveDictVersion,
+  type NameCandidate, type NameDimension, type NameWeightPreset,
+} from '../../../packages/core-naming/src';
 import {
   saveProfile, listProfiles, deleteProfile, appendFeedback, diffProfileVersions, diffReportSnapshots,
   type SavedProfile,
@@ -749,6 +752,7 @@ function ReportView({ result, onPick, locale }: { result: ComputeResult; onPick:
 function NamingView({
   result, surname, gender, usefulElements, unfavorableElements, avoidChars, generationChar,
   confirmedTraditional, onConfirmTraditional, elementMode, avoidUnfavorable,
+  nameLength, weightPreset, onNameLengthChange, onWeightPresetChange, dictReady,
 }: {
   result: ComputeResult;
   surname: string;
@@ -761,15 +765,24 @@ function NamingView({
   generationChar: string;
   confirmedTraditional: Record<string, string>;
   onConfirmTraditional: (char: string, trad: string) => void;
+  nameLength: 'SINGLE' | 'DOUBLE' | 'BOTH';
+  weightPreset?: NameWeightPreset;
+  onNameLengthChange: (v: 'SINGLE' | 'DOUBLE' | 'BOTH') => void;
+  onWeightPresetChange: (v: NameWeightPreset | undefined) => void;
+  dictReady: boolean;
 }) {
   const naming = result.naming;
   const [radarIdx, setRadarIdx] = useState(0);
   const [workerCandidates, setWorkerCandidates] = useState<NameCandidate[] | null>(null);
   const [workerStatus, setWorkerStatus] = useState('');
+  const [groupFilter, setGroupFilter] = useState<'ALL' | 'SINGLE' | 'DOUBLE'>('ALL');
+  const tradKey = JSON.stringify(confirmedTraditional);
+  const activePreset = weightPreset ? NAME_WEIGHT_PRESETS[weightPreset] : undefined;
 
-  // Web Worker 漏斗：防抖 250ms + 任务取消契约，超时/失败自动回退主线程同步结果
+  // Web Worker 漏斗：防抖 250ms + 任务取消契约；字形确认 / 字数 / 权重变更时取消旧请求并清空过期候选
   useEffect(() => {
     if (!surname.trim()) { setWorkerCandidates(null); return; }
+    setWorkerCandidates(null);
     let cancelled = false;
     let client: ReturnType<typeof createNameWorkerClient> | null = null;
     let worker: Worker | null = null;
@@ -791,6 +804,9 @@ function NamingView({
         elementMode,
         fixedChars: generationChar ? [generationChar] : undefined,
         bannedChars: [...avoidChars.trim()],
+        nameLength,
+        weights: activePreset?.weights,
+        confirmedTraditional: JSON.parse(tradKey) as Record<string, string>,
         count: 12,
       });
       setWorkerStatus('Worker 计算中…');
@@ -810,23 +826,30 @@ function NamingView({
       try { client?.cancel(); } catch { /* ignore */ }
       worker?.terminate();
     };
-  }, [surname, gender, usefulElements.join(','), unfavorableElements.join(','), avoidChars, generationChar, elementMode, avoidUnfavorable]);
+  }, [surname, gender, usefulElements.join(','), unfavorableElements.join(','), avoidChars, generationChar,
+    elementMode, avoidUnfavorable, nameLength, weightPreset, tradKey, dictReady, activePreset]);
 
   if (!naming) return <p className="hint">请在左侧填写姓名。</p>;
   const w = naming.wuge;
-  const candidates = workerCandidates && workerCandidates.length > 0 ? workerCandidates : naming.candidates;
-  const selectedCandidate = candidates?.[radarIdx] ?? candidates?.[0];
+  const rawCandidates = workerCandidates && workerCandidates.length > 0 ? workerCandidates : naming.candidates;
+  const candidates = (rawCandidates ?? []).filter(c =>
+    groupFilter === 'ALL' || (groupFilter === 'SINGLE' ? c.chars.length === 1 : c.chars.length === 2),
+  );
+  const selectedCandidate = candidates[radarIdx] ?? candidates[0] ?? rawCandidates?.[0];
   return (
     <div className="stack">
       {naming.missingStrokes.length > 0 && (
-        <div className="warn-box"><strong>字库演示版未收录</strong><p>{naming.missingStrokes.join('、')}（仅内置常用字演示，生产包由懒加载 dictVersion 提供）</p></div>
+        <div className="warn-box">
+          <strong>{dictReady ? '未收录该罕见字' : '字库演示版未收录'}</strong>
+          <p>{naming.missingStrokes.join('、')}{dictReady ? '（字库暂未收录该罕见字，笔画与音律待核）' : '（完整字库加载中，可稍候重试）'}</p>
+        </div>
       )}
       {w && (
         <>
           <section className="panel">
             <div className="panel-title">
               <h3>康熙五格</h3>
-              <span className="hint">{w.surnameChars.join('')} {w.givenChars.join('')} · 三才 {w.sanCai.code} · 综合 {w.totalScore} 分 · 演示字库，部分康熙笔画待校准</span>
+              <span className="hint">{w.surnameChars.join('')} {w.givenChars.join('')} · 三才 {w.sanCai.code} · 综合 {w.totalScore} 分 · {getActiveDictVersion()}</span>
             </div>
             <div className="wuge-grid">
               {[w.grids.tian, w.grids.ren, w.grids.di, w.grids.wai, w.grids.zong].map(g => (
@@ -903,14 +926,36 @@ function NamingView({
         </section>
       )}
       {naming.missingPinyin.length > 0 && (
-        <p className="hint">拼音库演示版未收录：{naming.missingPinyin.join('、')}，已跳过音律分析。</p>
+        <p className="hint">{dictReady ? '未收录该罕见字读音' : '拼音库演示版未收录'}：{naming.missingPinyin.join('、')}，已跳过音律分析。</p>
       )}
 
-      {candidates && candidates.length > 0 && (
+      {rawCandidates && rawCandidates.length > 0 && (
         <section className="panel">
           <div className="panel-title">
             <h3>智能起名候选</h3>
-            <span className="hint">六维加权 + MMR 多样性重排 · 喜用：{result.bazi?.usefulElements.join('、')} · 点击卡片查看雷达图{workerStatus ? ` · ${workerStatus}` : ''}</span>
+            <span className="hint">六维加权 + MMR 多样性重排 · {activePreset ? activePreset.label : '自定义权重'} · 喜用：{result.bazi?.usefulElements.join('、')} · 点击卡片查看雷达图{workerStatus ? ` · ${workerStatus}` : ''}</span>
+          </div>
+          <div className="row-2" style={{ marginBottom: 10 }}>
+            <Field label="名字字数">
+              <select value={nameLength} onChange={e => onNameLengthChange(e.target.value as 'SINGLE' | 'DOUBLE' | 'BOTH')}>
+                <option value="BOTH">精选单字 + 双字（配额推荐）</option>
+                <option value="DOUBLE">仅双字名</option>
+                <option value="SINGLE">仅单字名</option>
+              </select>
+            </Field>
+            <Field label="评分权重预设">
+              <select value={weightPreset ?? ''} onChange={e => onWeightPresetChange((e.target.value || undefined) as NameWeightPreset | undefined)}>
+                {Object.entries(NAME_WEIGHT_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+                <option value="">自定义（沿用默认权重）</option>
+              </select>
+            </Field>
+          </div>
+          <div className="variant-confirm-row" style={{ marginBottom: 10 }}>
+            {(['ALL', 'SINGLE', 'DOUBLE'] as const).map(k => (
+              <button key={k} className={`ghost-btn small ${groupFilter === k ? 'active' : ''}`} onClick={() => { setGroupFilter(k); setRadarIdx(0); }}>
+                {k === 'ALL' ? `全部 (${rawCandidates.length})` : k === 'SINGLE' ? `单字名 (${rawCandidates.filter(c => c.chars.length === 1).length})` : `双字名 (${rawCandidates.filter(c => c.chars.length === 2).length})`}
+              </button>
+            ))}
           </div>
           {selectedCandidate && (
             <div className="radar-wrap">
@@ -921,7 +966,7 @@ function NamingView({
               />
               <div className="radar-meta">
                 <strong>{result.naming?.wuge ? `${form0Name(selectedCandidate)}` : selectedCandidate.name}</strong>
-                <p>综合分 {selectedCandidate.score} · 字库 {selectedCandidate.dictVersion}</p>
+                <p>综合分 {selectedCandidate.score} · 字库 {selectedCandidate.dictVersion}{selectedCandidate.chars.length === 1 ? ' · 单字名：侧重人格/地格/总格与音律' : ''}</p>
                 <ul>{selectedCandidate.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
               </div>
             </div>
@@ -937,7 +982,7 @@ function NamingView({
                 tabIndex={0}
               >
                 <div className="name-top">
-                  <strong>{c.name}</strong>
+                  <strong>{c.name}<small>{c.chars.length === 1 ? ' · 单字名' : ''}</small></strong>
                   <span className="score-pill">{c.score}</span>
                 </div>
                 <div className="dim-bars">
@@ -1046,6 +1091,7 @@ export default function App() {
   const [profileView, setProfileView] = useState<{ profile: SavedProfile; mode: 'OLD' | 'NEW' | null } | null>(null);
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [shareData, setShareData] = useState<unknown>(null);
+  const [dictReady, setDictReady] = useState(false);
 
   const result = useMemo(() => computeAll(form, { confirmedTraditional }), [form, tick, confirmedTraditional]);
 
@@ -1069,6 +1115,17 @@ export default function App() {
     void preloadTzShard(form.ianaTz).then(() => { if (alive) setTick(t => t + 1); });
     return () => { alive = false; };
   }, [form.ianaTz]);
+
+  // 完整常用字库懒加载：进入「取名测名」Tab 时按需 fetch + IndexedDB 缓存（按 dictVersion 失效），离线可用
+  useEffect(() => {
+    if (tab !== 'naming' || dictReady) return;
+    let alive = true;
+    void loadHanziDictV2().then(ok => {
+      if (alive && ok) { setDictReady(true); setTick(t => t + 1); }
+      // 加载失败时保留 RAW + DICT_DATA 最小兜底，不打断 UI
+    });
+    return () => { alive = false; };
+  }, [tab, dictReady]);
 
   const update = <K extends keyof BirthForm>(key: K, value: BirthForm[K]) => {
     setForm(prev => {
@@ -1393,6 +1450,19 @@ export default function App() {
                 <option value="STRICT_ALL">三者皆合（严格）</option>
               </select>
             </Field>
+            <Field label="取名 · 名字字数">
+              <select value={form.namingNameLength ?? 'BOTH'} onChange={e => update('namingNameLength', e.target.value as BirthForm['namingNameLength'])}>
+                <option value="BOTH">单字 + 双字（公平配额）</option>
+                <option value="DOUBLE">仅双字名</option>
+                <option value="SINGLE">仅单字名</option>
+              </select>
+            </Field>
+            <Field label="取名 · 评分权重预设">
+              <select value={form.namingWeightPreset ?? ''} onChange={e => update('namingWeightPreset', (e.target.value || undefined) as BirthForm['namingWeightPreset'])}>
+                {Object.entries(NAME_WEIGHT_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label} · {v.note}</option>)}
+                <option value="">自定义（默认权重）</option>
+              </select>
+            </Field>
             <label className="check-line"><input type="checkbox" checked={!!form.namingAvoidUnfavorable} onChange={e => update('namingAvoidUnfavorable', e.target.checked)} />硬过滤八字忌神用字</label>
             {form.namingMode !== 'PERSONAL' && (
               <Field label="公司名 / 笔名前缀"><input value={form.brandPrefix} maxLength={4} onChange={e => update('brandPrefix', e.target.value)} /></Field>
@@ -1517,6 +1587,11 @@ export default function App() {
                   generationChar={form.generationChar}
                   confirmedTraditional={confirmedTraditional}
                   onConfirmTraditional={(ch, trad) => setConfirmedTraditional(prev => ({ ...prev, [ch]: trad }))}
+                  nameLength={form.namingNameLength ?? 'BOTH'}
+                  weightPreset={form.namingWeightPreset}
+                  onNameLengthChange={v => update('namingNameLength', v)}
+                  onWeightPresetChange={v => update('namingWeightPreset', v)}
+                  dictReady={dictReady}
                 />
               )}
 

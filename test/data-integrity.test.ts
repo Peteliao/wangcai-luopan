@@ -146,12 +146,15 @@ describe('取名算法与断链修复', () => {
     }
   });
 
-  it('scoreMeaning 无 preferredImagery 时取中性基线，不与 scoreCommon 重复计入 avgCommon', () => {
+  it('scoreMeaning 无 preferredImagery 时按正向字义/诗词给合理基准（不再锁死 50 分）', () => {
     const a = generateNames({ surname: '李', gender: 'NEUTRAL', usefulElements: [], preferredImagery: [], count: 3 });
     const b = generateNames({ surname: '李', gender: 'NEUTRAL', usefulElements: [], preferredImagery: ['清正'], count: 3 });
     expect(a.length).toBeGreaterThan(0);
     expect(b.length).toBeGreaterThan(0);
-    // 无偏好意象时 meaning 维度恒为 50（不再等于 avgCommon）
-    for (const c of a) expect(c.dimensions.meaning).toBe(50);
+    // 无偏好意象时 meaning 维度基于字义覆盖与诗词出处，落在 72–90 合理区间
+    for (const c of a) {
+      expect(c.dimensions.meaning).toBeGreaterThanOrEqual(72);
+      expect(c.dimensions.meaning).toBeLessThanOrEqual(90);
+    }
   });
 });

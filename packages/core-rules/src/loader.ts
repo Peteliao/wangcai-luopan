@@ -1,4 +1,5 @@
 import { RulePack, RulePackSchema } from './schema';
+import { assertNoPrototypePollution } from '../../core-report/src/safety';
 import { computePackChecksum, verifyPackChecksum } from '../../core-report/src/checksum';
 
 /**
@@ -24,9 +25,11 @@ export function verifyRulePackChecksum(raw: unknown): void {
   verifyPackChecksum(raw);
 }
 
-/** 解析 + 迁移 + 校验和验证 + Zod 校验 */
+/** 解析 + 原型污染拦截 + 迁移 + 校验和验证 + Zod 校验 */
 export function parseRulePack(rawText: string): RulePack {
   const parsed = JSON.parse(rawText) as unknown;
+  // 必须在 migrateRulePack / verifyRulePackChecksum 之前拦截 __proto__ 等危险键
+  assertNoPrototypePollution(parsed);
   const migrated = migrateRulePack(parsed);
   verifyRulePackChecksum(migrated);
   return RulePackSchema.parse(migrated);

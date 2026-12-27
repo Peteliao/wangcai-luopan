@@ -1,5 +1,12 @@
 import { assertNoPrototypePollution } from '../../core-report/src/safety';
-import type { RuleCondition, RulePack, FiredRule } from './schema';
+import type { Rule, RuleCondition, RulePack, FiredRule } from './schema';
+
+export interface RuleEvalFilters {
+  /** 仅求值命中这些流派的规则（缺省不过滤） */
+  activeSchools?: readonly string[];
+  /** 仅求值这些系统的规则（缺省不过滤） */
+  systems?: readonly Rule['system'][];
+}
 
 export interface RuleEvalLimits {
   maxDepth: number;
@@ -68,6 +75,7 @@ export function evaluateRulePackDetailed(
   facts: Iterable<string>,
   pack: RulePack,
   limits: Partial<RuleEvalLimits> = {},
+  filters: RuleEvalFilters = {},
 ): RuleEvalResult {
   assertNoPrototypePollution(pack);
   const effective: RuleEvalLimits = { ...DEFAULT_LIMITS, ...limits };
@@ -75,6 +83,8 @@ export function evaluateRulePackDetailed(
   const budget = new StepBudget(effective);
   const fired: FiredRule[] = [];
   for (const rule of pack.rules) {
+    if (filters.systems && !filters.systems.includes(rule.system)) continue;
+    if (filters.activeSchools && !rule.schools.some(s => filters.activeSchools!.includes(s))) continue;
     budget.startRule();
     budget.tick();
     if (evalCondition(rule.when, factSet, 0, budget, effective)) {
@@ -82,17 +92,19 @@ export function evaluateRulePackDetailed(
     }
   }
   const suppressed = new Set<string>();
-  for (const a of fired) {
-    for (const b of fired) {
+  // 按 priority 降序传播压制（稳定排序保留同优先级原始顺序）：已被压制的规则不得继续压制其它规则
+  const byPriority = [...fired].sort((a, b) => b.rule.priority - a.rule.priority);
+  for (const a of byPriority) {
+    if (suppressed.has(a.rule.id)) continue;
+    for (const b of byPriority) {
       if (a.rule.id !== b.rule.id && a.rule.priority > b.rule.priority && a.rule.conflictsWith.includes(b.rule.id)) {
         suppressed.add(b.rule.id);
       }
     }
   }
   return {
-    fired: fired
-      .filter(f => !suppressed.has(f.rule.id))
-      .sort((a, b) => b.rule.priority - a.rule.priority),
+    fired: byPriority
+      .filter(f => !suppressed.has(f.rule.id)),
     suppressed: [...suppressed],
   };
 }
@@ -101,6 +113,7 @@ export function evaluateRulePack(
   facts: Iterable<string>,
   pack: RulePack,
   limits: Partial<RuleEvalLimits> = {},
+  filters: RuleEvalFilters = {},
 ): FiredRule[] {
-  return evaluateRulePackDetailed(facts, pack, limits).fired;
+  return evaluateRulePackDetailed(facts, pack, limits, filters).fired;
 }

@@ -83,7 +83,7 @@ export interface UsefulSupport {
 }
 
 export interface DayBranchRelation {
-  relation: '六合' | '三合' | '六冲' | '相刑' | '相害' | '相破' | '暗合' | '无';
+  relation: '六合' | '三合' | '六冲' | '相刑' | '相害' | '相破' | '暗合' | '伏吟' | '无';
   relations: string[];
   score: number;
   note: string;

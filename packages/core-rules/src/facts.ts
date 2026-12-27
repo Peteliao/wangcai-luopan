@@ -1,5 +1,6 @@
 import type { BaziChart } from '../../core-bazi/src';
 import type { ZwdsChart } from '../../core-zwds/src';
+import type { FlyState } from '../../core-zwds/src/fly';
 import type { NormalizedSignal } from '../../core-report/src/schema';
 
 /**
@@ -70,8 +71,8 @@ export function collectBaziFacts(chart: BaziChart, currentYear: number): Set<str
   return f;
 }
 
-/** 紫微侧事实 */
-export function collectZwdsFacts(chart: ZwdsChart): Set<string> {
+/** 紫微侧事实：flyState 可选，传入后才能严格区分「生年忌入命」与「命宫自化忌」 */
+export function collectZwdsFacts(chart: ZwdsChart, flyState?: FlyState): Set<string> {
   const f = new Set<string>();
   const ming = zwdsPalace(chart, ['命宫']);
   const spouse = zwdsPalace(chart, ['夫妻']);
@@ -87,7 +88,17 @@ export function collectZwdsFacts(chart: ZwdsChart): Set<string> {
     if (ming.majorStars.length === 0) f.add('zwds.empty_ming');
     if (has(ming, LEADERSHIP_STARS)) f.add('zwds.ming_leadership');
     if (has(ming, INSIGHT_STARS)) f.add('zwds.ming_insight');
-    if ([...ming.majorStars, ...ming.minorStars].some(s => s.mutagen === '忌')) f.add('zwds.ming_self_hua_ji');
+    // 生年忌入命：命宫星曜带 mutagen==='忌'（本命盘生年四化落点）
+    if ([...ming.majorStars, ...ming.minorStars].some(s => s.mutagen === '忌')) f.add('zwds.natal_ji_in_ming');
+    // 命宫自化忌：仅由飞星状态机的命宫 BACKWARD + SELF_HUA 边触发，
+    // 不可与生年忌入命混为一谈。
+    const mingBranch = ming.earthlyBranch ?? chart.soulBranch;
+    if (flyState?.edges.some(e =>
+      e.huaType === '忌' &&
+      e.direction === 'BACKWARD' &&
+      e.conditionFlags.includes('SELF_HUA') &&
+      (e.from === mingBranch || e.conditionFlags.includes('IS_MING')),
+    )) f.add('zwds.ming_self_hua_ji');
   }
   if (spouse) {
     if (spouse.majorStars.length === 0) f.add('zwds.spouse_empty');
@@ -121,9 +132,10 @@ export function collectAllFacts(
   currentYear: number,
   zwds?: ZwdsChart,
   signals: NormalizedSignal[] = [],
+  flyState?: FlyState,
 ): Set<string> {
   const f = collectBaziFacts(bazi, currentYear);
-  if (zwds) for (const t of collectZwdsFacts(zwds)) f.add(t);
+  if (zwds) for (const t of collectZwdsFacts(zwds, flyState)) f.add(t);
   for (const t of collectSignalFacts(signals)) f.add(t);
   return f;
 }

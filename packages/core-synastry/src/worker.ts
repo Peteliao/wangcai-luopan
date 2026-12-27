@@ -1,4 +1,6 @@
 import { computeSynastry } from './compute';
+import { DEFAULT_SHARED_CONFIG, resolveSynastryPerson } from './resolve-person';
+import { scanCandidateDates } from './naming';
 import type { CoupleInput, SynastryResult, CandidateDate } from './types';
 
 export interface SynastryWorkerComputeRequest {
@@ -34,25 +36,43 @@ export interface SynastryWorkerResponse {
 }
 
 const cancelledIds = new Set<string>();
+let seq = 0;
+/** 无 targetId 的 CANCEL 会将其之前到达的所有任务标记为取消 */
+let cancelBeforeSeq = 0;
 
 export function resetSynastryWorkerState(): void {
   cancelledIds.clear();
+  seq = 0;
+  cancelBeforeSeq = 0;
+}
+
+/** 供队列/测试查询某顺序号的任务是否已被取消 */
+export function isCancelledByState(id: string, order: number): boolean {
+  if (cancelledIds.has(id)) {
+    cancelledIds.delete(id);
+    return true;
+  }
+  return order < cancelBeforeSeq;
 }
 
 /** 纯函数 Worker 处理器（可独立测试，不依赖真实 Worker 环境） */
 export function handleSynastryWorkerRequest(req: SynastryWorkerRequest): SynastryWorkerResponse {
+  const order = ++seq;
   const id = req && typeof req.id === 'string' ? req.id : '';
   try {
     if (!req || (req.type !== 'COMPUTE' && req.type !== 'SCAN_DATES' && req.type !== 'CANCEL')) {
       return { id, type: 'ERROR', error: 'UNSUPPORTED_REQUEST_TYPE' };
     }
+    const isCancelled = (): boolean => isCancelledByState(id, order);
     if (req.type === 'CANCEL') {
-      const target = req.targetId ?? req.id;
-      if (req.targetId) cancelledIds.add(req.targetId);
-      return { id, type: 'CANCELLED', cancelledId: target };
+      if (req.targetId) {
+        cancelledIds.add(req.targetId);
+        return { id, type: 'CANCELLED', cancelledId: req.targetId };
+      }
+      cancelBeforeSeq = order;
+      return { id, type: 'CANCELLED', cancelledId: 'ALL' };
     }
-    if (cancelledIds.has(id)) {
-      cancelledIds.delete(id);
+    if (isCancelled()) {
       return { id, type: 'CANCELLED', cancelledId: id };
     }
     if (req.type === 'COMPUTE') {
@@ -60,28 +80,24 @@ export function handleSynastryWorkerRequest(req: SynastryWorkerRequest): Synastr
         fromYear: req.payload.fromYear,
         yearsAhead: req.payload.yearsAhead,
       });
-      if (cancelledIds.has(id)) {
-        cancelledIds.delete(id);
+      if (isCancelled()) {
         return { id, type: 'CANCELLED', cancelledId: id };
       }
       return { id, type: 'RESULT', result };
     }
-    // SCAN_DATES
+    // SCAN_DATES：直接解析双方盘面，跳过紫微/飞星/周期/画像冗余计算
     const { input, fromDate, toDate, limit } = req.payload;
-    const base = computeSynastry(input, { yearsAhead: 10 });
-    // 复用已解析双方盘面进行扫描（scanCandidateDates 需要 resolved 人物）
-    const dates = scanFromResult(base, fromDate, toDate, limit);
-    if (cancelledIds.has(id)) {
-      cancelledIds.delete(id);
+    const shared = { ...DEFAULT_SHARED_CONFIG, ...input.sharedConfig };
+    const resolvedA = resolveSynastryPerson('A', input.personA, shared);
+    const resolvedB = resolveSynastryPerson('B', input.personB, shared);
+    if (resolvedA.error) throw new Error(`PERSON_A_ERROR: ${resolvedA.error}`);
+    if (resolvedB.error) throw new Error(`PERSON_B_ERROR: ${resolvedB.error}`);
+    const dates = scanCandidateDates(resolvedA, resolvedB, fromDate, toDate, limit ?? 12);
+    if (isCancelled()) {
       return { id, type: 'CANCELLED', cancelledId: id };
     }
     return { id, type: 'SCAN_RESULT', dates };
   } catch (err) {
     return { id, type: 'ERROR', error: err instanceof Error ? err.message : 'UNKNOWN_ERROR' };
   }
-}
-
-import { scanCandidateDates } from './naming';
-function scanFromResult(result: SynastryResult, fromDate: string, toDate: string, limit?: number): CandidateDate[] {
-  return scanCandidateDates(result.resolvedA, result.resolvedB, fromDate, toDate, limit ?? 12);
 }

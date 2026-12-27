@@ -1,6 +1,6 @@
 /* 旺财小罗盘 Service Worker：仅预缓存应用壳，核心计算全部在本地完成 */
-const SHELL_CACHE = 'wangcai-shell-v3';
-const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './logo.jpg'];
+const SHELL_CACHE = 'wangcai-shell-v4';
+const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './logo.jpg', './data/hanzi-dict-v2.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

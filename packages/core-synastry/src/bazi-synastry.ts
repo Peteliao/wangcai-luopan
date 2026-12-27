@@ -1,6 +1,6 @@
 import {
   STEMS, BRANCHES, COMBINE_PAIRS, analyzeTransforms,
-  type BaziChart, type FiveElement,
+  type BaziChart, type BaziPillar, type FiveElement,
 } from '../../core-bazi/src/index';
 import type { RelationshipMode } from './types';
 import type {
@@ -60,8 +60,8 @@ const BRANCH_NOTE: Record<string, string> = {
 };
 
 function primaryBranchRelation(rels: string[]): DayBranchRelation['relation'] {
-  // 同支（伏吟）单独处理：不归入相刑等跨支关系
-  if (rels.includes('伏吟')) return '无';
+  // 同支（伏吟 / 自刑）单独保留，不再抹平为「无」
+  if (rels.includes('伏吟')) return '伏吟';
   const priority: DayBranchRelation['relation'][] = ['六合', '三合', '六冲', '相刑', '相害', '相破', '暗合'];
   for (const p of priority) if (rels.includes(p)) return p;
   return '无';
@@ -69,15 +69,9 @@ function primaryBranchRelation(rels: string[]): DayBranchRelation['relation'] {
 
 function combineOneWay(base: BaziChart, otherStem: string): 'SUCCESS' | 'BOUND' | 'FAILED' {
   try {
-    const synthetic: BaziChart = {
-      ...base,
-      pillars: [
-        base.pillars[0],
-        base.pillars[1],
-        base.pillars[2],
-        { ...base.pillars[3], stem: otherStem, tenGod: base.pillars[2].tenGod },
-      ],
-    };
+    // 追加外来干而非替换时柱干，避免误删原局时干影响争合/妒合判定
+    const extraPillar: BaziPillar = { ...base.pillars[3], stem: otherStem, hiddenStems: [] };
+    const synthetic: BaziChart = { ...base, pillars: [...base.pillars, extraPillar] };
     const transforms = analyzeTransforms(synthetic);
     const hit = transforms.find(t => (t.pair[0] === base.dayMaster.stem && t.pair[1] === otherStem) || (t.pair[0] === otherStem && t.pair[1] === base.dayMaster.stem));
     return hit?.status ?? 'FAILED';
@@ -307,7 +301,9 @@ export function buildBaziSynastry(
     score: dayRels.reduce((s, r) => s + (BRANCH_WEIGHT[r] ?? 0), 0),
     note: primary === '无'
       ? '日支无显著合冲刑害：夫妻宫互动平稳，关系质量更多取决于沟通与共同经营。'
-      : BRANCH_NOTE[primary] ?? '日支存在互动关系。',
+      : primary === '伏吟' && dayRels.includes('相刑')
+        ? '日支伏吟兼自刑：相似带来理解，也容易在相同盲点上反复拉扯与内耗，宜引入冷静期与外部视角。'
+        : BRANCH_NOTE[primary] ?? '日支存在互动关系。',
   };
 
   const dominant = (chart: BaziChart): FiveElement[] =>

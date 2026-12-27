@@ -3,7 +3,7 @@
   "packId": "core-default-hans",
   "version": "0.4.0",
   "locale": "zh-Hans",
-  "checksumSha256": "f83efd2668bbac2ce01cbd81ed6ad922b70e997b350cdccbcb179591c0b7f806",
+  "checksumSha256": "46e1965679470e0c67ba55e65ef284c5c97341280fb23fe530b5dafed8685d30",
   "forbiddenPatterns": [
     "克夫|克妻|克父|克母|克子|绝后|短命|必死|大凶必亡",
     "注定离婚|命中注定离婚|一定破产|犯太岁必遭灾|血光之灾|注定孤独",
@@ -757,8 +757,8 @@
       "defaultPosture": "CAUTION",
       "styleVariants": {
         "MODERN_PLAIN": {
-          "headline": "命宫见自化忌，自我消耗常先于外部问题出现",
-          "observation": "命宫自化忌（流派口径）常表现为内在标准不断自我否定，即使外部评价尚可；这类内耗在独处减少、长期承担双重角色时更明显。"
+          "headline": "命宫自化忌，自我消耗常先于外部问题出现",
+          "observation": "命宫自化忌（命宫宫干四化回流，流派口径）常表现为内在标准不断自我否定，即使外部评价尚可；与「生年忌入命」不同，这类内耗在独处减少、长期承担双重角色时更明显。"
         }
       },
       "actionsDo": [

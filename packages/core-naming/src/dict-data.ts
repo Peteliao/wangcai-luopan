@@ -169,8 +169,9 @@ export function soundElementOf(pinyin: string): Element {
 }
 
 /**
- * 偏旁五行近似规则（康熙部首五行口径）。
- * 仅用于字库中没有显式标注的兜底推导。
+ * 偏旁五行兜底规则（仅用于 v2 权威字库未加载前的演示字库）。
+ * 注意：整字正则无法区分「氵在左 / 水在下」「月肉旁 / 普通月」「左阝/右阝」，
+ * 权威路径必须使用 Unihan 真实 radIdx → RADICAL_ELEMENTS 查表（见 dict-v2.ts）。
  */
 const RADICAL_ELEMENT_RULES: ReadonlyArray<[RegExp, Element]> = [
   [/氵|冫|雨/, 'WATER'],
@@ -182,8 +183,16 @@ const RADICAL_ELEMENT_RULES: ReadonlyArray<[RegExp, Element]> = [
   [/女|口|力|手|足/, 'EARTH'],
 ];
 
-/** 由字形猜偏旁五行（兜底用） */
+/** v2 字库加载后注入的 Unihan radIdx → 五行查表函数 */
+let radicalElementLookup: ((char: string) => Element | undefined) | null = null;
+/** 供懒加载字库注入真实部首五行映射（彻底修复整字正则误判） */
+export function setRadicalElementLookup(fn: ((char: string) => Element | undefined) | null): void {
+  radicalElementLookup = fn;
+}
+
 export function radicalElementOf(char: string): Element {
+  const fromUnihan = radicalElementLookup?.(char);
+  if (fromUnihan) return fromUnihan;
   for (const [pattern, element] of RADICAL_ELEMENT_RULES) {
     if (pattern.test(char)) return element;
   }
