@@ -47,11 +47,13 @@ describe('core-bazi 向后兼容', () => {
       const ec = SolarTime.fromYmdHms(s.year, s.month, s.day, s.hour, s.minute, s.second)
         .getLunarHour()
         .getEightChar();
+      // 新 SPLIT_23_00：23 点日柱留当日，时干默认取次日日干（LATE_STEM）
       const expected = [
         ec.getYear().getName(),
         ec.getMonth().getName(),
-        ec.getDay().getName(),
-        ec.getHour().getName(),
+        s.hour === 23 ? SolarTime.fromYmdHms(s.year, s.month, s.day, 0, 0, 0).getLunarHour().getEightChar().getDay().getName() : ec.getDay().getName(),
+        s.hour === 23 ? SolarTime.fromYmdHms(s.year, s.month, s.day + 1, 0, s.minute, s.second)
+          .getLunarHour().getEightChar().getHour().getName() : ec.getHour().getName(),
       ];
       expect(gz(computeBazi(s, 'MALE'))).toEqual(expected);
     }
@@ -59,8 +61,8 @@ describe('core-bazi 向后兼容', () => {
 
   it('固定时刻的干支为硬编码值', () => {
     expect(gz(computeBazi(civil(1990, 6, 15, 12, 30), 'MALE'))).toEqual(['庚午', '壬午', '辛亥', '甲午']);
-    // 晚子时：默认沿用 tyme4ts（23:00 换日柱、时干取次日日干）
-    expect(gz(computeBazi(civil(1990, 6, 15, 23, 30), 'MALE'))).toEqual(['庚午', '壬午', '壬子', '庚子']);
+    // 晚子时：SPLIT_23_00 日柱留当日、时干取次日日干（LATE_STEM）
+    expect(gz(computeBazi(civil(1990, 6, 15, 23, 30), 'MALE'))).toEqual(['庚午', '壬午', '辛亥', '庚子']);
   });
 
   it('buildBaziSignals 保持既有标签集合', () => {
@@ -103,15 +105,16 @@ describe('core-bazi 子时三态与晚子时干两态', () => {
     const whole23 = gz(computeBazi(late, 'MALE', { ziHourRule: 'WHOLE_AT_23' }));
     const whole00 = gz(computeBazi(late, 'MALE', { ziHourRule: 'WHOLE_AT_00' }));
 
-    expect(split).toEqual(['庚午', '壬午', '壬子', '庚子']);
-    expect(whole23).toEqual(['庚午', '壬午', '壬子', '戊子']);
+    expect(split).toEqual(['庚午', '壬午', '辛亥', '庚子']);
+    expect(whole23).toEqual(['庚午', '壬午', '壬子', '庚子']);
     expect(whole00).toEqual(['庚午', '壬午', '辛亥', '戊子']);
 
-    // 日柱：WHOLE_AT_00 留在当日，另两态换次日柱
-    expect(split[2]).not.toBe(whole00[2]);
+    // 日柱：SPLIT_23_00 / WHOLE_AT_00 留当日，仅 WHOLE_AT_23 换次日柱
+    expect(split[2]).toBe(whole00[2]);
     expect(whole23[2]).not.toBe(whole00[2]);
-    // 时柱：SPLIT_23_00 与 WHOLE_AT_23 分野
-    expect(split[3]).not.toBe(whole23[3]);
+    // 时柱：SPLIT_23_00(LATE_STEM) 与 WHOLE_AT_23 同为次日日干，WHOLE_AT_00 取当日日干
+    expect(split[3]).toBe(whole23[3]);
+    expect(split[3]).not.toBe(whole00[3]);
     expect(new Set([split.join(''), whole23.join(''), whole00.join('')]).size).toBe(3);
   });
 
@@ -119,7 +122,7 @@ describe('core-bazi 子时三态与晚子时干两态', () => {
     const split = resolveZiHour(late);
     expect(split.rule).toBe('SPLIT_23_00');
     expect(split.lateZiApplied).toBe(true);
-    expect(split.effectiveCivil.day).toBe(16);
+    expect(split.effectiveCivil.day).toBe(15);
     expect(split.effectiveCivil.hour).toBe(0);
 
     const whole00 = resolveZiHour(late, { ziHourRule: 'WHOLE_AT_00' });

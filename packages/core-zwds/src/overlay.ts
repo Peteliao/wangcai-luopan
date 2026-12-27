@@ -1,5 +1,4 @@
-import { astro } from 'iztro';
-import { ensureIztroYearDivide } from './iztro-config';
+import { withIztroOptions } from './iztro-config';
 import type { ZwdsChart, ZwdsPalace } from './chart';
 import { EARTHLY_BRANCHES, HUA_TYPES, branchIndex, isHuaType, mutagenTargets } from './chart';
 import type { HuaType, OverlayLayerId } from './chart';
@@ -96,18 +95,35 @@ function timeIndexOfChart(chart: ZwdsChart): number | undefined {
 function fetchScope(
   chart: ZwdsChart,
   layer: OverlayLayerId,
-  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE' },
+  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE'; date?: { year: number; month: number; day: number }; ziHourRule?: import('../../core-bazi/src/types').ZiHourRule },
 ): ScopeSnapshot | null {
   const gender = options?.gender ?? chart.gender;
   if (!gender) return null;
   const timeIndex = timeIndexOfChart(chart);
   if (timeIndex === undefined) return null;
   try {
-    // 与本命盘保持同一年界口径（立春）
-    ensureIztroYearDivide();
-    const astrolabe = astro.bySolar(chart.solarDate, timeIndex, gender === 'MALE' ? '男' : '女', true, 'zh-CN');
+    // 单盘配置（不再污染全局单例），并传入完整出生日期而非写死 -6-1
+    const dateStr = options?.date
+      ? `${options.date.year}-${String(options.date.month).padStart(2, '0')}-${String(options.date.day).padStart(2, '0')}`
+      : chart.solarDate;
+    const astrolabe = withIztroOptions({
+      type: 'solar',
+      dateStr,
+      timeIndex,
+      gender: gender === 'MALE' ? '男' : '女',
+      fixLeap: true,
+      language: 'zh-CN',
+      ziHourRule: options?.ziHourRule,
+    });
     const year = options?.currentYear;
-    const hs = astrolabe.horoscope(year !== undefined ? `${year}-6-1` : undefined);
+    const dateObj = options?.date ?? (() => {
+      const [y, m, d] = chart.solarDate.split('-').map(Number);
+      return { year: y, month: m, day: d };
+    })();
+    const horoscopeDate = year !== undefined
+      ? `${year}-${String(dateObj.month).padStart(2, '0')}-${String(dateObj.day).padStart(2, '0')}`
+      : undefined;
+    const hs = astrolabe.horoscope(horoscopeDate);
     const scope = layer === 'DECADAL' ? hs.decadal : hs.yearly;
     // index < 0 表示运限未定位（如童限），此时降级
     if (!scope || scope.index < 0) return null;
@@ -195,7 +211,7 @@ function resolveMingBranch(chart: ZwdsChart, nameByBranch: Record<string, string
 export function buildOverlayLayer(
   chart: ZwdsChart,
   layer: OverlayLayerId,
-  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE' },
+  options?: { currentYear?: number; gender?: 'MALE' | 'FEMALE'; date?: { year: number; month: number; day: number }; ziHourRule?: import('../../core-bazi/src/types').ZiHourRule },
 ): OverlayLayer {
   const branchOrder = [...EARTHLY_BRANCHES];
   const natalNameByBranch: Record<string, string> = {};
@@ -227,7 +243,11 @@ export function buildOverlayLayer(
     };
   }
 
-  const scope = fetchScope(chart, layer, options);
+  const birthDate = options?.date ?? (() => {
+    const [y, m, d] = chart.solarDate.split('-').map(Number);
+    return { year: y, month: m, day: d };
+  })();
+  const scope = fetchScope(chart, layer, { ...options, date: birthDate });
   if (!scope) {
     // 降级层：宫名与宫干沿用本命，四化/运曜/飞化均为空数组
     const stemSource: Record<string, 'NATAL' | 'LAYER_REDERIVED'> = {};
@@ -259,8 +279,11 @@ export function buildOverlayLayer(
   const stemByBranch: Record<string, string> = { ...natalStemByBranch };
   const stemSource: Record<string, 'NATAL' | 'LAYER_REDERIVED'> = {};
   for (const b of branchOrder) stemSource[b] = 'NATAL';
-  stemByBranch[scopeBranch] = scope.heavenlyStem;
-  stemSource[scopeBranch] = 'LAYER_REDERIVED';
+  // ANNUAL 层不得把流年天干硬覆盖到单一宫的 palaceStemByBranch（仅大限层重遁）
+  if (layer !== 'ANNUAL') {
+    stemByBranch[scopeBranch] = scope.heavenlyStem;
+    stemSource[scopeBranch] = 'LAYER_REDERIVED';
+  }
 
   const siHuaStem = scope.heavenlyStem;
   const mutagenStars: OverlayMutagenStar[] = [];

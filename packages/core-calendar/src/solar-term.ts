@@ -51,7 +51,7 @@ export function getSolarTermBoundary(dt: CivilDateTime): SolarTermBoundary {
   return {
     termName: current.getName(),
     nearestTermName: nearestDirection === 'previous' ? previousTerm.getName() : nextTerm.getName(),
-    isJie: current.isJie(),
+    isJie: (nearestDirection === 'previous' ? previousTerm : nextTerm).isJie(),
     minutesFromPrevious,
     minutesToNext,
     minutesToNearest,

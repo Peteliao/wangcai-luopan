@@ -2,6 +2,7 @@
  * core-bazi 公共类型定义。
  * 说明：新增字段一律可选，保证既有 BaziChart 对象字面量（如 core-rules 的测试夹具）仍可编译。
  */
+import type { CivilDateTime } from '../../core-time/src/types';
 export type FiveElement = '木' | '火' | '土' | '金' | '水';
 
 /** 柱位角色：本命柱 / 大运 / 流年 / 流月 / 流日 / 辅助（胎元·命宫·身宫） */
@@ -28,6 +29,8 @@ export interface BaziOptions {
   lateZiStemRule?: LateZiStemRule;
   /** 默认 '3D_1Y' */
   luckStartMethod?: LuckStartMethod;
+  /** 轨 A（UTC+8 绝对时刻墙上钟）：年柱/月柱/起运唯一输入；缺省回退原输入保兼容 */
+  astroUtc8?: CivilDateTime;
 }
 
 export interface BaziPillar {
@@ -156,4 +159,4 @@ export interface ResolvedBaziChart extends BaziChart {
 
 /** 旺衰量化的口径说明（启发式参考） */
 export const DAY_MASTER_STRENGTH_NOTE =
-  '日主旺衰为启发式参考（启发式参考）：按五行得分与十神分布加权估算，非定论，与格局判定并列展示。';
+  '日主旺衰为启发式参考：按五行得分与十神分布加权估算，非定论，与格局判定并列展示。';

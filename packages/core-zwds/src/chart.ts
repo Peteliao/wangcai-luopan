@@ -1,6 +1,6 @@
-import { astro, util } from 'iztro';
+import { util } from 'iztro';
 import type { CivilDateTime } from '../../core-time/src/types';
-import { ensureIztroYearDivide } from './iztro-config';
+import { withIztroOptions } from './iztro-config';
 
 export interface ZwdsStar {
   name: string;
@@ -118,6 +118,8 @@ export interface ComputeZwdsOptions {
   civilWallClock?: CivilDateTime;
   /** 真太阳时墙上钟（TST_DATE 实验性口径使用） */
   trueSolarCivil?: CivilDateTime;
+  /** 轨 A（UTC+8 绝对时刻墙上钟）：BEIJING_UTC8 口径的唯一输入 */
+  astroUtc8?: CivilDateTime;
 }
 
 function addDays(dt: CivilDateTime, delta: number): CivilDateTime {
@@ -133,7 +135,8 @@ export function resolveZwdsInput(
   const origin = options.lunarOrigin ?? 'BEIJING_UTC8';
   const ziRule = options.ziHourRule ?? 'SPLIT_23_00';
   let base = solarCivil;
-  if (origin === 'LOCAL_CIVIL' && options.civilWallClock) base = options.civilWallClock;
+  if (origin === 'BEIJING_UTC8' && options.astroUtc8) base = options.astroUtc8;
+  else if (origin === 'LOCAL_CIVIL' && options.civilWallClock) base = options.civilWallClock;
   else if (origin === 'TST_DATE' && options.trueSolarCivil) base = options.trueSolarCivil;
 
   // WHOLE_AT_23：23:00 换日柱 → 23:00–23:59 归次日早子时
@@ -155,9 +158,16 @@ export function computeZwds(
   const effective = resolved.effective;
   const dateStr = `${effective.year}-${String(effective.month).padStart(2, '0')}-${String(effective.day).padStart(2, '0')}`;
   const timeIndex = resolved.timeIndex;
-  // 年界必须与八字一致（立春），否则正月初一~立春之间的盘会整年错位
-  ensureIztroYearDivide();
-  const astrolabe = astro.bySolar(dateStr, timeIndex, gender === 'MALE' ? '男' : '女', true, 'zh-CN');
+  // 单盘配置：年界立春、运限立春、dayDivide 与子时三态严格同步（不污染全局单例）
+  const astrolabe = withIztroOptions({
+    type: 'solar',
+    dateStr,
+    timeIndex,
+    gender: gender === 'MALE' ? '男' : '女',
+    fixLeap: true,
+    language: 'zh-CN',
+    ziHourRule: options.ziHourRule,
+  });
 
   const palaces: ZwdsPalace[] = astrolabe.palaces.map((p) => ({
     index: p.index,

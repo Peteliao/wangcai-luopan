@@ -51,8 +51,8 @@ export function reverseInferSolarDate(target: {
     (Date.UTC(end.year, end.month - 1, end.day) - Date.UTC(start.year, start.month - 1, start.day)) / 86400000,
   );
   const refIndex = dayCycleIndexOf(start);
-  // 晚子时（23:00 起）换日柱：日柱取次日
-  const rollsAt23 = (target.options?.ziHourRule ?? 'SPLIT_23_00') !== 'WHOLE_AT_00';
+  // 仅 WHOLE_AT_23 晚子时换日柱；SPLIT_23_00 / WHOLE_AT_00 日柱留当日
+  const rollsAt23 = (target.options?.ziHourRule ?? 'SPLIT_23_00') === 'WHOLE_AT_23';
 
   for (let i = 0; i <= totalDays; i++) {
     const cursor = advance(start, i);

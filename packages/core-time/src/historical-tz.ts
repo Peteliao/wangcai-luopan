@@ -97,7 +97,11 @@ HISTORICAL_TRANSITIONS['Asia/Hong_Kong'] = [...hkBase, ...hkGenerated];
 const shBase = HISTORICAL_TRANSITIONS['Asia/Shanghai'];
 const shGenerated = fromGenerated(REGIONAL_TRANSITIONS['Asia/Shanghai'] ?? [], false)
   .filter(tr => tr.atUtcMs < Date.UTC(1986, 0, 1));
-HISTORICAL_TRANSITIONS['Asia/Shanghai'] = [...shGenerated, ...shBase.slice(1)];
+HISTORICAL_TRANSITIONS['Asia/Shanghai'] = [
+  { ...shBase[0], atUtcMs: -Infinity }, // 保留 -Infinity 首条哨兵，1899 年及以前不报 NON_EXISTENT_DST_TIME
+  ...shGenerated,
+  ...shBase.slice(1),
+];
 
 for (const zone of ['Asia/Macau', 'Asia/Singapore', 'Asia/Kuala_Lumpur']) {
   const rows = REGIONAL_TRANSITIONS[zone];
@@ -171,7 +175,8 @@ export function resolveHistoricalTz(
           standardOffsetMinutes: tr.standardOffsetMinutes,
           dstOffsetMinutes: tr.dstOffsetMinutes,
           label: tr.label,
-          source: SHARD_TRANSITIONS[location.ianaTz] ? 'TZDATA_SHARD' : 'BUILTIN_HISTORICAL',
+          source: !HISTORICAL_TRANSITIONS[location.ianaTz] && !!SHARD_TRANSITIONS[location.ianaTz]
+            ? 'TZDATA_SHARD' : 'BUILTIN_HISTORICAL',
           note: tr.note,
         });
       }
@@ -213,10 +218,17 @@ function getIcuOffsetMinutes(approxUtcMs: number, timeZone: string): number {
     timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   });
-  const parts = Object.fromEntries(dtf.formatToParts(new Date(approxUtcMs)).map(p => [p.type, p.value]));
-  const renderedPseudoUtc = Date.UTC(
-    Number(parts.year), Number(parts.month) - 1, Number(parts.day),
-    Number(parts.hour), Number(parts.minute), Number(parts.second),
-  );
-  return Math.round((renderedPseudoUtc - approxUtcMs) / 60_000);
+  // 二次迭代：用第一次求得的偏移修正 UTC 近似点，消除海外 DST 边界 1 小时误差
+  let utc = approxUtcMs;
+  let offset = 0;
+  for (let i = 0; i < 2; i++) {
+    const parts = Object.fromEntries(dtf.formatToParts(new Date(utc)).map(p => [p.type, p.value]));
+    const renderedPseudoUtc = Date.UTC(
+      Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+      Number(parts.hour), Number(parts.minute), Number(parts.second),
+    );
+    offset = Math.round((renderedPseudoUtc - utc) / 60_000);
+    utc = approxUtcMs - offset * 60_000;
+  }
+  return offset;
 }

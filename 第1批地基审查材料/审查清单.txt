@@ -1,0 +1,20 @@
+旺财小罗盘 · 第 1 批（地基与排盘引擎）审查材料（扁平文件，无文件夹）
+
+- package.json
+- core-time__historical-tz.ts
+- core-time__eot.ts
+- core-time__true-solar.ts
+- core-calendar__index.ts
+- core-calendar__solar-term.ts
+- core-bazi__chart.ts
+- core-bazi__zi-hour.ts
+- core-bazi__luck.ts
+- core-bazi__transforms.ts
+- core-bazi__types.ts
+- core-zwds__chart.ts
+- core-zwds__iztro-config.ts
+- core-zwds__overlay.ts
+- core-zwds__fly.ts
+- core-zwds__cursor.ts
+- engine-前半段.ts
+- 对拍摘要.txt

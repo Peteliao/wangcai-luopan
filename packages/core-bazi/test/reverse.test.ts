@@ -20,14 +20,26 @@ describe('core-bazi 反推公历', () => {
     }
   });
 
-  it('子时给出早晚子时两个候选', () => {
-    const candidates = reverseInferSolarDate({
+  it('子时早晚两态按三态口径给出候选', () => {
+    const early = reverseInferSolarDate({
       pillars: ['庚午', '壬午', '辛亥', '戊子'],
       yearFrom: 1989,
       yearTo: 1991,
     });
-    expect(candidates.some((c) => c.solar.day === 15 && c.solar.hour === 0)).toBe(true);
-    expect(candidates.some((c) => c.solar.day === 14 && c.solar.hour === 23)).toBe(true);
+    expect(early.some((c) => c.solar.day === 15 && c.solar.hour === 0)).toBe(true);
+    const late = reverseInferSolarDate({
+      pillars: ['庚午', '壬午', '辛亥', '庚子'],
+      yearFrom: 1989,
+      yearTo: 1991,
+    });
+    expect(late.some((c) => c.solar.day === 15 && c.solar.hour === 23)).toBe(true);
+    const whole00 = reverseInferSolarDate({
+      pillars: ['庚午', '壬午', '辛亥', '戊子'],
+      yearFrom: 1989,
+      yearTo: 1991,
+      options: { ziHourRule: 'WHOLE_AT_00' },
+    });
+    expect(whole00.some((c) => c.solar.day === 15 && c.solar.hour === 23)).toBe(true);
   });
 
   it('跨度超过 20 年时在结果中说明计算范围', () => {

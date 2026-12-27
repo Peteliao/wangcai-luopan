@@ -68,8 +68,8 @@ export function analyzeTransforms(chart: BaziChart): TransformResult[] {
     const bStem = stems.filter((s) => s === b).length;
     const aHidden = hidden.filter((s) => s === a).length;
     const bHidden = hidden.filter((s) => s === b).length;
-    // 盘上无此合则不论
-    if (aStem + aHidden === 0 || bStem + bHidden === 0) continue;
+    // 两干皆藏不计入天干五合：至少一干透出（一透一藏仍可论合）
+    if (aStem + bStem === 0) continue;
 
     const target = pair.element;
     const type = transformType(dayElement, dayStemIdx, target, pair.leader);
@@ -83,12 +83,9 @@ export function analyzeTransforms(chart: BaziChart): TransformResult[] {
     if (aStem > 0 && bStem > 0) {
       score += 4;
       positive.push('两干皆透');
-    } else if (aStem + aHidden > 0 && bStem + bHidden > 0) {
+    } else {
       score += 2;
       positive.push('一透一藏');
-    } else {
-      score += 1;
-      positive.push('两干皆藏');
     }
 
     // 2) 月令是否扶化神（化神五行是否得月令之气）
@@ -113,8 +110,8 @@ export function analyzeTransforms(chart: BaziChart): TransformResult[] {
       negative.push('日主不扶');
     }
 
-    // 4) 争合妒合：同一天干多头争合
-    const competing = aStem + aHidden > 1 || bStem + bHidden > 1;
+    // 4) 争合妒合：仅看天干多透（aStem > 1 || bStem > 1），不把「透干 + 同支藏干有根」误判为争合
+    const competing = aStem > 1 || bStem > 1;
     if (competing) {
       score -= 2;
       negative.push('争合妒合');

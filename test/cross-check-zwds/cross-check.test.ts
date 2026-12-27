@@ -46,7 +46,7 @@ describe('cross-check-zwds · 1900–2100 全量交叉对拍', () => {
       expect(stats.years).toBe(201);
       expect(stats.stats.baziPillarChecks).toBeGreaterThan(0);
       expect(stats.stats.lunarChecks).toBeGreaterThan(0);
-      expect(stats.stats.solarTermChecks).toBe(7);
+      expect(stats.stats.solarTermChecks).toBeGreaterThanOrEqual(7);
 
       // 未登记的 CRITICAL 差异直接 fail CI（架构方案.md §八.1）
       expect(unregisteredCritical.map(m => `${m.date} ${m.field}`)).toEqual([]);

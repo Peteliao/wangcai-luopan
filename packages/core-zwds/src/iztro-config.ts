@@ -1,17 +1,33 @@
 import { astro } from 'iztro';
+import type { ZiHourRule } from '../../core-bazi/src/types';
 
 /**
- * iztro 的年界口径对齐。
- *
- * iztro 默认 `yearDivide: 'normal'`，即以**农历正月初一**换年；
- * 而 core-bazi 的年柱以**立春**换年。若不对齐，正月初一至立春之间出生的盘，
- * 紫微与八字会整体错开一个干支年（命宫、命主、五行局随之全错）。
- *
- * 这里把 iztro 固定为 `yearDivide: 'exact'`（按交节/立春换年），与八字一致。
- * 注：`astro.config` 是 iztro 的全局配置，必须在每次构造盘之前设置。
+ * iztro 单盘配置（v2.1 审查修正）：
+ * 不再调用全局 `astro.config()` 污染单例，全部改为 `astro.withOptions({ ..., config })`。
+ * - yearDivide/horoscopeDivide: 'exact'（立春），与 core-bazi 年柱一致
+ * - dayDivide: WHOLE_AT_23 → 'forward'（晚子时算来日）；
+ *             SPLIT_23_00 / WHOLE_AT_00 → 'current'（晚子时算当日，不静默进位）
  */
+export function dayDivideOf(rule?: ZiHourRule): 'current' | 'forward' {
+  return rule === 'WHOLE_AT_23' ? 'forward' : 'current';
+}
+
+export function iztroConfigOf(rule?: ZiHourRule) {
+  return {
+    yearDivide: 'exact' as const,
+    horoscopeDivide: 'exact' as const,
+    dayDivide: dayDivideOf(rule),
+  };
+}
+
+export function withIztroOptions(
+  params: Omit<Parameters<typeof astro.withOptions>[0], 'config'> & { ziHourRule?: ZiHourRule },
+): ReturnType<typeof astro.withOptions> {
+  const { ziHourRule, ...rest } = params;
+  return astro.withOptions({ ...rest, config: iztroConfigOf(ziHourRule) } as Parameters<typeof astro.withOptions>[0]);
+}
+
+/** @deprecated 保留导出向后兼容；新代码应使用 withIztroOptions，禁止修改 iztro 全局配置 */
 export function ensureIztroYearDivide(): void {
-  // yearDivide      : 年界按立春（与八字一致）
-  // horoscopeDivide : 运限分界同样按立春，避免运限层与本命层口径分裂
-  astro.config({ yearDivide: 'exact', horoscopeDivide: 'exact' });
+  // no-op：全局单例不再被污染
 }

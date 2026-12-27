@@ -57,57 +57,65 @@ export function computeBazi(
   const lateZiStemRule = options?.lateZiStemRule ?? DEFAULT_LATE_ZI_STEM_RULE;
   const luckStartMethod = options?.luckStartMethod ?? DEFAULT_LUCK_START_METHOD;
 
-  // 子时口径解析：晚子时（23:00-23:59）前移到次日早子时
+  // 双轨严格隔离：轨 A（astroUtc8）只用于年柱/月柱/起运；轨 B（effectiveCivil）用于日柱/时柱
+  const astro = options?.astroUtc8 ?? solarCivil;
+  const astroSolarTime = SolarTime.fromYmdHms(
+    astro.year, astro.month, astro.day, astro.hour, astro.minute, astro.second,
+  );
+  const astroLunarHour = astroSolarTime.getLunarHour();
+  const astroEc = astroLunarHour.getEightChar();
+
+  // 子时口径解析：日柱/时柱按轨 B 民用时刻处理
   const resolved = resolveZiHour(solarCivil, options);
   const effective = resolved.effectiveCivil;
   const solarTime = SolarTime.fromYmdHms(
-    effective.year,
-    effective.month,
-    effective.day,
-    effective.hour,
-    effective.minute,
-    effective.second,
+    effective.year, effective.month, effective.day,
+    effective.hour, effective.minute, effective.second,
   );
-  const lunarHour = solarTime.getLunarHour();
-  const ec: EightChar = lunarHour.getEightChar();
+  const ec: EightChar = solarTime.getLunarHour().getEightChar();
   const dayStem = ec.getDay().getHeavenStem();
 
-  // 年柱：立春换年柱 或 农历正月初一换年柱
-  // 农历年干支：农历年号 Y 的六十甲子索引为 (Y - 4) mod 60（1984 年为甲子年，索引 0）
-  let yearCycle = ec.getYear();
+  // 年柱：立春换年柱 或 农历正月初一换年柱（严格取轨 A，不随 23:00 换日偏移跨节气误跳）
+  let yearCycle = astroEc.getYear();
   if (yearDivide === 'LUNAR_NEW_YEAR') {
-    const lunarYearNum = lunarHour.getLunarDay().getLunarMonth().getLunarYear().getYear();
+    const lunarYearNum = astroLunarHour.getLunarDay().getLunarMonth().getLunarYear().getYear();
     yearCycle = SixtyCycle.fromIndex(((lunarYearNum - 4) % 60 + 60) % 60);
   }
 
-  // 时柱：晚子时时干按 lateZiStemRule 取当日或次日日干
+  // 时柱：三态晚子时干
   let hourCycle = ec.getHour();
   if (resolved.lateZiApplied) {
     const civilDayTime = SolarTime.fromYmdHms(solarCivil.year, solarCivil.month, solarCivil.day, 0, 0, 0);
     const civilDayStem = civilDayTime.getLunarHour().getEightChar().getDay().getHeavenStem();
+    const nextDate = new Date(Date.UTC(solarCivil.year, solarCivil.month - 1, solarCivil.day + 1));
+    const nextDayTime = SolarTime.fromYmdHms(nextDate.getUTCFullYear(), nextDate.getUTCMonth() + 1, nextDate.getUTCDate(), 0, 0, 0);
+    const nextDayStem = nextDayTime.getLunarHour().getEightChar().getDay().getHeavenStem();
     const sourceIdx = lateZiHourStemSource(
       ziHourRule,
       lateZiStemRule,
       civilDayStem.getIndex(),
       dayStem.getIndex(),
+      nextDayStem.getIndex(),
     );
     hourCycle = SixtyCycle.fromIndex(sixtyIndexOf(ratHourStem(sourceIdx), 0));
   }
 
   const pillars: BaziPillar[] = [
     buildPillar('年柱', yearCycle, dayStem),
-    buildPillar('月柱', ec.getMonth(), dayStem),
+    buildPillar('月柱', astroEc.getMonth(), dayStem),
     buildPillar('日柱', ec.getDay(), dayStem),
     buildPillar('时柱', hourCycle, dayStem),
   ];
 
   const elementScores: Record<FiveElement, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
   for (const p of pillars) {
+    const isMonth = p.name === '月柱';
     elementScores[p.stemElement] += 1;
-    elementScores[p.branchElement] += 1;
+    // 月令为旺衰核心（启发式加权）：月支 1.5 分，藏干 0.75 分
+    elementScores[p.branchElement] += isMonth ? 1.5 : 1;
     for (const h of p.hiddenStems) {
       const hs = HeavenStem.fromName(h);
-      elementScores[elementOfStem(hs.getIndex())] += 0.5;
+      elementScores[elementOfStem(hs.getIndex())] += isMonth ? 0.75 : 0.5;
     }
   }
 
@@ -157,16 +165,8 @@ export function computeBazi(
     ['亥', '子', '丑'].includes(monthBranch) ? 'COOL' : ['巳', '午', '未'].includes(monthBranch) ? 'WARM' : 'NEUTRAL';
   const climateUseful: FiveElement = climateHint === 'COOL' ? '火' : climateHint === 'WARM' ? '水' : usefulElements[0];
 
-  // 起运：沿用出生时刻本身（与既有实现一致），双口径由 luckStartMethod 切换
-  const rawSolarTime = SolarTime.fromYmdHms(
-    solarCivil.year,
-    solarCivil.month,
-    solarCivil.day,
-    solarCivil.hour,
-    solarCivil.minute,
-    solarCivil.second,
-  );
-  const luckStart = computeLuckStart(rawSolarTime, gender, luckStartMethod);
+  // 起运：严格使用轨 A（astroUtc8）推算节气分钟差，双口径由 luckStartMethod 切换
+  const luckStart = computeLuckStart(astroSolarTime, gender, luckStartMethod);
 
   const base: BaziChart = {
     pillars,

@@ -1,7 +1,7 @@
 import { astro } from 'iztro';
 import { SolarTerm } from 'tyme4ts';
 import { computeBazi } from '../../packages/core-bazi/src';
-import { lunarToSolar, solarToLunar } from '../../packages/core-calendar/src';
+import { lunarToSolar, solarToLunar, getLunarYearInfo } from '../../packages/core-calendar/src';
 import type { CivilDateTime } from '../../packages/core-time/src/types';
 import { KnownDiffsFileSchema, type KnownDiff } from './known-diffs.schema';
 import knownDiffsRaw from './known-diffs.json';
@@ -175,8 +175,8 @@ export interface IndependentPillars {
 
 /**
  * 完全独立于 packages/core-bazi 的四柱推算（经典干支法）：
- * • 日柱：儒略日序数 (JDN + 49) mod 60；晚子时（23 点）归次日
- * • 时柱：五鼠遁（日干 → 子时天干）+ 时支
+ * • 日柱：儒略日序数 (JDN + 49) mod 60；默认 SPLIT_23_00 晚子时（23 点）日柱留当日
+ * • 时柱：五鼠遁（23 点默认 LATE_STEM 取次日日干）+ 时支
  * • 年柱：立春边界，(立春年 - 1984) mod 60（1984 = 甲子年）
  * • 月柱：十二节边界定月支 + 五虎遁（年干 → 寅月天干）推月干
  *
@@ -188,13 +188,12 @@ export function computeIndependentPillars(civil: CivilDateTime, tables: TermTabl
 
   // 日柱
   const jdn = julianDayNumber(civil.year, civil.month, civil.day);
-  const effectiveJdn = civil.hour === 23 ? jdn + 1 : jdn; // 晚子时归次日
-  const dayIndex = mod60(effectiveJdn + 49);
-  const dayStem = dayIndex % 10;
+  const dayIndex = mod60(jdn + 49); // SPLIT_23_00：日柱留当日
+  const hourStemBase = civil.hour === 23 ? mod60(jdn + 1 + 49) % 10 : dayIndex % 10;
 
-  // 时柱：五鼠遁
+  // 时柱：五鼠遁（晚子时默认次日日干）
   const hourBranch = Math.floor(((civil.hour + 1) % 24) / 2);
-  const hourStem = mod10((dayStem % 5) * 2 + hourBranch);
+  const hourStem = mod10((hourStemBase % 5) * 2 + hourBranch);
 
   // 年柱：立春边界
   const lichun = tables.lichunByYear.get(civil.year);
@@ -229,6 +228,11 @@ const PUBLISHED_TERMS: Array<{ year: number; name: string; utc8: string }> = [
   { year: 2024, name: '冬至', utc8: '2024-12-21 17:20:20' },
   { year: 2025, name: '立春', utc8: '2025-02-03 22:10:13' },
   { year: 2025, name: '冬至', utc8: '2025-12-21 23:03:05' },
+  { year: 2026, name: '立春', utc8: '2026-02-04 04:02:00' },
+  { year: 2026, name: '春分', utc8: '2026-03-20 22:46:00' },
+  { year: 2026, name: '夏至', utc8: '2026-06-21 16:25:00' },
+  { year: 2026, name: '秋分', utc8: '2026-09-23 08:05:00' },
+  { year: 2026, name: '冬至', utc8: '2026-12-22 04:50:00' },
 ];
 
 /** 把 "YYYY-MM-DD HH:mm:ss"（UTC+8）转成 UTC epoch 毫秒 */
@@ -370,7 +374,7 @@ export async function runCrossCheck(options?: RunCrossCheckOptions): Promise<Cro
     compared += 1;
     baziPillarChecks += 1;
     const actualDay = chart.pillars[2].stem + chart.pillars[2].branch;
-    const expectedDay = GANZHI[mod60((julianDayNumber(year, month, day) + (hour === 23 ? 1 : 0) + 49))];
+    const expectedDay = GANZHI[mod60(julianDayNumber(year, month, day) + 49)];
     if (actualDay !== expectedDay) {
       push(dateStr, 'dayPillar', expectedDay, actualDay, 'CRITICAL');
     }
@@ -380,7 +384,7 @@ export async function runCrossCheck(options?: RunCrossCheckOptions): Promise<Cro
     baziPillarChecks += 1;
     const actualHour = chart.pillars[3].stem + chart.pillars[3].branch;
     const effJdn = julianDayNumber(year, month, day) + (hour === 23 ? 1 : 0);
-    const dayStem = mod60(effJdn + 49) % 10;
+    const dayStem = mod60(effJdn + 49) % 10; // 23 点默认 LATE_STEM 取次日日干
     const hourBranch = Math.floor(((hour + 1) % 24) / 2);
     const expectedHour = STEMS[mod10((dayStem % 5) * 2 + hourBranch)] + BRANCHES[hourBranch];
     if (actualHour !== expectedHour) {
@@ -432,6 +436,56 @@ export async function runCrossCheck(options?: RunCrossCheckOptions): Promise<Cro
     }
 
     dayIndex += 1;
+  }
+
+  /* 3) 定向抽样：23:30 晚子时、闰月 1/14/15/16/29 日、节气日 ±1 天 */
+  const verifyCivil = (c: CivilDateTime, label: string) => {
+    const ch = computeBazi(c, 'MALE');
+    const indep = computeIndependentPillars(c, tables);
+    const pairs: Array<[string, string, string]> = [
+      ['yearPillar', indep.year, ch.pillars[0].stem + ch.pillars[0].branch],
+      ['monthPillar', indep.month, ch.pillars[1].stem + ch.pillars[1].branch],
+      ['dayPillar', indep.day, ch.pillars[2].stem + ch.pillars[2].branch],
+      ['hourPillar', indep.hour, ch.pillars[3].stem + ch.pillars[3].branch],
+    ];
+    for (const [field, expected, actual] of pairs) {
+      compared += 1;
+      baziPillarChecks += 1;
+      if (expected !== actual) push(`${label}:${c.year}-${c.month}-${c.day} ${c.hour}:${c.minute}`, `${field}[${label}]`, expected, actual, 'CRITICAL');
+    }
+    compared += 1;
+    lunarChecks += 1;
+    const lunar = solarToLunar(c.year, c.month, c.day);
+    const back = lunarToSolar(lunar.year, lunar.month, lunar.day, lunar.isLeap);
+    if (back.year !== c.year || back.month !== c.month || back.day !== c.day) {
+      push(`${label}`, 'lunarRoundTrip', `${c.year}-${c.month}-${c.day}`, `${back.year}-${back.month}-${back.day}`, 'MAJOR');
+    }
+  };
+
+  // 3a) 每年 23:30 晚子时 + 节气日 ±1 天（抽样的节气瞬时）
+  for (let y = fromYear + 1; y <= toYear - 1; y++) {
+    verifyCivil({ year: y, month: 6, day: 15, hour: 23, minute: 30, second: 0 }, 'lateZi23:30');
+    if (y % 5 === 0) {
+      const idx = tables.instants.findIndex(ms => new Date(ms + 8 * 3600_000).getUTCFullYear() === y);
+      if (idx >= 0) {
+        for (const delta of [-86_400_000, 0, 86_400_000]) {
+          const d = new Date(tables.instants[idx] + 8 * 3600_000 + delta);
+          verifyCivil({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: 23, minute: 30, second: 0 }, 'term±1d');
+        }
+      }
+    }
+  }
+  // 3b) 闰月 1/14/15/16/29 日
+  for (let y = fromYear; y <= toYear; y++) {
+    let leapMonth = 0;
+    try { leapMonth = getLunarYearInfo(y).leapMonth; } catch { continue; }
+    if (leapMonth <= 0) continue;
+    for (const ld of [1, 14, 15, 16, 29]) {
+      try {
+        const solar = lunarToSolar(y, leapMonth, ld, true);
+        verifyCivil({ ...solar, hour: 23, minute: 30, second: 0 }, `leapM${leapMonth}D${ld}`);
+      } catch { /* 个别闰月无廿九，跳过 */ }
+    }
   }
 
   const days = dayIndex;

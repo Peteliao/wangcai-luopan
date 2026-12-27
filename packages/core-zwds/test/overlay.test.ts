@@ -78,12 +78,14 @@ describe('buildOverlayLayer · 大限/流年层', () => {
   });
 
   it('宫干来源区分本命与层内重遁', () => {
-    for (const layer of [decadal, annual]) {
+    for (const layer of [decadal]) {
       const sources = Object.values(layer.palaceStemSource);
       expect(sources.every(s => s === 'NATAL' || s === 'LAYER_REDERIVED')).toBe(true);
       expect(sources.filter(s => s === 'LAYER_REDERIVED').length).toBeGreaterThan(0);
       expect(layer.palaceStemSource[layer.siHuaSourceBranch]).toBe('LAYER_REDERIVED');
     }
+    // ANNUAL 层不得把流年天干硬覆盖到单一宫的 palaceStemByBranch
+    expect(Object.values(annual.palaceStemSource).filter(s => s === 'LAYER_REDERIVED')).toHaveLength(0);
   });
 
   it('运限数据不可用时降级而不抛错', () => {

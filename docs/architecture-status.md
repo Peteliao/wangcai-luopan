@@ -1,5 +1,18 @@
 # 架构实现状态矩阵（诚实版）
 
+> **v0.5 更新（2026-12-27 19:25）· 第 1 批（地基与排盘引擎）P0/P1 修复**：
+>
+> | 模块 | 修复要点 |
+> |:--|:--|
+> | `engine.ts` | 轨 A 唯一输入 `utc8WallClock = pseudoUtcMsToCivil(trueSolar.utcInstant + 8h)`，传给 `getCalendarSnapshot` / `getSolarTermBoundary` / `appendSolarTermWarning` / `computeBazi.astroUtc8` / `computeZwds.astroUtc8`；彻底移除缝合怪时间；`parseDate`/`parseTime` 合法性校验 |
+> | `core-bazi` | `BaziOptions.astroUtc8`；年柱/月柱/起运严格用轨 A；子时三态重定（SPLIT_23_00 日留当日+LATE_STEM 次日干；WHOLE_AT_23 切次日+次日干；WHOLE_AT_00 留当日+当日干）；月令权重提高；`DAY_MASTER_STRENGTH_NOTE` 去重复；`争合妒合` 仅多透、两干皆藏不计五合；`reverse.ts` 同步新口径 |
+> | `core-zwds` | 全局 `astro.config()` 改为单盘 `astro.withOptions({ config })`；显式 `dayDivide`；`overlay.ts` ANNUAL 不覆盖宫干、fetchScope 完整日期；`fly.ts` crossLayerEdges 限定 HUA_SOURCE + 向心自化标记 |
+> | `core-time` / `core-calendar` | `Asia/Shanghai` 保留 `-Infinity` 哨兵；source 条件修正；ICU 偏移二次迭代；`isJie` 按最近交节判定 |
+> | 测试 | 新增 `test/batch1-regression.test.ts`（8 个 P0 场景）；1900–2100 对拍扩充定向 23:30 / 闰月 1·14·15·16·29 / 节气 ±1 天与 12 个天文台节气基准；全量 **38 文件 / 238 用例通过**，`npm run build` 通过 |
+>
+> 以下为 **v0.4** 及更早快照；以本表最新段落为准。
+
+
 > **v0.4 更新（2026-12-27 16:57）· 批签总结（VerdictSlip）+ 六维雷达标签修复**：
 >
 > | 模块 | 落点 | 要点 |

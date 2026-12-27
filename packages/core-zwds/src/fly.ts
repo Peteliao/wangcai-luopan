@@ -190,7 +190,12 @@ export function buildFlyState(layers: OverlayLayer[]): FlyState {
       if (t.branch === layer.bodyBranch) flags.push('IS_BODY');
       if (selfHua) flags.push('SELF_HUA');
       if (t.sourceBranch === layer.siHuaSourceBranch) flags.push('HUA_SOURCE');
-      if (isOppositeBranch(t.sourceBranch, t.branch, layer.branchOrder)) flags.push('OPPOSITE_HUA');
+      if (isOppositeBranch(t.sourceBranch, t.branch, layer.branchOrder)) {
+        flags.push('OPPOSITE_HUA');
+        const mingBranch = layer.branchOrder[layer.mingBranchIndex];
+        // 向心自化：对宫宫干飞入本命宫（落宫为命宫）
+        if (mingBranch && t.branch === mingBranch) flags.push('INWARD_SELF_HUA');
+      }
 
       const baseId = `${layer.layerId}:${t.hua}:${t.sourceBranch}->${t.branch}`;
       let id = baseId;
@@ -269,7 +274,10 @@ export function buildFlyState(layers: OverlayLayer[]): FlyState {
       const touched = ordered.some((other, j) => {
         if (i === j) return false;
         const otherEdges = edgesByLayer.get(other.layerId) ?? [];
-        return otherEdges.some(f => f.huaType === '忌' && f.to === e.from);
+        // 仅由 HUA_SOURCE（生年 / 大限命宫所发之忌）引动，避免 48 条边全盘误亮
+        return otherEdges.some(f =>
+          f.huaType === '忌' && f.to === e.from && f.conditionFlags.includes('HUA_SOURCE'),
+        );
       });
       if (touched) crossLayerEdges.push(e);
     }

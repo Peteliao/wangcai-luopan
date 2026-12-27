@@ -1,0 +1,30 @@
+{
+  "name": "armiloom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "旺财小罗盘 — 八字 × 紫微斗数 × 取名一体化纯前端系统",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "check:packages": "npm run check --workspaces --if-present",
+    "test": "vitest run",
+    "test:packages": "npm run test --workspaces --if-present",
+    "build": "npm run check && npm run build --workspace @armiloom/web",
+    "dev": "npm run dev --workspace @armiloom/web",
+    "preview": "npm run preview --workspace @armiloom/web",
+    "gen:hk-tz": "tsx scripts/gen-hk-tz.ts --asia ./vendor/tzdata/asia --from 1946 --to 1979 --out packages/core-time/src/generated/hk-transitions.ts",
+    "gen:regional-tz": "node scripts/gen-regional-tz.mjs",
+    "import:kangxi": "node scripts/import-kangxi-strokes.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "zod": "^3.24.2"
+  },
+  "type": "module"
+}

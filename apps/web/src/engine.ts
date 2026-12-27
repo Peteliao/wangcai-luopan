@@ -1,5 +1,5 @@
 import { computeTrueSolarTime, appendSolarTermWarning } from '../../../packages/core-time/src/true-solar';
-import type { CivilDateTime, TimeLocation, TrueSolarResult } from '../../../packages/core-time/src/types';
+import { pseudoUtcMsToCivil, type CivilDateTime, type TimeLocation, type TrueSolarResult } from '../../../packages/core-time/src/types';
 import { ensureTzShard } from '../../../packages/core-time/src/tz-shards';
 import {
   getCalendarSnapshot, lunarToSolar, getSolarTermBoundary, SOLAR_TERM_THRESHOLD_MINUTES,
@@ -207,14 +207,22 @@ const ELEMENT_FROM_CN: Record<string, Element> = {
   木: 'WOOD', 火: 'FIRE', 土: 'EARTH', 金: 'METAL', 水: 'WATER',
 };
 
-function parseDate(date: string): { year: number; month: number; day: number } {
-  const [y, m, d] = date.split('-').map(Number);
-  return { year: y || 2000, month: m || 1, day: d || 1 };
+function parseDate(date: string): { year: number; month: number; day: number } | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!m) return null;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() + 1 !== mo || check.getUTCDate() !== d) return null;
+  return { year: y, month: mo, day: d };
 }
 
-function parseTime(time: string): { hour: number; minute: number; second: number } {
-  const [h, m, s] = time.split(':').map(Number);
-  return { hour: h || 0, minute: m || 0, second: s || 0 };
+function parseTime(time: string): { hour: number; minute: number; second: number } | null {
+  const m = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(time);
+  if (!m) return null;
+  const h = Number(m[1]), mi = Number(m[2]), se = Number(m[3] ?? 0);
+  if (h > 23 || mi > 59 || se > 59) return null;
+  return { hour: h, minute: mi, second: se };
 }
 
 export function computeAll(
@@ -224,6 +232,14 @@ export function computeAll(
   const currentYear = new Date().getFullYear();
   const d = parseDate(form.date);
   const t = parseTime(form.time);
+  if (!d || !t) {
+    return {
+      error: `出生日期或时间非法：${form.date} ${form.time}`,
+      civil: { year: 2000, month: 1, day: 1, hour: 0, minute: 0, second: 0 },
+      effectiveCivil: { year: 2000, month: 1, day: 1, hour: 0, minute: 0, second: 0 },
+      signals: [], currentYear, ruleFired: [], ruleSuppressed: [], southernHemisphere: false,
+    };
+  }
   let solarDate = { year: d.year, month: d.month, day: d.day };
   if (form.calendar === 'LUNAR') {
     try {
@@ -264,18 +280,25 @@ export function computeAll(
   }
   const trueSolar = ts.result!;
 
-  const effectiveCivil: CivilDateTime = form.useTrueSolar
-    ? form.trueSolarAffectsDate
-      ? trueSolar.trueSolarWallClock
-      : { ...civil, hour: trueSolar.trueSolarWallClock.hour, minute: trueSolar.trueSolarWallClock.minute, second: trueSolar.trueSolarWallClock.second }
+  // 轨 A 唯一输入：由 UtcInstant + UTC+8 得到，绝不拼接真太阳时的时分到当地民用日期
+  const utc8WallClock = pseudoUtcMsToCivil(trueSolar.utcInstant + 8 * 3_600_000);
+  const effectiveCivil: CivilDateTime = form.useTrueSolar && form.trueSolarAffectsDate
+    ? trueSolar.trueSolarWallClock
     : civil;
 
-  const calendar = getCalendarSnapshot(effectiveCivil);
+  const calendar = getCalendarSnapshot(utc8WallClock);
+  const warnings = trueSolar.boundaryWarnings;
+  try {
+    appendSolarTermWarning(warnings, getSolarTermBoundary(utc8WallClock), SOLAR_TERM_THRESHOLD_MINUTES);
+  } catch {
+    // 节气边界不可用时不影响其余排盘
+  }
   const baziOptions: BaziOptions = {
     ziHourRule: form.ziHourRule,
     lateZiStemRule: form.lateZiStemRule,
     luckStartMethod: form.luckStartMethod,
     yearDivide: form.yearDivide,
+    astroUtc8: utc8WallClock,
   };
   const bazi = computeBazi(effectiveCivil, form.gender, baziOptions);
 
@@ -287,6 +310,7 @@ export function computeAll(
       ziHourRule: form.zwdsZiHourRule,
       civilWallClock: civil,
       trueSolarCivil: trueSolar.trueSolarWallClock,
+      astroUtc8: utc8WallClock,
     });
   } catch (e) {
     zwdsError = e instanceof Error ? e.message : String(e);
@@ -301,8 +325,14 @@ export function computeAll(
   let zwdsCursor: ActiveTimeCursor | undefined;
   if (zwds) {
     try {
-      const natalLayer = buildOverlayLayer(zwds, 'NATAL', { currentYear, gender: form.gender });
-      const decadalLayer = buildOverlayLayer(zwds, 'DECADAL', { currentYear, gender: form.gender });
+      const overlayOpts = {
+        currentYear,
+        gender: form.gender,
+        ziHourRule: form.zwdsZiHourRule,
+        date: { year: effectiveCivil.year, month: effectiveCivil.month, day: effectiveCivil.day },
+      };
+      const natalLayer = buildOverlayLayer(zwds, 'NATAL', overlayOpts);
+      const decadalLayer = buildOverlayLayer(zwds, 'DECADAL', overlayOpts);
       zwdsDecadalLayer = decadalLayer;
       zwdsFly = buildFlyState([natalLayer, decadalLayer]);
       signals.push(...overlayToSignals(decadalLayer, zwds));
@@ -431,14 +461,6 @@ export function computeAll(
   const ruleResult = applyRulePack(facts, rulePack);
   signals.push(...ruleResult.signals);
 
-  // 节气临界判定：必须用当地标准时间（轨 A），严禁把真太阳时喂给节气比较器
-  const warnings = trueSolar.boundaryWarnings;
-  try {
-    const termBoundary = getSolarTermBoundary(trueSolar.standardWallClock);
-    appendSolarTermWarning(warnings, termBoundary, SOLAR_TERM_THRESHOLD_MINUTES);
-  } catch {
-    // 节气边界不可用时不影响其余排盘
-  }
   const boundaryNotice = warnings.length > 0
     ? `定盘提示：${warnings.map(w => w.suggestion).join(' ')} 以下忠告仅供参考。`
     : undefined;
