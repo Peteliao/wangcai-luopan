@@ -1139,7 +1139,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <img className="brand-logo" src="/logo.jpg" alt="旺财小罗盘" />
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.jpg`} alt="旺财小罗盘" />
           <div>
             <h1>旺财小罗盘</h1>
             <p>打开旺财小罗盘，八字紫微取名全，少走弯路心不烦！</p>
