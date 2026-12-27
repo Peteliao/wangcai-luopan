@@ -1,5 +1,6 @@
 import type { HanziStrokeEntry } from './types';
 import { DICT_DATA } from './dict-data';
+import { DEMO_TRAD_VARIANTS, KANGXI_VERIFIED_STROKES } from './kangxi-corrections';
 
 type RawEntry = [char: string, modern: number, kangxi: number, pinyin: string, tone: 0 | 1 | 2 | 3 | 4];
 
@@ -44,11 +45,18 @@ const RAW: RawEntry[] = [
   ['文', 4, 4, 'wen', 2], ['天', 4, 4, 'tian', 1], ['佑', 7, 7, 'you', 4], ['泽', 8, 17, 'ze', 2],
   ['瑞', 13, 14, 'rui', 4], ['辰', 7, 7, 'chen', 2], ['星', 9, 9, 'xing', 1], ['月', 4, 4, 'yue', 4],
   ['日', 4, 4, 'ri', 4], ['阳', 6, 17, 'yang', 2], ['光', 6, 6, 'guang', 1], ['凯', 8, 12, 'kai', 3],
-  ['珍', 9, 10, 'zhen', 1], ['三', 3, 3, 'san', 1], ['珍', 9, 10, 'zhen', 1],
+  ['珍', 9, 10, 'zhen', 1], ['三', 3, 3, 'san', 1], ['发', 5, 12, 'fa', 1], ['里', 7, 7, 'li', 3],
 ];
 
+const DEMO_CHARS = new Set(RAW.map(([char]) => char));
+
+/** demo RAW 为人工核定的常用姓氏/名字康熙笔画，且已挂载繁简一对多字形 */
 export const STROKE_DICT: Map<string, HanziStrokeEntry> = new Map(
-  RAW.map(([char, strokesModern, strokesKangxi]) => [char, { char, strokesModern, strokesKangxi }]),
+  RAW.map(([char, strokesModern, strokesKangxi]) => [char, {
+    char, strokesModern, strokesKangxi,
+    kangxiVerified: true,
+    ...(DEMO_TRAD_VARIANTS[char] ? { tradVariants: DEMO_TRAD_VARIANTS[char] } : {}),
+  }]),
 );
 
 export const PINYIN_DICT: Record<string, { pinyin: string; tone: 0 | 1 | 2 | 3 | 4 }> = Object.fromEntries(
@@ -73,10 +81,26 @@ export const HOMOPHONE_WORDS = [
  */
 for (const row of DICT_DATA) {
   const [char, strokesModern, strokesKangxi, pinyin, tone] = row;
-  if (!STROKE_DICT.has(char)) {
-    STROKE_DICT.set(char, { char, strokesModern, strokesKangxi });
+  // 单次遍历收敛：先取校准表，再保留 demo 既有值，最后补充扩展字
+  const verified = KANGXI_VERIFIED_STROKES[char];
+  const finalKangxi = verified?.strokesKangxi ?? (DEMO_CHARS.has(char) ? (STROKE_DICT.get(char)?.strokesKangxi ?? strokesKangxi) : strokesKangxi);
+  const kangxiVerified = Boolean(verified || DEMO_CHARS.has(char));
+  if (verified) {
+    // 已校准字覆盖未校准的扩展字康熙笔画
+    STROKE_DICT.set(char, {
+      char, strokesModern: STROKE_DICT.get(char)?.strokesModern ?? strokesModern,
+      strokesKangxi: finalKangxi, kangxiVerified: true,
+    });
+  } else if (!STROKE_DICT.has(char)) {
+    STROKE_DICT.set(char, { char, strokesModern, strokesKangxi: finalKangxi, kangxiVerified });
   }
   if (!PINYIN_DICT[char]) {
     PINYIN_DICT[char] = { pinyin, tone };
   }
 }
+
+/** 查询某字康熙笔画是否经权威校准（false 表示演示字库待校准） */
+export function isKangxiVerified(char: string): boolean {
+  return STROKE_DICT.get(char)?.kangxiVerified === true;
+}
+

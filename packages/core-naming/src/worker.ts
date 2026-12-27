@@ -1,6 +1,5 @@
 import { generateNames, type GenerateNamesOptions, type NameCandidate } from './generator';
 
-/** 取消契约：CANCEL 可按 id 或 requestId 取消尚未完成的生成任务 */
 export interface NameWorkerGenerateRequest {
   id: string;
   type: 'GENERATE';
@@ -10,7 +9,7 @@ export interface NameWorkerGenerateRequest {
 export interface NameWorkerCancelRequest {
   id: string;
   type: 'CANCEL';
-  /** 要取消的任务 id（缺省取消全部未完成任务） */
+  /** 要取消的任务 id；缺省时取消全部未完成任务 */
   targetId?: string;
 }
 
@@ -21,20 +20,35 @@ export interface NameWorkerResponse {
   type: 'RESULT' | 'ERROR' | 'CANCELLED';
   payload?: NameCandidate[];
   error?: string;
-  /** 回传取消请求的确认信息 */
   cancelledId?: string;
 }
 
-/** 已取消任务集合（单 Worker 实例内有效） */
+const MAX_CANCELLED_IDS = 200;
 const cancelledIds = new Set<string>();
+const activeIds = new Set<string>();
+
+/** 容量有界的取消记录（FIFO 保留最近 200 条，防止长会话内存泄漏） */
+function markCancelled(id: string): void {
+  if (cancelledIds.has(id)) return;
+  if (cancelledIds.size >= MAX_CANCELLED_IDS) {
+    const oldest = cancelledIds.values().next().value;
+    if (oldest !== undefined) cancelledIds.delete(oldest);
+  }
+  cancelledIds.add(id);
+}
 
 export function isNameTaskCancelled(id: string): boolean {
   return cancelledIds.has(id);
 }
 
+export function pendingNameWorkerTasks(): string[] {
+  return [...activeIds];
+}
+
 /** 仅用于测试清理 */
 export function resetNameWorkerState(): void {
   cancelledIds.clear();
+  activeIds.clear();
 }
 
 /** 处理一条 Worker 消息（可独立测试，不依赖 Worker 运行环境） */
@@ -45,28 +59,38 @@ export function handleNameWorkerRequest(req: NameWorkerRequest): NameWorkerRespo
       return { id, type: 'ERROR', error: 'UNSUPPORTED_REQUEST_TYPE' };
     }
     if (req.type === 'CANCEL') {
-      const target = req.targetId ?? req.id;
-      if (req.targetId) cancelledIds.add(req.targetId);
-      return { id, type: 'CANCELLED', cancelledId: target };
+      if (req.targetId) {
+        markCancelled(req.targetId);
+        activeIds.delete(req.targetId);
+        return { id, type: 'CANCELLED', cancelledId: req.targetId };
+      }
+      // 无 targetId：取消全部未完成任务
+      const targets = [...activeIds];
+      for (const t of targets) markCancelled(t);
+      activeIds.clear();
+      return { id, type: 'CANCELLED', cancelledId: targets.length ? targets.join(',') : 'ALL' };
     }
     if (cancelledIds.has(id)) {
       cancelledIds.delete(id);
+      activeIds.delete(id);
       return { id, type: 'CANCELLED', cancelledId: id };
     }
     const payload = req.payload;
     if (!payload || typeof payload.surname !== 'string' || payload.surname.trim() === '') {
       return { id, type: 'ERROR', error: 'INVALID_PAYLOAD: 缺少姓氏' };
     }
+    activeIds.add(id);
     // 喜用神缺失时按空数组处理（严禁“缺什么补什么”，只做音律与五格排序）
     const normalized = { ...payload, usefulElements: Array.isArray(payload.usefulElements) ? payload.usefulElements : [] };
     const result = generateNames(normalized);
-    // 生成期间收到取消：丢弃结果，回 CANCELLED
+    activeIds.delete(id);
     if (cancelledIds.has(id)) {
       cancelledIds.delete(id);
       return { id, type: 'CANCELLED', cancelledId: id };
     }
     return { id, type: 'RESULT', payload: result };
   } catch (err) {
+    activeIds.delete(id);
     return {
       id,
       type: 'ERROR',
@@ -106,12 +130,15 @@ export function createNameWorkerClient(worker: WorkerLike) {
       });
       return { id, promise };
     },
-    cancel(id: string): void {
+    cancel(id?: string): void {
       worker.postMessage({ id: `cancel-${++seq}`, type: 'CANCEL', targetId: id } satisfies NameWorkerCancelRequest);
-      const task = pending.get(id);
-      if (task) {
-        pending.delete(id);
-        task.reject(new Error('NAME_TASK_CANCELLED'));
+      const targets = id ? [id] : [...pending.keys()];
+      for (const t of targets) {
+        const task = pending.get(t);
+        if (task) {
+          pending.delete(t);
+          task.reject(new Error('NAME_TASK_CANCELLED'));
+        }
       }
     },
   };

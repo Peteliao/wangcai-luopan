@@ -70,6 +70,14 @@ export interface GenerateNamesOptions {
   weights?: Partial<Record<NameDimension, number>>;
   /** MMR 多样性系数 0..1，越大越分散 */
   mmrLambda?: number;
+  /** 固定辈分字位置（默认 ANY，兼容旧行为） */
+  fixedPosition?: 'FIRST' | 'SECOND' | 'ANY';
+  /** 来自 core-bazi 的忌神（仅作扣分或过滤，绝不臆造“补缺”） */
+  unfavorableElements?: Element[];
+  /** true=硬过滤忌神字；false/undefined=软扣分 */
+  avoidUnfavorable?: boolean;
+  /** 五行取用口径：RADICAL 偏旁 / MEANING 字义 / SOUND 音律 / STRICT_ALL 三者皆合；省略时按优先级综合 */
+  elementMode?: 'RADICAL' | 'MEANING' | 'SOUND' | 'STRICT_ALL';
 }
 
 /** 六个维度的固定顺序（便于前端雷达图与权重表展示） */
@@ -179,20 +187,37 @@ interface ElementScore {
  * 五行维度：只奖励与喜用神一致的用字，绝不因为“五行缺失”而扣分。
  * 严禁“缺什么补什么”——没有命中喜用神时保持中性基线 60 分。
  */
-function scoreElement(chars: NameCharacter[], usefulElements: Element[]): ElementScore {
-  if (usefulElements.length === 0) return { score: 60, reasons: [] };
+function scoreElement(
+  chars: NameCharacter[],
+  usefulElements: Element[],
+  opts?: { unfavorableElements?: Element[]; elementMode?: GenerateNamesOptions['elementMode'] },
+): ElementScore {
   const useful = new Set(usefulElements);
+  const unfavorable = new Set(opts?.unfavorableElements ?? []);
+  const mode = opts?.elementMode;
+  if (useful.size === 0 && unfavorable.size === 0) return { score: 60, reasons: [] };
   let total = 0;
   const reasons: string[] = [];
   for (const c of chars) {
     let s = 60;
     let kind = '';
     let matched: Element | null = null;
-    if (useful.has(c.radicalElement)) { s = 100; kind = '偏旁五行'; matched = c.radicalElement; }
-    else if (useful.has(c.meaningElement)) { s = 85; kind = '字义五行'; matched = c.meaningElement; }
-    else if (useful.has(c.soundElement)) { s = 72; kind = '音律五行'; matched = c.soundElement; }
-    total += s;
+    const hitRad = useful.has(c.radicalElement);
+    const hitMean = useful.has(c.meaningElement);
+    const hitSound = useful.has(c.soundElement);
+    if (mode === 'RADICAL') { if (hitRad) { s = 100; kind = '偏旁五行'; matched = c.radicalElement; } }
+    else if (mode === 'MEANING') { if (hitMean) { s = 100; kind = '字义五行'; matched = c.meaningElement; } }
+    else if (mode === 'SOUND') { if (hitSound) { s = 100; kind = '音律五行'; matched = c.soundElement; } }
+    else if (mode === 'STRICT_ALL') {
+      if (hitRad && hitMean && hitSound) { s = 100; kind = '偏旁/字义/音律'; matched = c.radicalElement; }
+    } else if (hitRad) { s = 100; kind = '偏旁五行'; matched = c.radicalElement; }
+    else if (hitMean) { s = 85; kind = '字义五行'; matched = c.meaningElement; }
+    else if (hitSound) { s = 72; kind = '音律五行'; matched = c.soundElement; }
     if (kind && matched) reasons.push(`喜用神${ELEMENT_CN[matched]}：${kind}匹配`);
+    // 忌神软扣分（每命中一维扣 8 分，最多 24 分）
+    const badHits = [unfavorable.has(c.radicalElement), unfavorable.has(c.meaningElement), unfavorable.has(c.soundElement)].filter(Boolean).length;
+    if (badHits > 0) s -= badHits * 8;
+    total += clamp(s);
   }
   return { score: chars.length ? total / chars.length : 60, reasons };
 }
@@ -201,7 +226,8 @@ function scoreElement(chars: NameCharacter[], usefulElements: Element[]): Elemen
 function scoreMeaning(chars: NameCharacter[], preferredImagery: string[]): number {
   if (!chars.length) return 0;
   const avgCommon = chars.reduce((s, c) => s + c.commonality, 0) / chars.length;
-  if (!preferredImagery.length) return avgCommon;
+  // 无偏好意象时取中性基线，避免与 scoreCommon 重复计入同一 avgCommon
+  if (!preferredImagery.length) return 50;
   const matched = chars.filter((c) => c.imagery.some((t) => preferredImagery.includes(t))).length;
   const ratio = matched / chars.length;
   return 0.55 * avgCommon + 0.45 * (50 + 50 * ratio);
@@ -245,6 +271,10 @@ interface EvalContext {
   preferredImagery: string[];
   bannedChars: Set<string>;
   fixedChars: string[];
+  fixedPosition: 'FIRST' | 'SECOND' | 'ANY';
+  unfavorableElements: Element[];
+  avoidUnfavorable: boolean;
+  elementMode?: GenerateNamesOptions['elementMode'];
 }
 
 interface EvaluatedName {
@@ -275,16 +305,22 @@ function evaluateName(givenName: string, ctx: EvalContext): EvaluatedName {
     if (ctx.bannedChars.has(ch)) blockReasons.push(`含长辈名讳字“${ch}”`);
   }
 
-  // 硬过滤 2：固定辈分字必须齐全，且不得夹带其他辈分字
+  // 硬过滤 2：固定辈分字位置校验（不再自动误杀 GENERATION_CHARS 中其他字）
+  const nameChars = [...givenName];
   if (ctx.fixedChars.length > 0) {
-    const fixedSet = new Set(ctx.fixedChars);
-    for (const ch of givenName) {
-      if (GENERATION_CHARS.has(ch) && !fixedSet.has(ch)) {
-        blockReasons.push(`辈分字“${ch}”与固定辈分字冲突`);
-      }
-    }
     for (const f of ctx.fixedChars) {
-      if (!givenName.includes(f)) blockReasons.push(`缺少固定辈分字“${f}”`);
+      if (ctx.fixedPosition === 'FIRST' && nameChars[0] !== f) blockReasons.push(`固定字“${f}”须位于首位`);
+      else if (ctx.fixedPosition === 'SECOND' && nameChars[1] !== f) blockReasons.push(`固定字“${f}”须位于第二位`);
+      else if (ctx.fixedPosition === 'ANY' && !nameChars.includes(f)) blockReasons.push(`缺少固定辈分字“${f}”`);
+    }
+  }
+  // 硬过滤 2b：忌神过滤开关（仅对显式传入的 unfavorableElements 生效）
+  if (ctx.avoidUnfavorable && ctx.unfavorableElements.length > 0) {
+    const bad = new Set(ctx.unfavorableElements);
+    for (const c of chars) {
+      if (bad.has(c.radicalElement) || bad.has(c.meaningElement)) {
+        blockReasons.push(`“${c.char}”命中忌神，已按开关避让`);
+      }
     }
   }
 
@@ -326,7 +362,7 @@ function evaluateName(givenName: string, ctx: EvalContext): EvaluatedName {
   if (samePenalty >= SEVERE_TONGUE_TWIST_PENALTY) blockReasons.push('声母韵母重复度过高，朗读拗口');
 
   // 六维打分
-  const element = scoreElement(chars, ctx.usefulElements);
+  const element = scoreElement(chars, ctx.usefulElements, { unfavorableElements: ctx.unfavorableElements, elementMode: ctx.elementMode });
   const meaning = scoreMeaning(chars, ctx.preferredImagery);
   const common = scoreCommon(chars, ctx.surname, givenName);
   const imagery = scoreImagery(chars);
@@ -372,7 +408,7 @@ function evaluateName(givenName: string, ctx: EvalContext): EvaluatedName {
   else if (phonetics.issues.length === 0) reasons.push('音律协调，无拗口之嫌');
   else reasons.push('声调起伏欠佳，朗读需确认');
   const warnHits = phonetics.homophones.filter((h) => h.severity === 'WARN');
-  if (warnHits.length > 0) reasons.push(`避开“${warnHits.map((h) => h.word).join('、')}”谐音`);
+  if (warnHits.length > 0) reasons.push(`需留意近似谐音“${warnHits.map((h) => h.word).join('、')}”`);
   else reasons.push('无谐音歧义');
   const avgCommon = chars.length
     ? chars.reduce((s, c) => s + c.commonality, 0) / chars.length
@@ -422,6 +458,16 @@ export function generateNames(opts: GenerateNamesOptions): NameCandidate[] {
     if (py) bannedPinyin.add(py.pinyin);
   }
   const fixedSet = new Set(fixedChars);
+  const useful = new Set(opts.usefulElements ?? []);
+  const unfavorable = new Set(opts.unfavorableElements ?? []);
+  const imagery = new Set(opts.preferredImagery ?? []);
+  // 预排综合分：喜用 + 意象偏好 + 常用度，再截取候选池，避免扩展好字被纯常用度截断饿死
+  const preRank = (c: NameCharacter): number => {
+    const usefulHit = useful.has(c.radicalElement) ? 28 : useful.has(c.meaningElement) ? 22 : useful.has(c.soundElement) ? 16 : 0;
+    const imageryHit = c.imagery.filter(t => imagery.has(t)).length * 12;
+    const badHit = (unfavorable.has(c.radicalElement) || unfavorable.has(c.meaningElement)) ? -24 : 0;
+    return usefulHit + imageryHit + badHit + c.commonality * 0.4;
+  };
   const pool = CHARACTER_POOL
     .filter((c) => {
       if (c.gender !== 'NEUTRAL' && c.gender !== opts.gender) return false;
@@ -429,18 +475,22 @@ export function generateNames(opts: GenerateNamesOptions): NameCandidate[] {
       if (bannedPinyin.has(c.pinyin)) return false; // 长辈名讳字音避讳
       if (c.commonality < MIN_COMMONALITY) return false; // 生僻字
       if (fixedSet.has(c.char)) return false; // 辈分字单独占位
-      if (fixedSet.size > 0 && GENERATION_CHARS.has(c.char)) return false; // 辈分字冲突
       return true;
     })
-    .sort((a, b) => b.commonality - a.commonality || (a.char < b.char ? -1 : a.char > b.char ? 1 : 0))
+    .sort((a, b) => preRank(b) - preRank(a) || (a.char < b.char ? -1 : a.char > b.char ? 1 : 0))
     .slice(0, Math.max(2, opts.maxPerCharPool ?? DEFAULT_MAX_PER_CHAR_POOL));
 
-  // ── 阶段二：组合 ──
+  const fixedPosition = opts.fixedPosition ?? 'ANY';
+  // ── 阶段二：组合（尊重 fixedPosition） ──
   const combos: string[][] = [];
   if (fixedChars.length === 1) {
-    for (const c of pool) combos.push([fixedChars[0], c.char]);
+    for (const c of pool) {
+      if (fixedPosition === 'FIRST') combos.push([fixedChars[0], c.char]);
+      else if (fixedPosition === 'SECOND') combos.push([c.char, fixedChars[0]]);
+      else combos.push([fixedChars[0], c.char], [c.char, fixedChars[0]]);
+    }
   } else if (fixedChars.length === 2) {
-    combos.push([fixedChars[0], fixedChars[1]]);
+    combos.push(fixedPosition === 'SECOND' ? [fixedChars[1], fixedChars[0]] : [fixedChars[0], fixedChars[1]]);
   } else {
     for (const a of pool) {
       for (const b of pool) {
@@ -456,6 +506,10 @@ export function generateNames(opts: GenerateNamesOptions): NameCandidate[] {
     preferredImagery: opts.preferredImagery ?? [],
     bannedChars,
     fixedChars,
+    fixedPosition,
+    unfavorableElements: opts.unfavorableElements ?? [],
+    avoidUnfavorable: opts.avoidUnfavorable === true,
+    elementMode: opts.elementMode,
   };
 
   // ── 阶段三：硬过滤 + 六维评分 ──
@@ -535,8 +589,14 @@ export function rerankMMR(
 export function compareNames(
   surname: string,
   givenNames: string[],
-  opts: { usefulElements: Element[]; weights?: Partial<Record<NameDimension, number>> },
+  opts: {
+    usefulElements: Element[];
+    weights?: Partial<Record<NameDimension, number>>;
+    /** 复用 generateNames 已算好的候选，避免重复评估 */
+    candidatePool?: NameCandidate[];
+  },
 ): Array<{ name: string; candidate: NameCandidate; rank: number; deltaToBest: number }> {
+  const pool = new Map((opts.candidatePool ?? []).map(c => [c.name, c]));
   const ctx: EvalContext = {
     surname: (surname ?? '').trim(),
     weights: normalizeWeights(opts.weights),
@@ -544,10 +604,14 @@ export function compareNames(
     preferredImagery: [],
     bannedChars: new Set(),
     fixedChars: [],
+    fixedPosition: 'ANY',
+    unfavorableElements: [],
+    avoidUnfavorable: false,
   };
   const rows = givenNames.map((g) => {
     const given = g.trim();
-    const ev = evaluateName(given, ctx);
+    const cached = pool.get(given);
+    const ev = cached ? { candidate: cached, blocked: false, blockReasons: [] } : evaluateName(given, ctx);
     const candidate = ev.candidate;
     if (ev.blocked) {
       // 字库数据缺口（字不在字库）与真正的硬性风险（谐音/名讳/辈分）区别对待
@@ -623,6 +687,15 @@ export function generateBrandNames(opts: BrandNameOptions): BrandNameCandidate[]
       const common = (a.commonality + b.commonality) / 2;
       const score = Math.round(Math.min(100, 46 + elementHits * 12 + tagHits * 4 + tonalContrast + (common - 50) * 0.25));
       if (score < 62) continue;
+      const syllables = [
+        ...[...prefix].map(ch => {
+          const py = PINYIN_DICT[ch];
+          return py ? parsePinyinSyllable(ch, py.pinyin, py.tone) : null;
+        }),
+        ...chars.map(c => parsePinyinSyllable(c.char, c.pinyin, c.tone)),
+      ].filter((x): x is ReturnType<typeof parsePinyinSyllable> => x !== null);
+      const ph = syllables.length ? analyzePhonetics(syllables, HOMOPHONE_WORDS) : emptyPhonetics();
+      if (ph.homophones.some(h => h.severity === 'BLOCK')) continue;
       const reasons: string[] = [];
       if (elementHits > 0) reasons.push(`字义/偏旁契合喜用（${opts.usefulElements.join('、')}）`);
       if (tagHits > 0) reasons.push(`意象标签命中：${chars.flatMap(c => c.imagery.filter(t => wantTags.includes(t))).slice(0, 2).join('、')}`);
@@ -633,7 +706,7 @@ export function generateBrandNames(opts: BrandNameOptions): BrandNameCandidate[]
         score,
         reasons: reasons.length ? reasons : ['用字常用、读音清晰'],
         wugeScore: 0,
-        phoneticsScore: Math.min(100, 78 + tonalContrast),
+        phoneticsScore: ph.score,
       });
     }
   }

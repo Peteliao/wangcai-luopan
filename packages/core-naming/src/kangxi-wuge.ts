@@ -66,7 +66,7 @@ const LUCK_SCORE: Record<LuckLevel, number> = {
   DA_JI: 100, JI: 85, BAN_JI: 65, XIONG: 30,
 };
 
-/** 精简 81 数理吉凶索引（生产包由懒加载 JSON 提供完整诗辞与详解） */
+/** 传统 81 数理吉凶索引（完整 1..81，严格无漏项，不再对缺失项兜底 65 分） */
 export const DEFAULT_81_LUCK_MAP: Record<number, { luck: LuckLevel; title: string }> = {
   1: { luck: 'DA_JI', title: '太极之数' }, 2: { luck: 'XIONG', title: '两仪之数' },
   3: { luck: 'DA_JI', title: '三才之数' }, 4: { luck: 'XIONG', title: '四象之数' },
@@ -88,12 +88,27 @@ export const DEFAULT_81_LUCK_MAP: Record<number, { luck: LuckLevel; title: strin
   35: { luck: 'DA_JI', title: '高楼望月' }, 36: { luck: 'BAN_JI', title: '波澜重叠' },
   37: { luck: 'DA_JI', title: '猛虎出林' }, 38: { luck: 'BAN_JI', title: '磨铁成针' },
   39: { luck: 'DA_JI', title: '富贵荣华' }, 40: { luck: 'BAN_JI', title: '退安' },
-  41: { luck: 'DA_JI', title: '有德' }, 45: { luck: 'DA_JI', title: '顺风' },
+  41: { luck: 'DA_JI', title: '有德' }, 42: { luck: 'BAN_JI', title: '博识多能' },
+  43: { luck: 'XIONG', title: '散财破产' }, 44: { luck: 'XIONG', title: '烦闷' },
+  45: { luck: 'DA_JI', title: '顺风' }, 46: { luck: 'XIONG', title: '载宝沉舟' },
   47: { luck: 'DA_JI', title: '点石成金' }, 48: { luck: 'DA_JI', title: '古松立鹤' },
-  52: { luck: 'DA_JI', title: '达眼' }, 57: { luck: 'JI', title: '日照春松' },
-  61: { luck: 'JI', title: '牡丹芙蓉' }, 63: { luck: 'DA_JI', title: '舟归平海' },
-  65: { luck: 'DA_JI', title: '巨流归海' }, 67: { luck: 'DA_JI', title: '通达' },
-  68: { luck: 'DA_JI', title: '顺风吹帆' }, 81: { luck: 'DA_JI', title: '万物回春' },
+  49: { luck: 'BAN_JI', title: '转变' }, 50: { luck: 'BAN_JI', title: '一成一败' },
+  51: { luck: 'BAN_JI', title: '沉浮' }, 52: { luck: 'DA_JI', title: '达眼' },
+  53: { luck: 'XIONG', title: '曲卷难星' }, 54: { luck: 'XIONG', title: '石上栽花' },
+  55: { luck: 'XIONG', title: '外美内苦' }, 56: { luck: 'XIONG', title: '浪里行舟' },
+  57: { luck: 'JI', title: '日照春松' }, 58: { luck: 'BAN_JI', title: '晚行遇月' },
+  59: { luck: 'XIONG', title: '寒蝉悲风' }, 60: { luck: 'XIONG', title: '无谋' },
+  61: { luck: 'JI', title: '牡丹芙蓉' }, 62: { luck: 'XIONG', title: '基础虚弱' },
+  63: { luck: 'DA_JI', title: '舟归平海' }, 64: { luck: 'XIONG', title: '骨肉分离' },
+  65: { luck: 'DA_JI', title: '巨流归海' }, 66: { luck: 'XIONG', title: '暗淡不明' },
+  67: { luck: 'DA_JI', title: '通达' }, 68: { luck: 'DA_JI', title: '顺风吹帆' },
+  69: { luck: 'XIONG', title: '动摇' }, 70: { luck: 'XIONG', title: '残菊逢霜' },
+  71: { luck: 'BAN_JI', title: '石上金花' }, 72: { luck: 'XIONG', title: '先甘后苦' },
+  73: { luck: 'BAN_JI', title: '志高力微' }, 74: { luck: 'XIONG', title: '沉沦' },
+  75: { luck: 'BAN_JI', title: '守则可安' }, 76: { luck: 'XIONG', title: '离散' },
+  77: { luck: 'BAN_JI', title: '先苦后甜' }, 78: { luck: 'BAN_JI', title: '晚景渐安' },
+  79: { luck: 'XIONG', title: '门户虽立' }, 80: { luck: 'XIONG', title: '遁吉' },
+  81: { luck: 'DA_JI', title: '万物回春' },
 };
 
 export interface CalculateWuGeOptions {

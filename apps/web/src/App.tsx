@@ -4,7 +4,7 @@ import {
   type BirthForm, type ComputeResult,
 } from './engine';
 import type { AdviceCard, EvidenceRef, LifeDomain, ReportStyle } from '../../../packages/core-report/src/schema';
-import type { NameDimension } from '../../../packages/core-naming/src';
+import { createNameWorkerClient, type NameCandidate, type NameDimension } from '../../../packages/core-naming/src';
 import {
   saveProfile, listProfiles, deleteProfile, appendFeedback, diffProfileVersions, diffReportSnapshots,
   type SavedProfile,
@@ -20,6 +20,8 @@ import VerdictSlipCard from './VerdictSlipCard';
 import { generateVerdictSlip, type SlipScope } from '../../../packages/core-report/src/index';
 
 type TabKey = 'overview' | 'bazi' | 'zwds' | 'timeline' | 'synastry' | 'report' | 'naming';
+
+const ELEMENT_FROM_CN: Record<string, 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'> = { 木: 'WOOD', 火: 'FIRE', 土: 'EARTH', 金: 'METAL', 水: 'WATER' };
 
 const CITY_REGIONS = Array.from(new Set(CITIES.map(c => c.region)));
 
@@ -742,12 +744,72 @@ function ReportView({ result, onPick, locale }: { result: ComputeResult; onPick:
   );
 }
 
-function NamingView({ result }: { result: ComputeResult }) {
+function NamingView({
+  result, surname, gender, usefulElements, unfavorableElements, avoidChars, generationChar,
+  confirmedTraditional, onConfirmTraditional,
+}: {
+  result: ComputeResult;
+  surname: string;
+  gender: 'MALE' | 'FEMALE';
+  usefulElements: Array<'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'>;
+  unfavorableElements: Array<'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'>;
+  avoidChars: string;
+  generationChar: string;
+  confirmedTraditional: Record<string, string>;
+  onConfirmTraditional: (char: string, trad: string) => void;
+}) {
   const naming = result.naming;
   const [radarIdx, setRadarIdx] = useState(0);
+  const [workerCandidates, setWorkerCandidates] = useState<NameCandidate[] | null>(null);
+  const [workerStatus, setWorkerStatus] = useState('');
+
+  // Web Worker 漏斗：防抖 250ms + 任务取消契约，超时/失败自动回退主线程同步结果
+  useEffect(() => {
+    if (!surname.trim()) { setWorkerCandidates(null); return; }
+    let cancelled = false;
+    let client: ReturnType<typeof createNameWorkerClient> | null = null;
+    let worker: Worker | null = null;
+    try {
+      worker = new Worker(new URL('../../../packages/core-naming/src/worker.ts', import.meta.url), { type: 'module' });
+      client = createNameWorkerClient(worker);
+    } catch {
+      setWorkerStatus('Worker 不可用，已使用本地同步结果');
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (!client) return;
+      const { id, promise } = client.generate({
+        surname: surname.trim(),
+        gender,
+        usefulElements,
+        unfavorableElements,
+        fixedChars: generationChar ? [generationChar] : undefined,
+        bannedChars: [...avoidChars.trim()],
+        count: 12,
+      });
+      setWorkerStatus('Worker 计算中…');
+      promise.then(list => {
+        if (cancelled) return;
+        setWorkerCandidates(list);
+        setWorkerStatus(`Worker 完成（${list.length} 个候选）`);
+      }).catch((e: Error) => {
+        if (cancelled || e.message === 'NAME_TASK_CANCELLED') return;
+        setWorkerStatus('回退主线程结果');
+      });
+      void id;
+    }, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      try { client?.cancel(); } catch { /* ignore */ }
+      worker?.terminate();
+    };
+  }, [surname, gender, usefulElements.join(','), unfavorableElements.join(','), avoidChars, generationChar]);
+
   if (!naming) return <p className="hint">请在左侧填写姓名。</p>;
   const w = naming.wuge;
-  const selectedCandidate = naming.candidates?.[radarIdx] ?? naming.candidates?.[0];
+  const candidates = workerCandidates && workerCandidates.length > 0 ? workerCandidates : naming.candidates;
+  const selectedCandidate = candidates?.[radarIdx] ?? candidates?.[0];
   return (
     <div className="stack">
       {naming.missingStrokes.length > 0 && (
@@ -758,7 +820,7 @@ function NamingView({ result }: { result: ComputeResult }) {
           <section className="panel">
             <div className="panel-title">
               <h3>康熙五格</h3>
-              <span className="hint">{w.surnameChars.join('')} {w.givenChars.join('')} · 三才 {w.sanCai.code} · 综合 {w.totalScore} 分</span>
+              <span className="hint">{w.surnameChars.join('')} {w.givenChars.join('')} · 三才 {w.sanCai.code} · 综合 {w.totalScore} 分 · 演示字库，部分康熙笔画待校准</span>
             </div>
             <div className="wuge-grid">
               {[w.grids.tian, w.grids.ren, w.grids.di, w.grids.wai, w.grids.zong].map(g => (
@@ -774,7 +836,26 @@ function NamingView({ result }: { result: ComputeResult }) {
               三才配置：{w.sanCai.code} · 天人 {relationText(w.sanCai.tianToRen)} · 人地 {relationText(w.sanCai.renToDi)} · 和谐度 {w.sanCai.harmonyScore}/100
             </div>
             {w.pendingVariantConfirm.length > 0 && (
-              <div className="warn-box"><strong>繁简一对多字形待确认</strong><p>{w.pendingVariantConfirm.map(v => `${v.char}：${v.variants.map(x => x.trad).join('/')}`).join('；')}</p></div>
+              <div className="warn-box">
+                <strong>繁简一对多字形待确认（点击选择后按对应康熙笔画重算）</strong>
+                <div className="variant-confirm-row">
+                  {w.pendingVariantConfirm.map(v => (
+                    <span key={v.char} className="variant-group">
+                      <strong>{v.char}：</strong>
+                      {v.variants.map(x => (
+                        <button
+                          key={x.trad}
+                          className={`ghost-btn small ${confirmedTraditional[v.char] === x.trad ? 'active' : ''}`}
+                          title={`${x.meaningHint} · 康熙 ${x.strokesKangxi} 画`}
+                          onClick={() => onConfirmTraditional(v.char, x.trad)}
+                        >
+                          {x.trad}（{x.strokesKangxi}画）
+                        </button>
+                      ))}
+                    </span>
+                  ))}
+                </div>
+              </div>
             )}
           </section>
           <section className="panel">
@@ -819,11 +900,11 @@ function NamingView({ result }: { result: ComputeResult }) {
         <p className="hint">拼音库演示版未收录：{naming.missingPinyin.join('、')}，已跳过音律分析。</p>
       )}
 
-      {naming.candidates && naming.candidates.length > 0 && (
+      {candidates && candidates.length > 0 && (
         <section className="panel">
           <div className="panel-title">
             <h3>智能起名候选</h3>
-            <span className="hint">六维加权 + MMR 多样性重排 · 喜用：{result.bazi?.usefulElements.join('、')} · 点击卡片查看雷达图</span>
+            <span className="hint">六维加权 + MMR 多样性重排 · 喜用：{result.bazi?.usefulElements.join('、')} · 点击卡片查看雷达图{workerStatus ? ` · ${workerStatus}` : ''}</span>
           </div>
           {selectedCandidate && (
             <div className="radar-wrap">
@@ -840,8 +921,15 @@ function NamingView({ result }: { result: ComputeResult }) {
             </div>
           )}
           <div className="name-grid">
-            {naming.candidates.map((c, idx) => (
-              <div key={c.name} className={`name-card ${idx === radarIdx ? 'active' : ''}`} onClick={() => setRadarIdx(idx)} role="button" tabIndex={0}>
+            {candidates.map((c, idx) => (
+              <div
+                key={c.name}
+                className={`name-card ${idx === radarIdx ? 'active' : ''}`}
+                onClick={() => setRadarIdx(idx)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRadarIdx(idx); } }}
+                role="button"
+                tabIndex={0}
+              >
                 <div className="name-top">
                   <strong>{c.name}</strong>
                   <span className="score-pill">{c.score}</span>
@@ -941,6 +1029,7 @@ function reportTextOf(report: ComputeResult['report']): string {
 
 export default function App() {
   const [form, setForm] = useState<BirthForm>(DEFAULT_FORM);
+  const [confirmedTraditional, setConfirmedTraditional] = useState<Record<string, string>>({});
   const [tab, setTab] = useState<TabKey>('overview');
   const [activeRef, setActiveRef] = useState<EvidenceRef | null>(null);
   const [query, setQuery] = useState('');
@@ -952,7 +1041,7 @@ export default function App() {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [shareData, setShareData] = useState<unknown>(null);
 
-  const result = useMemo(() => computeAll(form), [form, tick]);
+  const result = useMemo(() => computeAll(form, { confirmedTraditional }), [form, tick, confirmedTraditional]);
 
   // 启动：读取本机命例 + 解析 URL Hash 中的脱敏分享
   useEffect(() => {
@@ -1394,7 +1483,19 @@ export default function App() {
               {tab === 'timeline' && <TimelineView result={result} />}
               {tab === 'synastry' && <SynastryView currentPerson={currentPersonForSynastry} />}
               {tab === 'report' && <ReportView result={result} onPick={setActiveRef} locale={form.locale} />}
-              {tab === 'naming' && <NamingView result={result} />}
+              {tab === 'naming' && (
+                <NamingView
+                  result={result}
+                  surname={form.surname}
+                  gender={form.gender}
+                  usefulElements={(result.bazi?.usefulElements ?? []).map(e => ELEMENT_FROM_CN[e]).filter((e): e is 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER' => !!e)}
+                  unfavorableElements={(result.bazi?.unfavorableElements ?? []).map(e => ELEMENT_FROM_CN[e]).filter((e): e is 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER' => !!e)}
+                  avoidChars={form.avoidChars}
+                  generationChar={form.generationChar}
+                  confirmedTraditional={confirmedTraditional}
+                  onConfirmTraditional={(ch, trad) => setConfirmedTraditional(prev => ({ ...prev, [ch]: trad }))}
+                />
+              )}
 
               {tab === 'report' && (
                 <>

@@ -16,7 +16,8 @@
     "dev": "npm run dev --workspace @armiloom/web",
     "preview": "npm run preview --workspace @armiloom/web",
     "gen:hk-tz": "tsx scripts/gen-hk-tz.ts --asia ./vendor/tzdata/asia --from 1946 --to 1979 --out packages/core-time/src/generated/hk-transitions.ts",
-    "gen:regional-tz": "node scripts/gen-regional-tz.mjs"
+    "gen:regional-tz": "node scripts/gen-regional-tz.mjs",
+    "import:kangxi": "node scripts/import-kangxi-strokes.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

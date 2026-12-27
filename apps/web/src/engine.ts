@@ -213,7 +213,10 @@ function parseTime(time: string): { hour: number; minute: number; second: number
   return { hour: h || 0, minute: m || 0, second: s || 0 };
 }
 
-export function computeAll(form: BirthForm): ComputeResult {
+export function computeAll(
+  form: BirthForm,
+  namingOverrides?: { confirmedTraditional?: Record<string, string> },
+): ComputeResult {
   const currentYear = new Date().getFullYear();
   const d = parseDate(form.date);
   const t = parseTime(form.time);
@@ -334,7 +337,10 @@ export function computeAll(form: BirthForm): ComputeResult {
     naming.missingPinyin = allChars.filter(c => !PINYIN_DICT[c]);
     try {
       if (form.surname.trim() && form.givenName.trim() && naming.missingStrokes.length === 0) {
-        naming.wuge = calculateWuGe(form.surname.trim(), form.givenName.trim(), { strokeDict: STROKE_DICT });
+        naming.wuge = calculateWuGe(form.surname.trim(), form.givenName.trim(), {
+          strokeDict: STROKE_DICT,
+          confirmedTraditional: namingOverrides?.confirmedTraditional,
+        });
       }
     } catch (e) {
       naming.wugeError = e instanceof Error ? e.message : String(e);
@@ -359,6 +365,9 @@ export function computeAll(form: BirthForm): ComputeResult {
           surname,
           gender: form.gender,
           usefulElements: usefulForNaming,
+          unfavorableElements: (bazi.unfavorableElements ?? [])
+            .map(e => ELEMENT_FROM_CN[e])
+            .filter((e): e is Element => !!e),
           fixedChars: generationChar ? [generationChar] : undefined,
           bannedChars: avoidChars.length ? avoidChars : undefined,
           count: 12,
@@ -367,13 +376,14 @@ export function computeAll(form: BirthForm): ComputeResult {
         if (currentName && naming.candidates.length > 0) {
           const ranked = compareNames(surname, [currentName, ...naming.candidates.map(c => c.name)], {
             usefulElements: usefulForNaming,
+            candidatePool: naming.candidates,
           });
           naming.comparison = ranked.map(r => ({
             name: r.name,
             rank: r.rank,
             deltaToBest: r.deltaToBest,
             score: r.candidate.score,
-            isCurrent: r.name === currentName,
+            isCurrent: r.name === surname + currentName,
           }));
         }
         if (form.namingMode !== 'PERSONAL' && form.brandPrefix.trim()) {

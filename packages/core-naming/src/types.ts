@@ -11,6 +11,8 @@ export interface HanziStrokeEntry {
   char: string;
   strokesModern: number;
   strokesKangxi: number;
+  /** 康熙笔画是否经权威《康熙字典》逐字校准（false 表示演示字库待校准） */
+  kangxiVerified?: boolean;
   /** 若存在繁简一对多映射（如 发→發/髮，里→里/裏），必须显式列出供用户确认字形 */
   tradVariants?: TraditionalVariant[];
 }

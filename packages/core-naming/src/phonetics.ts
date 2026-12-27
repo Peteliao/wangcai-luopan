@@ -160,16 +160,9 @@ export function detectHomophones(
   return hits;
 }
 
-/** 示例黑名单（生产环境从懒加载词库 JSON 传入数千条） */
-export const SAMPLE_HOMOPHONE_DICT: HomophoneEntry[] = [
-  { pinyin: 'du zi teng', word: '肚子疼', severity: 'BLOCK' },
-  { pinyin: 'fan tong', word: '饭桶', severity: 'BLOCK' },
-  { pinyin: 'shi zhen', word: '湿疹/失真', severity: 'WARN' },
-  { pinyin: 'wu yong', word: '无用', severity: 'WARN', toneSensitive: true, tones: [2, 4] },
-  { pinyin: 'wei suo', word: '猥琐', severity: 'BLOCK' },
-  { pinyin: 'sha bi', word: '不雅粗口', severity: 'BLOCK' },
-  { pinyin: 'ma bi', word: '麻痹', severity: 'WARN' },
-];
+/** 谐音词库单一真源：复用 data.ts 的 HOMOPHONE_WORDS（保留导出别名兼容） */
+import { HOMOPHONE_WORDS } from './data';
+export const SAMPLE_HOMOPHONE_DICT: HomophoneEntry[] = HOMOPHONE_WORDS;
 
 export function analyzePhonetics(
   syllables: PinyinSyllable[],

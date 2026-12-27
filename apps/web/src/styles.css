@@ -718,3 +718,6 @@ button.ghost-btn:hover { border-color: var(--gold); color: var(--ink); }
 .evidence-detail-list li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
 .evidence-detail-list em { font-style: normal; font-size: 11px; color: var(--ink-mute); }
 @media (max-width: 760px) { .slip-seal span { font-size: 22px; } .slip-line strong { font-size: 18px; } }
+.variant-confirm-row { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.variant-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
+.variant-group .ghost-btn.active { background: #8f3a22; color: #fff8ec; border-color: #8f3a22; }
