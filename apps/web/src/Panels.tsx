@@ -7,6 +7,7 @@ import {
 } from '../../../packages/core-serialize/src';
 import type { LifeDomain } from '../../../packages/core-report/src/schema';
 import { appendFeedback } from '../../../packages/core-storage/src';
+import { useModalDismiss } from './useModalDismiss';
 
 const SESSION_KEY = 'armiloom.byok.session';
 
@@ -144,9 +145,10 @@ export function AiPolishPanel({
                     value={byok.apiKey}
                     placeholder="sk-..."
                     autoComplete="off"
+                    aria-label="API Key"
                     onChange={e => updateByok({ apiKey: e.target.value })}
                   />
-                  <button className="ghost-btn small" onClick={() => setShowKey(s => !s)}>{showKey ? '隐藏' : '显示'}</button>
+                  <button type="button" className="ghost-btn small" onClick={() => setShowKey(s => !s)}>{showKey ? '隐藏' : '显示'}</button>
                 </div>
               </label>
             </div>
@@ -269,13 +271,14 @@ export function FeedbackPanel({
 }
 
 export function PrivacyModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  useModalDismiss(open, onClose);
   if (!open) return null;
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal wide" onClick={e => e.stopPropagation()}>
+      <div className="modal wide" role="dialog" aria-modal="true" aria-label="隐私政策与合规说明" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
           <h3>隐私政策与合规说明</h3>
-          <button className="modal-close" onClick={onClose}>×</button>
+          <button type="button" className="modal-close" aria-label="关闭隐私说明" onClick={onClose}>×</button>
         </div>
         <div className="privacy-body">
           <h4>零上传与本地优先</h4>

@@ -1,5 +1,5 @@
 /* 旺财小罗盘 Service Worker：仅预缓存应用壳，核心计算全部在本地完成 */
-const SHELL_CACHE = 'wangcai-shell-v7';
+const SHELL_CACHE = 'wangcai-shell-v9';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

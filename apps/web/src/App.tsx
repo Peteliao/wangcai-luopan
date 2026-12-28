@@ -22,6 +22,7 @@ import TimelineView from './TimelineView';
 const SynastryView = lazy(() => import('./SynastryView'));
 import type { CurrentPersonProp } from './SynastryView';
 import VerdictSlipCard from './VerdictSlipCard';
+import { useModalDismiss } from './useModalDismiss';
 import { generateVerdictSlip, type SlipScope } from '../../../packages/core-report/src/index';
 
 type TabKey = 'overview' | 'bazi' | 'zwds' | 'timeline' | 'synastry' | 'report' | 'naming';
@@ -952,7 +953,7 @@ function NamingView({
             <h3>智能起名候选</h3>
             <span className="hint">六维加权 + MMR 多样性重排 · {activePreset ? activePreset.label : '自定义权重'} · 喜用：{result.bazi?.usefulElements.join('、')} · 点击卡片查看雷达图{workerStatus ? ` · ${workerStatus}` : ''}</span>
           </div>
-          <div className="row-2" style={{ marginBottom: 10 }}>
+          <div className="row-2 row-2-selects" style={{ marginBottom: 10 }}>
             <Field label="名字字数">
               <select value={nameLength} onChange={e => onNameLengthChange(e.target.value as 'SINGLE' | 'DOUBLE' | 'BOTH')}>
                 <option value="BOTH">精选单字 + 双字（配额推荐）</option>
@@ -1045,21 +1046,23 @@ function NamingView({
       {comparison && comparison.length > 0 && (
         <section className="panel">
           <div className="panel-title"><h3>改名对比</h3><span className="hint">当前名与候选名同口径排序</span></div>
-          <table className="cmp-table">
-            <thead>
-              <tr><th>排名</th><th>名</th><th>综合分</th><th>与最优差距</th></tr>
-            </thead>
-            <tbody>
-              {comparison.slice(0, 8).map(c => (
-                <tr key={c.name} className={c.isCurrent ? 'current' : ''}>
-                  <td>{c.rank}</td>
-                  <td>{c.name}{c.isCurrent ? '（当前）' : ''}</td>
-                  <td>{c.score}</td>
-                  <td>{c.deltaToBest}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-scroll">
+            <table className="cmp-table">
+              <thead>
+                <tr><th>排名</th><th>名</th><th>综合分</th><th>与最优差距</th></tr>
+              </thead>
+              <tbody>
+                {comparison.slice(0, 8).map(c => (
+                  <tr key={c.name} className={c.isCurrent ? 'current' : ''}>
+                    <td>{c.rank}</td>
+                    <td>{c.name}{c.isCurrent ? '（当前）' : ''}</td>
+                    <td>{c.score}</td>
+                    <td>{c.deltaToBest}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
     </div>
@@ -1110,6 +1113,8 @@ export default function App() {
   const [shareData, setShareData] = useState<unknown>(null);
   const [dictReady, setDictReady] = useState(false);
   const [computeReady, setComputeReady] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const topbarRef = useRef<HTMLElement | null>(null);
   // 首屏先绘制页面骨架，再在下一帧执行 ~1s 的同步排盘计算，避免阻塞首次绘制
   const [result, setResult] = useState<ComputeResult>(() => ({
     civil: { year: 2000, month: 1, day: 1, hour: 0, minute: 0, second: 0 },
@@ -1169,9 +1174,41 @@ export default function App() {
     });
   };
 
+  // 吸顶抬头高度会随断点、安全区与字号换行变化，实时同步给粘性页签与滚动偏移
+  useEffect(() => {
+    const el = topbarRef.current;
+    if (!el) return;
+    const sync = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--topbar-height', `${h}px`);
+    };
+    sync();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', sync);
+      window.removeEventListener('orientationchange', sync);
+    };
+  }, []);
+
   const showToast = (msg: string) => {
     setToast(msg);
     window.setTimeout(() => setToast(''), 2600);
+  };
+
+  // 切换页签时回到内容区顶部（扣除吸顶抬头高度），避免新页签被抬头或粘性导航遮挡
+  const switchTab = (next: TabKey) => {
+    setTab(next);
+    requestAnimationFrame(() => {
+      const el = mainRef.current;
+      if (!el) return;
+      const topbarH = topbarRef.current?.getBoundingClientRect().height ?? 0;
+      const top = el.getBoundingClientRect().top + window.scrollY - topbarH - 8;
+      window.scrollTo(0, Math.max(0, top));
+    });
   };
 
   const buildProfile = (id: string, createdAt?: string): SavedProfile => {
@@ -1278,7 +1315,7 @@ export default function App() {
       brandPrefix: str('brandPrefix', prev.brandPrefix),
     }));
     setProfileView({ profile, mode: null });
-    setTab('overview');
+    switchTab('overview');
     showToast('已载入历史命例');
   };
 
@@ -1319,10 +1356,11 @@ export default function App() {
   const lastProfile = saved.find(p => p.id === lastSavedId);
   const versionDiff = profileView ? diffProfileVersions(profileView.profile.versions, CURRENT_VERSIONS) : null;
   const snapshotDiff = profileView?.mode === 'NEW' ? diffReportSnapshots(profileView.profile.cachedResultSnapshot, result.report) : null;
+  useModalDismiss(!!activeRef, () => setActiveRef(null));
 
   return (
     <div className="app-shell">
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <div className="brand">
           <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.jpg`} alt="旺财小罗盘" />
           <div>
@@ -1385,7 +1423,7 @@ export default function App() {
             {form.lat < 0 && (
               <div className="sync-badge experimental compact"><strong>南半球 · 实验性 / 传统无定论</strong></div>
             )}
-            <div className="row-2">
+            <div className="row-2 row-2-selects">
               <Field label="定位精度">
                 <select value={form.precision} onChange={e => update('precision', e.target.value as BirthForm['precision'])}>
                   <option value="CITY">城市（30 分钟阈值）</option>
@@ -1501,7 +1539,7 @@ export default function App() {
 
             <div className="form-actions">
               <button className="primary" onClick={() => { void handleSave(); }}>保存命例到本机</button>
-              <button className="ghost-btn" onClick={() => { setForm(DEFAULT_FORM); setTab('overview'); setProfileView(null); }}>恢复默认</button>
+              <button className="ghost-btn" onClick={() => { setForm(DEFAULT_FORM); switchTab('overview'); setProfileView(null); }}>恢复默认</button>
             </div>
             {saved.length > 0 && <p className="hint">本机已保存 {saved.length} 个命例</p>}
 
@@ -1513,7 +1551,7 @@ export default function App() {
                       <strong>{p.input.localDateTime.year}-{String(p.input.localDateTime.month).padStart(2, '0')}-{String(p.input.localDateTime.day).padStart(2, '0')} {String(p.input.localDateTime.hour).padStart(2, '0')}:{String(p.input.localDateTime.minute).padStart(2, '0')}</strong>
                       <em>{p.input.gender === 'MALE' ? '男' : '女'} · {p.versions.contentPackVersion} · 笔记 {p.feedbackNotes?.length ?? 0}</em>
                     </button>
-                    <button className="saved-del" title="删除" onClick={() => { void handleDeleteProfile(p.id); }}>×</button>
+                    <button type="button" className="saved-del" aria-label="删除该命例" title="删除" onClick={() => { void handleDeleteProfile(p.id); }}>×</button>
                   </div>
                 ))}
               </div>
@@ -1536,7 +1574,7 @@ export default function App() {
           </section>
         </aside>
 
-        <main className="content">
+        <main className="content" ref={mainRef}>
           {result.error && (
             <div className="error-box">
               <strong>时间解析错误</strong>
@@ -1588,9 +1626,15 @@ export default function App() {
             </section>
           )}
 
-          <nav className="tabs">
+          <nav className="tabs" aria-label="功能导航">
             {TABS.map(t => (
-              <button key={t.key} className={tab === t.key ? 'active' : ''} onClick={() => setTab(t.key)}>
+              <button
+                key={t.key}
+                type="button"
+                className={tab === t.key ? 'active' : ''}
+                aria-current={tab === t.key ? 'page' : undefined}
+                onClick={() => switchTab(t.key)}
+              >
                 {t.label}
                 {t.key === 'report' && result.report && <span className="tab-count">{result.report.domainSections.reduce((a, s) => a + s.cards.length, 0)}</span>}
               </button>
@@ -1601,7 +1645,7 @@ export default function App() {
             <section className="panel"><p className="hint">正在初始化本地排盘引擎…（全部计算在本机完成，不上传数据）</p></section>
           ) : !result.error && (
             <>
-              {tab === 'overview' && <Overview result={result} onPick={setActiveRef} onOpenTimeline={() => setTab('timeline')} locale={form.locale} />}
+              {tab === 'overview' && <Overview result={result} onPick={setActiveRef} onOpenTimeline={() => switchTab('timeline')} locale={form.locale} />}
               {tab === 'bazi' && <BaziView result={result} />}
               {tab === 'zwds' && <ZwdsView result={result} />}
               {tab === 'timeline' && <TimelineView result={result} />}
@@ -1655,11 +1699,11 @@ export default function App() {
 
       {activeRef && (
         <div className="modal-backdrop" onClick={() => setActiveRef(null)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
+          <div className="modal" role="dialog" aria-modal="true" aria-label="证据溯源" onClick={e => e.stopPropagation()}>
             <div className="modal-head">
               <span className={`ev-dot ev-${activeRef.system.toLowerCase()}`} />
               <h3>证据溯源</h3>
-              <button className="modal-close" onClick={() => setActiveRef(null)}>×</button>
+              <button type="button" className="modal-close" aria-label="关闭证据溯源" onClick={() => setActiveRef(null)}>×</button>
             </div>
             <dl className="ref-detail">
               <dt>refId</dt><dd>{activeRef.refId}</dd>

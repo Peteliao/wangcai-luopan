@@ -22,6 +22,7 @@ import {
 } from '../../../packages/core-serialize/src/index';
 import couplePackText from '../../../packages/core-report/data/sample-couple-pack.json?raw';
 import synastryRulesText from '../../../packages/core-rules/data/synastry-seed-rules.json?raw';
+import { useModalDismiss } from './useModalDismiss';
 
 const couplePack = (() => {
   const raw = JSON.parse(couplePackText) as unknown;
@@ -400,6 +401,7 @@ export default function SynastryView({ currentPerson }: { currentPerson?: Curren
 
   const snapshotOld = profileView?.profile.cachedResultSnapshot as { report?: { cards?: Array<{ headline: string }>; executiveSummary?: string } } | undefined;
   const versionDiff = profileView ? diffCoupleVersions(profileView.profile.versions, CURRENT_COUPLE_VERSIONS) : null;
+  useModalDismiss(!!activeRef, () => setActiveRef(null));
 
   return (
     <div className="stack">
@@ -501,7 +503,7 @@ export default function SynastryView({ currentPerson }: { currentPerson?: Curren
                   <strong>{p.inputSnapshot.personA.name ?? 'A'} × {p.inputSnapshot.personB.name ?? 'B'}</strong>
                   <em>{MODE_LABEL[p.inputSnapshot.relationshipMode]} · {p.updatedAt.slice(0, 10)} · 笔记 {p.feedbackNotes?.length ?? 0}</em>
                 </button>
-                <button className="saved-del" onClick={async () => { await deleteCoupleProfile(p.id); setSavedCouple(await listCoupleProfiles()); }}>×</button>
+                <button type="button" className="saved-del" aria-label="删除该双人存档" title="删除" onClick={async () => { await deleteCoupleProfile(p.id); setSavedCouple(await listCoupleProfiles()); }}>×</button>
               </div>
             ))}
           </div>
@@ -850,10 +852,10 @@ export default function SynastryView({ currentPerson }: { currentPerson?: Curren
 
       {activeRef && (
         <div className="modal-backdrop" onClick={() => setActiveRef(null)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
+          <div className="modal" role="dialog" aria-modal="true" aria-label="双人证据溯源" onClick={e => e.stopPropagation()}>
             <div className="modal-head">
               <h3>双人证据溯源</h3>
-              <button className="modal-close" onClick={() => setActiveRef(null)}>×</button>
+              <button type="button" className="modal-close" aria-label="关闭双人证据溯源" onClick={() => setActiveRef(null)}>×</button>
             </div>
             <dl className="ref-detail">
               <dt>归属方</dt><dd>{PARTY_LABEL[activeRef.party]}</dd>
